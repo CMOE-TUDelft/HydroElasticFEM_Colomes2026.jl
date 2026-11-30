@@ -10,7 +10,8 @@ This repository contains the scripts that generate every figure and table of the
 | Folder | Paper | Scripts (figures, tables) |
 | --- | --- | --- |
 | `S3_local_theory/S3_2_homogeneous/` | §3.2 Homogeneous resonator population | `S3_2_homogeneous_figures.jl` (analytical: local branches, fluid dilution) |
-| `S4_discrete_theory/S4_2_bloch_lattices/` | §4.2 Bloch lattices | `S4_2_lattice_figures.jl` (analytical: lattice bands, stop band vs spacing, optimal damping) |
+| `S4_discrete_theory/S4_1_single_resonator/` | §4.1 A single resonator on an infinite plate | `S4_1_single_resonator_figures.jl` (analytical: optimal damping) |
+| `S4_discrete_theory/S4_2_bloch_lattices/` | §4.2 Bloch lattices | `S4_2_lattice_figures.jl` (analytical: lattice bands, stop band vs spacing) |
 | `S6_numerical_results/S6_1_verification/` | §6.1 Verification tests | `verification_figures.jl` (convergence figures), `verification_tables.jl` (Tables of §6.1), `L2-2_woodbury.jl`, `L3-2_point_resonator.jl` |
 | `S6_numerical_results/S6_2_single_resonator/` | §6.2 Single resonator | `L1-3_single_line_resonator.jl`, `L1-3b_damping_across_frequency.jl` |
 | `S6_numerical_results/S6_3_line_arrays/` | §6.3 Line arrays | `L1-5_discrete_stop_band.jl`, `L1-6_spacing_sweep.jl`, `L1-8_fluid_dilution.jl` |

@@ -64,22 +64,32 @@ function dispersion_panel(title, tag, h)
     @printf("  %s: k_c = %.10f m⁻¹ (k_c/π = %.8f), ω₋(k_c) = %.10f, ω₊(k_c) = %.10f\n",
             tag, kc, kc / π, bc.lower, bc.upper)
 
+    # Drawn at true print size: 0.5\textwidth ≈ 240 pt wide (1 unit = 1 pt), so
+    # fonts, line widths and markers read at their nominal size in the paper.
     fig = with_theme(theme_latexfonts()) do
-        fig = Figure(size=(720, 480), fontsize=14)
+        fig = Figure(size=(240, 185), fontsize=9, figure_padding=(2, 6, 2, 2))
         ax = Axis(fig[1, 1]; xlabel=L"ka/\pi", ylabel=L"\omega\ (\mathrm{rad\ s^{-1}})",
-                  title=title, titlesize=18, limits=(-1, 1, 0, 15),
-                  xticks=-1:0.5:1, yticks=0:5:15)
-        lines!(ax, ka_π, bare_frequency.(Ref(h), k); color=:black, linewidth=2, label="Bare reference")
-        lines!(ax, ka_π, getproperty.(br, :lower); color=:royalblue, linewidth=2, label="LRH plate lower")
-        lines!(ax, ka_π, getproperty.(br, :upper); color=:firebrick, linewidth=2, label="LRH plate upper")
-        hlines!(ax, [natural_frequency(RESONATOR)]; color=:gray, linestyle=:dash, label=L"\omega_r")
+                  title=title, titlesize=9, titlegap=3, limits=(-1, 1, 0, 17.5),
+                  xticks=([-1, -0.5, 0, 0.5, 1], [L"-1", L"-0.5", L"0", L"0.5", L"1"]),
+                  yticks=0:5:15, xlabelpadding=1, ylabelpadding=2,
+                  xticklabelsize=8, yticklabelsize=8, spinewidth=0.6,
+                  xtickwidth=0.6, ytickwidth=0.6, xticksize=3, yticksize=3,
+                  xgridwidth=0.4, ygridwidth=0.4, xgridcolor=(:black, 0.10), ygridcolor=(:black, 0.10))
+        lw = 1.3
+        hlines!(ax, [natural_frequency(RESONATOR)]; color=:gray45, linestyle=(:dash, :dense),
+                linewidth=0.9, label=L"\omega_r")
+        lines!(ax, ka_π, bare_frequency.(Ref(h), k); color=:black, linewidth=lw, label=L"\text{bare }\omega_0")
+        lines!(ax, ka_π, getproperty.(br, :lower); color=:royalblue, linewidth=lw, label=L"\text{lower }\omega_-")
+        lines!(ax, ka_π, getproperty.(br, :upper); color=:firebrick, linewidth=lw, label=L"\text{upper }\omega_+")
         xc = kc / π
         for s in (-1, 1)
-            lines!(ax, [s * xc, s * xc], [bc.lower, bc.upper]; color=:black, linestyle=:dot, linewidth=1)
+            lines!(ax, [s * xc, s * xc], [bc.lower, bc.upper]; color=:black, linestyle=:dot, linewidth=0.8)
         end
         scatter!(ax, [-xc, -xc, xc, xc], [bc.lower, bc.upper, bc.lower, bc.upper]; color=:black,
-                 marker=:diamond, markersize=11, label=L"\text{anticrossing gap at }k_c")
-        axislegend(ax; position=:ct, labelsize=13, rowgap=-4, padding=(8, 8, 4, 4))
+                 marker=:diamond, markersize=5, label=L"\text{gap at }\pm k_c")
+        axislegend(ax; position=:ct, nbanks=2, labelsize=7.5, framevisible=false,
+                   patchsize=(12, 6), patchlabelgap=3, rowgap=0, colgap=8,
+                   padding=(2, 2, 0, 0), margin=(0, 0, 0, 2), backgroundcolor=:transparent)
         fig
     end
     return fig
@@ -87,22 +97,35 @@ end
 
 function dispersion_figures()
     println("fig:homogeneous_branches")
-    for (T, name, title) in ((0.0, "LRH_t0.png", L"\text{LRH plate},\ T_\rho=0"),
-                             (9.8, "LRH_tpositive.png", L"\text{LRH plate},\ T_\rho>0"))
+    for (T, name, title) in ((0.0, "LRH_t0", L"\text{LRH plate},\ T_\rho=0"),
+                             (9.8, "LRH_tpositive", L"\text{LRH plate},\ T_\rho>0"))
         fig = dispersion_panel(title, "T_ρ = $T", host(T))
-        save(joinpath(OUT, name), fig; px_per_unit=3.75)
+        save(joinpath(OUT, name * ".png"), fig; px_per_unit=600 / 72)   # 600 dpi at print size
+        save(joinpath(OUT, name * ".pdf"), fig; pt_per_unit=1)
     end
 end
 
 # ─── fig:dilution ───────────────────────────────────────────────────────────
 
-const HOST_STYLE = ((0.0, colorant"#2a78d6", :solid, L"Plate, $T_\rho=0$"),
-                    (9.8, colorant"#eb6834", :dash, L"Plate, $T_\rho=9.8$"))
+const HOST_STYLE = ((0.0, colorant"#2a78d6", :solid, L"plate, $T_\rho=0$"),
+                    (9.8, colorant"#eb6834", (:dash, :dense), L"plate, $T_\rho=9.8$"))
+
+# Print-size styling shared by the two-panel figures: drawn at the full
+# \textwidth of the paper (cas-sc: 468 pt; 1 unit = 1 pt), so fonts (9 pt),
+# line widths and markers read at their nominal size.
+const PRINT_W = 468
+const PRINT_AXIS = (xlabelsize=9, ylabelsize=9, xticklabelsize=8, yticklabelsize=8,
+                    titlesize=9, titlegap=3, titlealign=:left, titlefont=:regular,
+                    xlabelpadding=1, ylabelpadding=2, spinewidth=0.6,
+                    xtickwidth=0.6, ytickwidth=0.6, xticksize=3, yticksize=3,
+                    xminortickwidth=0.4, yminortickwidth=0.4, xminorticksize=1.8, yminorticksize=1.8,
+                    xgridwidth=0.4, ygridwidth=0.4, xgridcolor=(:black, 0.10), ygridcolor=(:black, 0.10))
+const PRINT_LEGEND = (framevisible=false, labelsize=7.5, patchsize=(14, 6), patchlabelgap=3,
+                      rowgap=0, padding=(2, 2, 1, 1), backgroundcolor=:transparent)
+const LW = 1.2
 
 function style_axis!(ax)
-    vspan!(ax, [0.3, 8.0], [1.3, 11.0]; color=(:black, 0.08))
-    ax.xgridcolor = (:black, 0.12)
-    ax.ygridcolor = (:black, 0.12)
+    vspan!(ax, [0.3, 8.0], [1.3, 11.0]; color=(:black, 0.07))
     return ax
 end
 
@@ -113,45 +136,45 @@ function dilution_figure()
     g = host(0.0).g
 
     fig = with_theme(theme_latexfonts()) do
-    fig = Figure(size=(960, 380), fontsize=12)
-    common = (xscale=log10, yscale=log10, xlabel=L"Resonator frequency $\omega_r$ (rad s$^{-1}$)",
-              titlealign=:left, titlefont=:regular, titlesize=13,
+    fig = Figure(size=(PRINT_W, 180), fontsize=9, figure_padding=(2, 6, 2, 2))
+    common = (PRINT_AXIS..., xscale=log10, yscale=log10,
+              xlabel=L"\omega_r\ (\mathrm{rad\ s^{-1}})",
               topspinevisible=false, rightspinevisible=false,
               xticks=([1, 10], [L"10^0", L"10^1"]), xminorticksvisible=true,
-              xminorticks=IntervalsBetween(9))
+              xminorticks=IntervalsBetween(9), yminorticksvisible=true, yminorticks=IntervalsBetween(9))
     # (a) hybridisation at fixed resonator mass
-    ax1 = Axis(fig[1, 1]; common..., ylabel=L"Hybridisation $\sqrt{\mu(k_c)}$",
-               title=L"(a) Fixed resonator mass, $n_0m_{\rho,r}=0.01$ m",
-               limits=(0.3, 12, 0.01, 0.6), yticks=([0.01, 0.1], [L"10^{-2}", L"10^{-1}"]), yminorticksvisible=true, yminorticks=IntervalsBetween(9))
+    ax1 = Axis(fig[1, 1]; common..., ylabel=L"\sqrt{\mu(k_c)}",
+               title=L"(a) fixed loading $n_0m_{\rho,r}=0.01$ m",
+               limits=(0.3, 12, 0.01, 0.6), yticks=([0.01, 0.1], [L"10^{-2}", L"10^{-1}"]))
     style_axis!(ax1)
-    lines!(ax1, ωr, ωr .* sqrt(MR / g); color=(:black, 0.85), linestyle=:dot, linewidth=2.5,
-           label=L"Upper bound $\omega_r\sqrt{n_0m_{\rho,r}/g}$")
+    lines!(ax1, ωr, ωr .* sqrt(MR / g); color=:black, linestyle=:dot, linewidth=LW,
+           label=L"bound $\omega_r\sqrt{n_0m_{\rho,r}/g}$")
     for (T, c, ls, lab) in HOST_STYLE
-        lines!(ax1, ωr, [sqrt(mu_c(host(T), w)) for w in ωr]; color=c, linestyle=ls, linewidth=2.5, label=lab)
+        lines!(ax1, ωr, [sqrt(mu_c(host(T), w)) for w in ωr]; color=c, linestyle=ls, linewidth=LW, label=lab)
     end
-    text!(ax1, 0.62, 0.0115; text="ocean\nwaves", align=(:center, :bottom), fontsize=10, color=:gray35)
-    text!(ax1, 9.4, 0.0115; text="Liu et al.\n(2025)", align=(:center, :bottom), fontsize=10, color=:gray35)
-    axislegend(ax1; position=:lt, framevisible=false, labelsize=11)
+    text!(ax1, 0.62, 0.0112; text="ocean\nwaves", align=(:center, :bottom), fontsize=7, color=:gray35)
+    text!(ax1, 9.4, 0.0112; text="Liu et al.\n(2025)", align=(:center, :bottom), fontsize=7, color=:gray35)
+    axislegend(ax1; PRINT_LEGEND..., position=:lt)
 
     μstr = @sprintf("%.3f", sqrt(μ_target))
     # (b) resonator mass needed to keep the Fig. 1 hybridisation along the array
-    ax2 = Axis(fig[1, 2]; common..., ylabel=L"Required $n_0m_{\rho,r}$ (m)",
-               title=L"(b) Fixed hybridisation, $\sqrt{\mu}=%$(μstr)$",
-               xgridvisible=true, yminorticksvisible=true, yminorticks=IntervalsBetween(9))
+    ax2 = Axis(fig[1, 2]; common..., ylabel=L"n_0m_{\rho,r}\ (\mathrm{m})",
+               title=L"(b) fixed hybridisation $\sqrt{\mu}=%$(μstr)$")
     xlims!(ax2, 0.3, 12)
     style_axis!(ax2)
-    lines!(ax2, ωr, μ_target * g ./ ωr .^ 2; color=(:black, 0.85), linestyle=:dot, linewidth=2.5,
-           label=L"Lower bound $\mu\,g/\omega_r^2$")
+    lines!(ax2, ωr, μ_target * g ./ ωr .^ 2; color=:black, linestyle=:dot, linewidth=LW,
+           label=L"bound $\mu\,g/\omega_r^2$")
     for (T, c, ls, lab) in HOST_STYLE
         lines!(ax2, ωr, [μ_target * inertia_c(host(T), w) for w in ωr]; color=c, linestyle=ls,
-               linewidth=2.5, label=lab)
+               linewidth=LW, label=lab)
     end
-    axislegend(ax2; position=:rt, framevisible=false, labelsize=11)
+    axislegend(ax2; PRINT_LEGEND..., position=:rt)
+    colgap!(fig.layout, 14)
     fig
     end
 
-    save(joinpath(OUT, "graded_dilution.png"), fig; px_per_unit=3)
-    save(joinpath(OUT, "graded_dilution.pdf"), fig)
+    save(joinpath(OUT, "graded_dilution.png"), fig; px_per_unit=600 / 72)   # 600 dpi at print size
+    save(joinpath(OUT, "graded_dilution.pdf"), fig; pt_per_unit=1)
 
     # numbers quoted in the text
     println("fig:dilution")
