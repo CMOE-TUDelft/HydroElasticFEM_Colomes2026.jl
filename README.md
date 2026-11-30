@@ -49,8 +49,7 @@ default optimisation level.
 ## How to reproduce the paper figures and tables?
 
 Most paper figures come from the test scripts (`plots/<test-id>/`). The convergence
-figures, the WKB footprint figure and the theory figures come from
-`scripts/paper_figures/`, which reads `data/exp_pro/` and writes `plots/paper/`:
+figures, the WKB footprint figure and the theory figures come from `scripts/paper_figures/`, which reads `data/exp_pro/` and writes `plots/paper/`:
 
 ```bash
 pip install numpy==1.26.4 scipy==1.14.1 matplotlib==3.10.0
