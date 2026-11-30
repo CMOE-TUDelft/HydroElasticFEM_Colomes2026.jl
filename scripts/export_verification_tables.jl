@@ -244,7 +244,7 @@ function config_L()
     tin = inputs_tex(["V4 band edges", "V5 spacing law", "V6 dilution"], common, rows; w=(2.6, 4.0))
 
     # Band edges and gap (V4, V5) are shown as convergence
-    # plots in deliverables/19_PaperC/scripts/fig_lattice_convergence.py.
+    # plots in scripts/paper_figures/fig_lattice_convergence.py.
     rows = Any[
         ("V4", "Interior band frequencies", "Lattice sums~\\eqref{eq:bloch}", E(cmax("L1-5", r"^band samples, finest mesh, .*p=3$")), "floor"),
         ("V4", "Bare host \$\\omega_0(\\pi/a)\$", "Dispersion relation", E(cmax("L1-5", r"^bare ω₀\(π/a\), finest mesh, .*p=3$")), "floor"),
@@ -287,7 +287,7 @@ function config_B()
     tin = inputs_tex(["V7 transfer compliance", "V8 Woodbury update", "V9 absorption bound"], common, rows; w=(2.6, 4.0))
 
     # Mesh and truncation changes (V7) and 𝒜 at critical coupling (V9) are shown as
-    # plots in deliverables/19_PaperC/scripts/fig_freeplate_convergence.py.
+    # plots in scripts/paper_figures/fig_freeplate_convergence.py.
     rows = Any[
         ("V7", "Reciprocity \$\\|\\mathbf{G}_{B,h}-\\mathbf{G}_{B,h}^{\\mathsf T}\\|/\\|\\mathbf{G}_{B,h}\\|\$, 37 cases", "\$0\$, Remark~\\ref{rem:reciprocity}", E(cmax("L2-1", r"^reciprocity")), "--"),
         ("V7", "Mirror symmetry about the plate centre", "\$0\$", E(cmax("L2-1", r"^mirror symmetry")), "--"),
@@ -324,7 +324,8 @@ function config_3D()
         ("\$\\omega\$", ["\$\\omega_r\$, \$0.9\\omega_r\$",
             "11 values in \$\\widetilde\\omega\\pm0.56\$, \$\\widetilde\\omega=9.9506\$"]),
         ("Order, penalty", ["\$p=2\$, \$\\gamma=$(P(f2,"γ"))\$", "\$p=3\$, \$\\gamma=$(P(f3,"γ"))\$"]),
-        ("Mesh", ["far field \$\\lambda_p/8\$ (plate), \$\\lambda_0/6.4\$ (open water); graded by \$1.5\$ to \$h_{\\min}=$(hmin)",
+        # far field: the `params` overrides of the L3-2 script (`far_mesh=:nested`), not the Params defaults
+        ("Mesh", ["far field \$\\lambda_p/16\$, \$W/14\$ (plate), \$\\lambda_0/$(P(f2,"dx_open_over_λ0"))\$ (open water); the $(P(f2,"zone_far_cells")) far cells next to \$\\xvec_r\$ graded with ratio \$\\leq$(P(f2,"ratio"))\$ to \$h_{\\min}=$(hmin)",
             "\$h=\\lambda_p/$(P(f3,"epw"))\$; variants \$\\lambda_p/4\$ and frame at \$4\\lambda_p\$"]),
         ("Extraction", ["fit of the \$r^2\\ln r\$ term near \$\\xvec_r\$", "far-field amplitude fitted on rings \$1.5\\lambda_p\\leq r\\leq4.4\\lambda_p\$"]),
     ]
@@ -332,7 +333,7 @@ function config_3D()
 
     zs = table("L3-3", "zeta_sweep.csv")
     # Driving-point compliance and attachment position (V10), Im G, C⁺, optical theorem and
-    # frame reflection (V11) are shown as plots in deliverables/19_PaperC/scripts/fig_3D_convergence.py.
+    # frame reflection (V11) are shown as plots in scripts/paper_figures/fig_3D_convergence.py.
     rows = Any[
         ("V10", "Deflection at \$\\xvec_r\$ at \$\\omega_r\$, lossless resonator", "\$0\$", E(cmax("L3-2", r"^B-P1 .* at node")), "--"),
         ("V10", "Coefficient of \$r^2\\ln r\$, \$C_\\rho=0.05g\$", "\$f/(8\\pi C_\\rho)\$, Remark~\\ref{rem:point}", pct(only(checks("L3-2", r"^B-P5 .*\(S3.*C=0.05g$"))), "--"),

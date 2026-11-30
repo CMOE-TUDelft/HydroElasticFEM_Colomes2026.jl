@@ -30,6 +30,17 @@ jobs:
             echo "::endgroup::"
           done
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate the figures of scripts/paper_figures
+        run: |
+          pip install numpy==1.26.4 scipy==1.14.1 matplotlib==3.10.0
+          for f in scripts/paper_figures/fig_*.py; do python3 "$f"; done
+          julia --project=envs/paper_figures -e 'using Pkg; Pkg.instantiate()'
+          julia --project=envs/paper_figures scripts/paper_figures/fig_dispersion.jl
+
       - name: Upload figures, tables and processed data
         uses: actions/upload-artifact@v4
         with:

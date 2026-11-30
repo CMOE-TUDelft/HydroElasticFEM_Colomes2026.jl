@@ -27,7 +27,7 @@ Usage (no packages are loaded; Base Julia only):
 const REPO = normpath(joinpath(@__DIR__, ".."))
 const STAGE = joinpath(REPO, "paper", "figures")
 const PAPER = joinpath(REPO, "paper")
-const OVERLEAF = "/Users/ocolomesgene/Library/CloudStorage/Dropbox/Aplicaciones/Overleaf/J2025-LRMM"
+const OVERLEAF = "/Users/ocolomesgene/Library/CloudStorage/Dropbox/Aplicaciones/Overleaf/Locally_resonant_hydroelasticity"
 const OVERLEAF_FIGS = joinpath(OVERLEAF, "figures")
 
 # (test id, source path relative to the repo, paper name in figures/)
@@ -62,6 +62,16 @@ const ASSETS = [
     ("L3-3", "plots/L3-3/single_resonator.png", "L3_3_single_resonator.png"),
     ("L4-8", "plots/L4-8/anisotropic_hybridisation.png", "L4_8_anisotropic_hybridisation.png"),
     ("L4-4", "plots/L4-4/aniso_island.png", "L4_4_aniso_island.png"),
+    ("paper", "plots/paper/fig_resonator_convergence.pdf", "fig_resonator_convergence.pdf"),
+    ("paper", "plots/paper/fig_lattice_convergence.pdf", "fig_lattice_convergence.pdf"),
+    ("paper", "plots/paper/fig_freeplate_convergence.pdf", "fig_freeplate_convergence.pdf"),
+    ("paper", "plots/paper/fig_3D_convergence.pdf", "fig_3D_convergence.pdf"),
+    ("paper", "plots/paper/L2_6_footprint_wkb.png", "L2_6_footprint_wkb.png"),
+    ("paper", "plots/paper/LRH_t0.png", "LRH_t0.png"),
+    ("paper", "plots/paper/LRH_tpositive.png", "LRH_tpositive.png"),
+    ("paper", "plots/paper/graded_dilution.png", "graded_dilution.png"),
+    ("paper", "plots/paper/lattice_design.png", "lattice_design.png"),
+    ("paper", "plots/paper/discrete_vs_homogenised_bands.png", "discrete_vs_homogenised_bands.png"),
     # Tables: the paper tables are typeset inline in numerical_results.tex, so
     # no file of plots/<id>/*.tex or data/exp_pro/<id>/ is included at present.
     # Add ("<id>", "data/exp_pro/<id>/<file>", "<paper name>") here when one is.

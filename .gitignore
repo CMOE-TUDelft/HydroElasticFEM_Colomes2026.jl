@@ -21,3 +21,6 @@ data/VTKOutput/
 
 # Working notes (local only)
 notes/
+
+# Python bytecode of scripts/paper_figures
+__pycache__/

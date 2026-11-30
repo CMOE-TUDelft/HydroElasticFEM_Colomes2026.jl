@@ -53,6 +53,24 @@ HydroElasticFEM.jl is tracked from its `main` branch; the Manifest pin is
 stored in every record. Use `-O1`: compilation dominates the run time at the
 default optimisation level.
 
+## Reproduce the paper figures and tables
+
+Most paper figures come from the test scripts (`plots/<test-id>/`). The convergence
+figures, the WKB footprint figure and the theory figures come from
+`scripts/paper_figures/`, which reads `data/exp_pro/` and writes `plots/paper/`:
+
+```bash
+pip install numpy==1.26.4 scipy==1.14.1 matplotlib==3.10.0
+for f in scripts/paper_figures/fig_*.py; do python3 "$f"; done
+julia --project=envs/paper_figures -e 'using Pkg; Pkg.instantiate()'
+julia --project=envs/paper_figures scripts/paper_figures/fig_dispersion.jl
+```
+
+`fig_lattice_design.py` reads `data/exp_pro/theory/gap_regime.json`, which
+`scripts/paper_figures/gap_regime.py` regenerates. The verification tables come from
+`julia scripts/export_verification_tables.jl`, and `scripts/export_paper_assets.jl`
+maps each figure to its name in the paper.
+
 ## Tests of the code
 
 ```bash
