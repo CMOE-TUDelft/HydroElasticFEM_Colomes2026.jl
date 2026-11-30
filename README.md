@@ -1,14 +1,11 @@
 # HydroElasticFEM_Colomes2026.jl
 
-Numerical verification of the locally resonant hydroelastic (LRH)
-formulation of the paper J2025-LRMM, built on
-[HydroElasticFEM.jl](https://github.com/CMOE-TUDelft/HydroElasticFEM.jl).
-The tests and their acceptance criteria are specified in
+This repository contains the scripts used to generate the numerical tests of the paper *Locally resonant hydroelasticity: effective-medium, discrete-array and finite element models* by *Colomés et. al.*. The tests are built on the hydroelastic analysis package [HydroElasticFEM.jl](https://github.com/CMOE-TUDelft/HydroElasticFEM.jl). The tests definitions and their acceptance criteria are specified in
 [`docs/verification_test_matrix.md`](docs/verification_test_matrix.md).
 
 ## Structure
 
-Every test is self-contained and can be read, run and reproduced on its own.
+Every test is self-contained and can be read, run and reproduced on its own. In the table below describe the nomenclature used in this repository.
 
 | Location | Content |
 | --- | --- |
@@ -27,13 +24,9 @@ Each test module defines
   changed fixed value never reuses an old record;
 - `run_case(p) -> Dict` — the raw observables and references of one case.
 
-## Tests
+## How to reproduce a test?
 
-| Test | Paper | Status |
-| --- | --- | --- |
-| [L1-1](src/L1_1_bare_host_dispersion.jl) bare host: dispersion and Green function (configuration A, vertical section) | `eq:host_symbol`, `eq:lat_green_1d`, `eq:point_power`, `eq:energy_flux`; FE `eq:discreteform_freq` | step 1 (one frequency, mesh convergence) |
-
-## Reproduce a test
+To reproduce a test from the paper, you can follow these commands:
 
 ```bash
 julia --project -O1 scripts/L1-configA-vertical/L1-1_bare_host_dispersion.jl           # full study
@@ -41,7 +34,7 @@ julia --project -O1 scripts/L1-configA-vertical/L1-1_bare_host_dispersion.jl --s
 julia --project -O1 scripts/L1-configA-vertical/L1-1_bare_host_dispersion.jl --force   # recompute
 ```
 
-Outputs, relative to the repository root:
+The outputs are stored relative to the repository root. In the table below we describe what is stored and where:
 
 | Location | Content | Committed |
 | --- | --- | --- |
@@ -53,7 +46,7 @@ HydroElasticFEM.jl is tracked from its `main` branch; the Manifest pin is
 stored in every record. Use `-O1`: compilation dominates the run time at the
 default optimisation level.
 
-## Reproduce the paper figures and tables
+## How to reproduce the paper figures and tables?
 
 Most paper figures come from the test scripts (`plots/<test-id>/`). The convergence
 figures, the WKB footprint figure and the theory figures come from
