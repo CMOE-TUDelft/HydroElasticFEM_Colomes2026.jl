@@ -1,5 +1,5 @@
 """
-Tests of L1-3 (src/L1_3_single_line_resonator.jl and its script): the
+Tests of L1-3 (src/S6_numerical_results/S6_2_single_resonator/L1_3_single_line_resonator.jl and its script): the
 scattering relations and root finder on synthetic data, the layout rules, and
 a smoke run of the script (one coarse case) into a temporary folder.
 """
@@ -8,7 +8,7 @@ using Test
 import HydroElasticFEM_Colomes2026.L1_3
 using HydroElasticFEM_Colomes2026.References: kappa1
 
-const L1_3_SCRIPT = joinpath(@__DIR__, "..", "scripts", "L1-configA-vertical", "L1-3_single_line_resonator.jl")
+const L1_3_SCRIPT = joinpath(@__DIR__, "..", "scripts", "S6_numerical_results", "S6_2_single_resonator", "L1-3_single_line_resonator.jl")
 
 @testset "L1-3: point scattering and secant root" begin
     R = -0.3 + 0.4im

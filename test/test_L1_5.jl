@@ -1,6 +1,6 @@
 """
-Tests of the periodic-supercell tests L1-5, L1-6, L1-8 (src/L1_5_discrete_stop_band.jl,
-src/L1_6_spacing_sweep.jl, src/L1_8_fluid_dilution.jl and their scripts): the
+Tests of the periodic-supercell tests L1-5, L1-6, L1-8 (src/S6_numerical_results/S6_3_line_arrays/L1_5_discrete_stop_band.jl,
+src/S6_numerical_results/S6_3_line_arrays/L1_6_spacing_sweep.jl, src/S6_numerical_results/S6_3_line_arrays/L1_8_fluid_dilution.jl and their scripts): the
 new references (Bloch phase at given ω, bare branch, gap laws), the derived
 geometry of L1-8, and a smoke run of each script into a temporary folder.
 """
@@ -11,9 +11,9 @@ import HydroElasticFEM_Colomes2026.L1_6
 import HydroElasticFEM_Colomes2026.L1_8
 using HydroElasticFEM_Colomes2026.References
 
-const L1_5_SCRIPT = joinpath(@__DIR__, "..", "scripts", "L1-configA-vertical", "L1-5_discrete_stop_band.jl")
-const L1_6_SCRIPT = joinpath(@__DIR__, "..", "scripts", "L1-configA-vertical", "L1-6_spacing_sweep.jl")
-const L1_8_SCRIPT = joinpath(@__DIR__, "..", "scripts", "L1-configA-vertical", "L1-8_fluid_dilution.jl")
+const L1_5_SCRIPT = joinpath(@__DIR__, "..", "scripts", "S6_numerical_results", "S6_3_line_arrays", "L1-5_discrete_stop_band.jl")
+const L1_6_SCRIPT = joinpath(@__DIR__, "..", "scripts", "S6_numerical_results", "S6_3_line_arrays", "L1-6_spacing_sweep.jl")
+const L1_8_SCRIPT = joinpath(@__DIR__, "..", "scripts", "S6_numerical_results", "S6_3_line_arrays", "L1-8_fluid_dilution.jl")
 
 @testset "L1-5/6/8: references" begin
     h = HostSpec(m_ρ=0.01, C_ρ=0.49)

@@ -1,148 +1,116 @@
 #=
-export_paper_assets.jl — stage the paper figures of the verification suite.
+export_paper_assets.jl — map every figure and table of the paper to the script output
+that produces it, and print the `cp` commands that update the Overleaf project.
 
-Maps test id → source figure under plots/<id>/ (or a table under
-data/exp_pro/<id>/) → paper file name in paper/figures/ (the staging folder;
-PNGs there are git-ignored). The Overleaf project is read-only for agents: this
-script never writes there. It copies sources into paper/figures/ and prints the
-`cp` commands the PI runs to copy paper/figures/<name> into the Overleaf
-figures folder.
+The Overleaf project is read only for agents: this script never writes there. It
+compares each source under plots/ with its copy in the Overleaf folder and prints a
+`cp` command for every copy that differs or is missing. It also scans the Overleaf
+.tex files and warns about any included figure or table that has no source here.
 
-The mapping below was recovered on 2026-10-26 by scanning
-paper/numerical_results.tex for \includegraphics{figures/...} and matching each
-staged file in paper/figures/ byte for byte (SHA-1) against the candidates in
-plots/. Every one of the 24 included figures has exactly one source. Since the
-paper is being restructured (some figures move to appendix_verification.tex),
-each run re-scans every staged paper/*.tex file and reports any included figure
-that has no entry here (add it to ASSETS) and any entry that no staged file
-includes any more.
-
-Usage (no packages are loaded; Base Julia only):
-  julia --project=. scripts/export_paper_assets.jl [ids...] [--dry-run] [--all]
-    ids        test ids (L2-6) or level prefixes (L2); default: every test
-    --dry-run  print what would be copied and the PI commands, change nothing
-    --all      print PI commands also for files whose Overleaf copy is identical
+Usage (Base Julia only):
+  julia scripts/export_paper_assets.jl [sections...] [--all] [--overleaf DIR]
+    sections    section prefixes (S6_1, S6, SM); default: everything
+    --all       print commands also for identical files
+    --overleaf  Overleaf project folder (default below)
 =#
 
 const REPO = normpath(joinpath(@__DIR__, ".."))
-const STAGE = joinpath(REPO, "paper", "figures")
-const PAPER = joinpath(REPO, "paper")
-const OVERLEAF = "/Users/ocolomesgene/Library/CloudStorage/Dropbox/Aplicaciones/Overleaf/Locally_resonant_hydroelasticity"
-const OVERLEAF_FIGS = joinpath(OVERLEAF, "figures")
+const OVERLEAF_DEFAULT = "/Users/ocolomesgene/Library/CloudStorage/Dropbox/Aplicaciones/Overleaf/Locally_resonant_hydroelasticity"
 
-# (test id, source path relative to the repo, paper name in figures/)
+# (paper section, producing script, source relative to the repo, destination relative to the Overleaf project)
 const ASSETS = [
-    ("L1-1", "plots/L1-1/convergence_single_frequency_p2.png", "L1_1_convergence_p2.png"),
-    ("L1-1", "plots/L1-1/convergence_single_frequency_p3.png", "L1_1_convergence_p3.png"),
-    ("L1-1", "plots/L1-1/sweep_err_k.png", "L1_1_sweep_k.png"),
-    ("L1-1", "plots/L1-1/sweep_err_gamma.png", "L1_1_sweep_gamma.png"),
-    ("L1-2", "plots/L1-2/convergence_p2.png", "L1_2_convergence_p2.png"),
-    ("L1-2", "plots/L1-2/convergence_p3.png", "L1_2_convergence_p3.png"),
-    ("L1-3", "plots/L1-3/convergence_p2.png", "L1_3_convergence_p2.png"),
-    ("L1-3", "plots/L1-3/convergence_p3.png", "L1_3_convergence_p3.png"),
-    ("L1-3", "plots/L1-3/response_curves.png", "L1_3_response_curves.png"),
-    ("L1-3b", "plots/L1-3b/zeta_opt.png", "L1_3b_zeta_opt.png"),
-    ("L1-4", "plots/L1-4/transmission.png", "L1_4_transmission.png"),
-    ("L1-4", "plots/L1-4/decay.png", "L1_4_decay.png"),
-    ("L1-5", "plots/L1-5/bands.png", "L1_5_bands.png"),
-    ("L1-6", "plots/L1-6/gap.png", "L1_6_gap.png"),
-    ("L1-7", "plots/L1-7/bands_overlay.png", "L1_7_bands_overlay.png"),
-    ("L1-8", "plots/L1-8/dilution.png", "L1_8_dilution.png"),
-    ("L2-1", "plots/L2-1/diagonal.png", "L2_1_diagonal.png"),
-    ("L2-2", "plots/L2-2/woodbury.png", "L2_2_woodbury.png"),
-    ("L2-3", "plots/L2-3/resonance.png", "L2_3_resonance.png"),
-    ("L2-4", "plots/L2-4/bound.png", "L2_4_bound.png"),
-    ("L2-4", "plots/L2-4/absorption.png", "L2_4_absorption.png"),
-    ("L2-5", "plots/L2-5/splitting.png", "L2_5_splitting.png"),
-    ("L2-6", "plots/L2-6/profiles.png", "L2_6_profiles.png"),
-    ("L2-6", "plots/L2-6/footprint.png", "L2_6_footprint.png"),
-    ("L2-6", "plots/L2-6/density.png", "L2_6_density.png"),
-    ("L3-1", "plots/L3-1/oblique_plate.png", "L3_1_oblique_plate.png"),
-    ("L3-2", "plots/L3-2/point_resonator.png", "L3_2_point_resonator.png"),
-    ("L3-3", "plots/L3-3/single_resonator.png", "L3_3_single_resonator.png"),
-    ("L4-8", "plots/L4-8/anisotropic_hybridisation.png", "L4_8_anisotropic_hybridisation.png"),
-    ("L4-4", "plots/L4-4/aniso_island.png", "L4_4_aniso_island.png"),
-    ("paper", "plots/paper/fig_resonator_convergence.pdf", "fig_resonator_convergence.pdf"),
-    ("paper", "plots/paper/fig_lattice_convergence.pdf", "fig_lattice_convergence.pdf"),
-    ("paper", "plots/paper/fig_freeplate_convergence.pdf", "fig_freeplate_convergence.pdf"),
-    ("paper", "plots/paper/fig_3D_convergence.pdf", "fig_3D_convergence.pdf"),
-    ("paper", "plots/paper/L2_6_footprint_wkb.png", "L2_6_footprint_wkb.png"),
-    ("paper", "plots/paper/LRH_t0.png", "LRH_t0.png"),
-    ("paper", "plots/paper/LRH_tpositive.png", "LRH_tpositive.png"),
-    ("paper", "plots/paper/graded_dilution.png", "graded_dilution.png"),
-    ("paper", "plots/paper/lattice_design.png", "lattice_design.png"),
-    ("paper", "plots/paper/discrete_vs_homogenised_bands.png", "discrete_vs_homogenised_bands.png"),
-    # Tables: the paper tables are typeset inline in numerical_results.tex, so
-    # no file of plots/<id>/*.tex or data/exp_pro/<id>/ is included at present.
-    # Add ("<id>", "data/exp_pro/<id>/<file>", "<paper name>") here when one is.
+    ("S3_2", "S3_local_theory/S3_2_homogeneous/S3_2_homogeneous_figures.jl", "plots/S3_2/LRH_t0.png", "figures/LRH_t0.png"),
+    ("S3_2", "S3_local_theory/S3_2_homogeneous/S3_2_homogeneous_figures.jl", "plots/S3_2/LRH_tpositive.png", "figures/LRH_tpositive.png"),
+    ("S3_2", "S3_local_theory/S3_2_homogeneous/S3_2_homogeneous_figures.jl", "plots/S3_2/graded_dilution.png", "figures/graded_dilution.png"),
+    ("S4_2", "S4_discrete_theory/S4_2_bloch_lattices/S4_2_lattice_figures.jl", "plots/S4_2/discrete_vs_homogenised_bands.png", "figures/discrete_vs_homogenised_bands.png"),
+    ("S4_2", "S4_discrete_theory/S4_2_bloch_lattices/S4_2_lattice_figures.jl", "plots/S4_2/lattice_design.png", "figures/lattice_design.png"),
+    ("S6_1", "S6_numerical_results/S6_1_verification/verification_figures.jl", "plots/S6_1/fig_resonator_convergence.pdf", "figures/fig_resonator_convergence.pdf"),
+    ("S6_1", "S6_numerical_results/S6_1_verification/verification_figures.jl", "plots/S6_1/fig_lattice_convergence.pdf", "figures/fig_lattice_convergence.pdf"),
+    ("S6_1", "S6_numerical_results/S6_1_verification/verification_figures.jl", "plots/S6_1/fig_freeplate_convergence.pdf", "figures/fig_freeplate_convergence.pdf"),
+    ("S6_1", "S6_numerical_results/S6_1_verification/verification_figures.jl", "plots/S6_1/fig_3D_convergence.pdf", "figures/fig_3D_convergence.pdf"),
+    [("S6_1", "S6_numerical_results/S6_1_verification/verification_tables.jl", "plots/S6_1/verif_$(c)_$(k).tex", "tables/verif_$(c)_$(k).tex")
+     for c in ("A", "L", "B", "3D") for k in ("inputs", "results")]...,
+    ("S6_2", "S6_numerical_results/S6_2_single_resonator/L1-3_single_line_resonator.jl", "plots/L1-3/response_curves.png", "figures/L1_3_response_curves.png"),
+    ("S6_2", "S6_numerical_results/S6_2_single_resonator/L1-3b_damping_across_frequency.jl", "plots/L1-3b/zeta_opt.png", "figures/L1_3b_zeta_opt.png"),
+    ("S6_3", "S6_numerical_results/S6_3_line_arrays/L1-5_discrete_stop_band.jl", "plots/L1-5/bands.png", "figures/L1_5_bands.png"),
+    ("S6_3", "S6_numerical_results/S6_3_line_arrays/L1-6_spacing_sweep.jl", "plots/L1-6/gap.png", "figures/L1_6_gap.png"),
+    ("S6_3", "S6_numerical_results/S6_3_line_arrays/L1-8_fluid_dilution.jl", "plots/L1-8/dilution.png", "figures/L1_8_dilution.png"),
+    ("S6_4", "S6_numerical_results/S6_4_finite_arrays/L1-4_finite_array_foldy.jl", "plots/L1-4/transmission.png", "figures/L1_4_transmission.png"),
+    ("S6_4", "S6_numerical_results/S6_4_finite_arrays/L1-4_finite_array_foldy.jl", "plots/L1-4/decay.png", "figures/L1_4_decay.png"),
+    ("S6_5", "S6_numerical_results/S6_5_finite_structures/L2-1_transfer_compliance.jl", "plots/L2-1/diagonal.png", "figures/L2_1_diagonal.png"),
+    ("S6_5", "S6_numerical_results/S6_5_finite_structures/L2-3_wet_resonance.jl", "plots/L2-3/resonance.png", "figures/L2_3_resonance.png"),
+    ("S6_5", "S6_numerical_results/S6_5_finite_structures/L2-4_asymmetric_absorption.jl", "plots/L2-4/bound.png", "figures/L2_4_bound.png"),
+    ("S6_5", "S6_numerical_results/S6_5_finite_structures/L2-5_finite_size_dilution.jl", "plots/L2-5/splitting.png", "figures/L2_5_splitting.png"),
+    ("S6_6", "S6_numerical_results/S6_6_graded_arrays/L2-6_graded_arrays.jl", "plots/L2-6/footprint_wkb.png", "figures/L2_6_footprint_wkb.png"),
+    ("S6_7", "S6_numerical_results/S6_7_3D_plates/L3-3_single_resonator.jl", "plots/L3-3/single_resonator.png", "figures/L3_3_single_resonator.png"),
+    # Supplementary material
+    ("SM", "S6_numerical_results/S6_2_single_resonator/L1-3_single_line_resonator.jl", "plots/L1-3/convergence_p2.png", "supplementary/figures/L1_3_convergence_p2.png"),
+    ("SM", "S6_numerical_results/S6_2_single_resonator/L1-3_single_line_resonator.jl", "plots/L1-3/convergence_p3.png", "supplementary/figures/L1_3_convergence_p3.png"),
+    ("SM", "S6_numerical_results/S6_4_finite_arrays/L1-4_finite_array_foldy.jl", "plots/L1-4/transmission.png", "supplementary/figures/L1_4_transmission.png"),
+    ("SM", "SM_supplementary/SM3_homogenised_field/L1-7_homogenised_resonators.jl", "plots/L1-7/bands_overlay.png", "supplementary/figures/L1_7_bands_overlay.png"),
+    ("SM", "S6_numerical_results/S6_1_verification/L2-2_woodbury.jl", "plots/L2-2/woodbury.png", "supplementary/figures/L2_2_woodbury.png"),
+    ("SM", "S6_numerical_results/S6_5_finite_structures/L2-4_asymmetric_absorption.jl", "plots/L2-4/absorption.png", "supplementary/figures/L2_4_absorption.png"),
+    ("SM", "S6_numerical_results/S6_1_verification/L3-2_point_resonator.jl", "plots/L3-2/point_resonator.png", "supplementary/figures/L3_2_point_resonator.png"),
 ]
 
-"Figure name => staged .tex file including it (\\includegraphics[...]{figures/<name>}), over paper/*.tex."
-function included_figures(dir::AbstractString=PAPER)
-    found = Dict{String,String}()
-    isdir(dir) || return found
-    for f in sort(filter(endswith(".tex"), readdir(dir)))
+"Overleaf paths (relative to the project) of the figures and tables included by its .tex files."
+function included(overleaf)
+    found = Set{String}()
+    for (dir, _, files) in walkdir(overleaf), f in files
+        endswith(f, ".tex") || continue
+        rel = relpath(dir, overleaf)
         src = join(filter(l -> !startswith(lstrip(l), "%"), readlines(joinpath(dir, f))), "\n")
-        for m in eachmatch(r"\\includegraphics(?:\[[^\]]*\])?\{figures/([^}]+)\}", src)
-            get!(found, m.captures[1], f)
+        for m in eachmatch(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", src)
+            push!(found, normpath(joinpath(rel, m.captures[1])))
+        end
+        for m in eachmatch(r"\\input\{(tables/[^}]+)\}", src)
+            push!(found, normpath(joinpath(rel, endswith(m.captures[1], ".tex") ? m.captures[1] : m.captures[1] * ".tex")))
         end
     end
     return found
 end
 
-selected(id, wanted) = isempty(wanted) || any(w -> id == w || startswith(id, w * "-"), wanted)
-
-same_file(a, b) = isfile(a) && isfile(b) && filesize(a) == filesize(b) && read(a) == read(b)
+same_file(a, b) = isfile(a) && isfile(b) && read(a) == read(b)
 
 function main(args)
-    dry = "--dry-run" in args
+    i = findfirst(==("--overleaf"), args)
+    overleaf = i === nothing ? OVERLEAF_DEFAULT : args[i+1]
     all_cmds = "--all" in args
-    wanted = filter(a -> !startswith(a, "--"), args)
+    wanted = filter(a -> !startswith(a, "--") && a != overleaf, args)
 
-    # Consistency of the mapping with the paper.
-    inc = included_figures()
-    mapped = Set(last.(ASSETS))
-    missing_map = sort(filter(n -> !(n in mapped), collect(keys(inc))))
-    unused = sort(filter(n -> !haskey(inc, n), collect(mapped)))
-    isempty(missing_map) || println("WARNING: included by paper/*.tex but not in ASSETS: ",
-                                    join(["$(n) ($(inc[n]))" for n in missing_map], ", "))
-    isempty(unused) || println("NOTE: in ASSETS but not included by any paper/*.tex: ", join(unused, ", "))
+    if isdir(overleaf)
+        inc = included(overleaf)
+        mapped = Set(normpath(a[4]) for a in ASSETS)
+        miss = sort(collect(setdiff(inc, mapped)))
+        isempty(miss) || println("WARNING: included by the paper but without a source here: ", join(miss, ", "))
+        unused = sort(collect(setdiff(mapped, inc)))
+        isempty(unused) || println("NOTE: mapped here but not included by the paper: ", join(unused, ", "))
+    else
+        println("NOTE: Overleaf folder not found ($(overleaf)); listing sources only.")
+    end
 
-    rows = filter(r -> selected(r[1], wanted), ASSETS)
-    isempty(rows) && (println("no asset matches ", join(wanted, " ")); return 1)
-
-    dry || mkpath(STAGE)
     cmds = String[]
-    nfail = 0
-    for (id, rel, name) in rows
-        src = joinpath(REPO, rel)
-        dst = joinpath(STAGE, name)
-        # Guard: this script writes only into paper/figures/.
-        startswith(normpath(dst), normpath(STAGE)) || error("refusing to write outside $(STAGE)")
-        if !isfile(src)
-            println("MISSING  ", rpad(id, 6), rel, " (run the test script first)")
-            nfail += 1
+    nmissing = 0
+    for (sec, script, src, dst) in ASSETS
+        isempty(wanted) || any(w -> startswith(sec, w), wanted) || continue
+        s, d = joinpath(REPO, src), joinpath(overleaf, dst)
+        if !isfile(s)
+            println("MISSING   ", rpad(sec, 5), rpad(src, 48), " (run scripts/", script, ")")
+            nmissing += 1
             continue
         end
-        status = same_file(src, dst) ? "staged" : (isfile(dst) ? "update" : "new")
-        if status != "staged"
-            dry || cp(src, dst; force=true)
-        end
-        on_overleaf = same_file(dry && status != "staged" ? src : dst, joinpath(OVERLEAF_FIGS, name))
-        println(rpad(dry && status != "staged" ? "would-" * status : status, 13), rpad(id, 6),
-                rpad(rel, 52), "→ paper/figures/", rpad(name, 26), " [", get(inc, name, "not included"), "]",
-                on_overleaf ? "  (Overleaf identical)" : "")
-        (all_cmds || !on_overleaf) && push!(cmds, "cp $(dst) $(OVERLEAF_FIGS)/")
+        same = same_file(s, d)
+        println(rpad(same ? "identical" : (isfile(d) ? "differs" : "new"), 10), rpad(sec, 5), rpad(src, 48), " → ", dst)
+        (all_cmds || !same) && push!(cmds, "cp \"$(s)\" \"$(d)\"")
     end
-
     println()
     if isempty(cmds)
-        println("Overleaf figures are up to date for the selection; nothing for the PI to copy.")
+        println("Overleaf is up to date for the selection.")
     else
-        println("# Commands for the PI (the Overleaf folder is read-only for agents):")
+        println("# Commands to update the Overleaf project (run them yourself):")
         foreach(println, cmds)
     end
-    return nfail == 0 ? 0 : 1
+    return nmissing == 0 ? 0 : 1
 end
 
 if abspath(PROGRAM_FILE) == @__FILE__

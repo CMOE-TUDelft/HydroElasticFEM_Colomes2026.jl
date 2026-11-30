@@ -22,24 +22,25 @@ jobs:
             using Pkg;
             Pkg.instantiate()'
 
-      - name: Run every test script
+      - name: Run every test script (scripts/S<sec>_*/S<sec>_<subsec>_*/L*.jl)
         run: |
-          for script in scripts/*/L*.jl; do
+          julia --project=envs/resonator_field -e 'using Pkg; Pkg.instantiate()'
+          for script in scripts/S*/S*/L*.jl; do
+            echo "::group::$script"
+            case "$script" in
+              *L1-7_*) julia --project=envs/resonator_field -O1 "$script" ;;
+              *)       julia --project=. -O1 "$script" ;;
+            esac
+            echo "::endgroup::"
+          done
+
+      - name: Analytical figures, verification figures and tables
+        run: |
+          for script in scripts/S*/S*/*_figures.jl scripts/S*/S*/verification_tables.jl; do
             echo "::group::$script"
             julia --project=. -O1 "$script"
             echo "::endgroup::"
           done
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Generate the figures of scripts/paper_figures
-        run: |
-          pip install numpy==1.26.4 scipy==1.14.1 matplotlib==3.10.0
-          for f in scripts/paper_figures/fig_*.py; do python3 "$f"; done
-          julia --project=envs/paper_figures -e 'using Pkg; Pkg.instantiate()'
-          julia --project=envs/paper_figures scripts/paper_figures/fig_dispersion.jl
 
       - name: Upload figures, tables and processed data
         uses: actions/upload-artifact@v4

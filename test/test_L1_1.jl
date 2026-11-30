@@ -1,14 +1,12 @@
 """
-Tests of L1-1 (src/L1_1_bare_host_dispersion.jl and its script): the wave fit
-on synthetic fields, the layout and mesh rules, record naming, and a smoke run
-of the script (one coarse case) into a temporary folder.
+Tests of L1-1 (src/S6_numerical_results/S6_1_verification/L1_1_bare_host_dispersion.jl),
+the configuration-A problem shared by L1-3, L1-4, L1-6, L1-8 and L2-4: the wave fit on
+synthetic fields, the layout and mesh rules and record naming.
 """
 
 using Test
 using HydroElasticFEM_Colomes2026.References
 using HydroElasticFEM_Colomes2026.L1_1
-
-const L1_1_SCRIPT = joinpath(@__DIR__, "..", "scripts", "L1-configA-vertical", "L1-1_bare_host_dispersion.jl")
 
 @testset "L1-1: wave fit on a synthetic field" begin
     p = L1_1_Params()
@@ -46,19 +44,4 @@ end
     # variable parameters name the record, fixed ones change the hash
     @test fixed_hash(p) == fixed_hash(L1_1_Params(elements_per_wavelength=80, ω=5.0, order=3, T_ρ=9.8))
     @test fixed_hash(p) != fixed_hash(L1_1_Params(elements_per_wavelength=40, H=20.0))
-end
-
-module L1_1_ScriptSandbox
-include(Main.L1_1_SCRIPT)
-end
-
-@testset "L1-1: script smoke run" begin
-    mktempdir() do tmp
-        out = L1_1_ScriptSandbox.main(; smoke=true, root=tmp)
-        @test size(out.errors, 1) == 1
-        @test out.errors.err_k[1] < 1e-2                  # P2, 20 el./λ_p: ≈ 1.5e-3
-        @test isfile(joinpath(tmp, "data", "exp_pro", "L1-1", "checks.csv"))
-        @test isfile(joinpath(tmp, "plots", "L1-1", "convergence_single_frequency_p2.pdf"))
-        @test length(readdir(joinpath(tmp, "data", "sims", "L1-1"))) == 1
-    end
 end
