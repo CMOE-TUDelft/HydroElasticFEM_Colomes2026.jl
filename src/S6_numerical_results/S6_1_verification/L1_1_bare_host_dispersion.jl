@@ -277,7 +277,8 @@ function solve(p; ω::Real=p.ω, lay=layout(p), resonators::AbstractVector{Reson
     result = S.simulate(problem)
     ηh = result.solution[result.fmap[:η]]
     q = ComplexF64[first(get_free_dof_values(result.solution[result.fmap[Symbol("q$i")]])) for i in 1:N]
-    return (; ηh, q, lay, vm, ndofs=length(get_free_dof_values(result.solution)))
+    ϕh = result.solution[result.fmap[:ϕ]]   # fluid potential, kept for the field figures
+    return (; ηh, q, lay, vm, ndofs=length(get_free_dof_values(result.solution)), ϕh)
 end
 
 # ─── Post-processing ────────────────────────────────────────────────────────

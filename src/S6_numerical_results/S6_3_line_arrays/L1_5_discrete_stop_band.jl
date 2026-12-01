@@ -199,7 +199,8 @@ function solve_cell(p, ω::Real; L::Real, nx::Int, x_load::AbstractVector{<:Real
     result = S.simulate(problem)
     ηh = result.solution[result.fmap[:η]]
     q = ComplexF64[first(get_free_dof_values(result.solution[result.fmap[Symbol("q$i")]])) for i in 1:N]
-    return (; ηh, q, ndofs=length(get_free_dof_values(result.solution)), vm)
+    ϕh = result.solution[result.fmap[:ϕ]]   # fluid potential, kept for the field figures
+    return (; ηh, q, ndofs=length(get_free_dof_values(result.solution)), vm, ϕh)
 end
 
 """

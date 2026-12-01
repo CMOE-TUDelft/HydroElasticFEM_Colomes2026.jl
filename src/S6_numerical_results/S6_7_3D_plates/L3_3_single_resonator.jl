@@ -254,7 +254,7 @@ function solve_one(p, l, ω; res=nothing, rec, tag)
     ηh = uh[fmap[:η]]
     η0 = eval_on_plate(ηh, [Point(0.0, 0.0, p.H)])[1]
     q = isnothing(res) ? NaN + 0im : ComplexF64(get_free_dof_values(uh[fmap[:q1]])[1])
-    return ηh, η0, q
+    return ηh, η0, q, uh, fmap          # uh, fmap: full solution for the field figures (callers may ignore them)
 end
 
 """

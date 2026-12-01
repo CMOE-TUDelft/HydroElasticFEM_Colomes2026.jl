@@ -1,0 +1,94 @@
+% =============================================================================
+% Field figures, lead figure of each of Sections 6.2–6.7 (results.tex).
+% Staged for review: copy each block into results.tex at the indicated place.
+% Figures: plots/F6-<k>/field.pdf -> figures/F6_<k>_field.pdf
+% (scripts/S6_numerical_results/field_figures/F6_<k>_*.jl; listed in
+% scripts/export_paper_assets.jl).
+% =============================================================================
+
+
+% -----------------------------------------------------------------------------
+% 6.2  Insert right after \subsection{...}\label{subsec:res_single}:
+%      lead sentence as the first sentence of the first paragraph, then the figure.
+% -----------------------------------------------------------------------------
+
+Figure~\ref{fig:F6_2_field} shows the computed fields of a single resonator at three operating points: the lossless resonator at the renormalised resonance reflects the plate wave totally, the critically coupled one absorbs half of it, and slightly off resonance the plate is almost transparent.
+
+\begin{figure*}[pos=!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/F6_2_field.pdf}
+    \caption{Fields of a single resonator on the infinite plate ($T_\rho=0$, $p=3$, ten elements per wavelength), incident wave from the left, resonator at $x_r$ ($\blacktriangledown$). (a) $c_r=0$ at $\widetilde\omega_r$; (b) $c_r=c_{\rm crit}$ at $\widetilde\omega_r$; (c) $c_r=0$ at $\widetilde\omega_r(1+5/Q_{\rm rad})$. Strips: envelope $|\eta|/|\eta_I|$ (blue, shaded symmetric) and snapshot $\operatorname{Re}(\eta/\eta_I)$ (grey). Fluid: scattered potential $\operatorname{Re}(\phi-\phi_{\rm inc})/\phi_I$ over one wavelength of depth, at the phase where the incident wave is real. Bars: $|\mathcal{R}|^2$, $|\mathcal{T}|^2$ and $\mathcal{A}$, from the same solves (equal to the values of Figure~\ref{fig:single_resonator} to $10^{-8}$). The resonator amplitude is $|q|/|\eta_I|=53.6$, $26.8$ and $5.1$.}
+    \label{fig:F6_2_field}
+\end{figure*}
+
+
+% -----------------------------------------------------------------------------
+% 6.3  Insert right after \subsection{...}\label{subsec:res_lattice}.
+% -----------------------------------------------------------------------------
+
+The Bloch modes at the band edges and at the hybridisation point are shown in Figure~\ref{fig:F6_3_modes}: at the lower edge neighbouring resonators move in antiphase, at the upper edge all resonators move in phase while the plate is nearly at rest, and at $Q=k_c$ the fluid takes part down to a depth of about $1/k_c$.
+
+\begin{figure*}[pos=!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/F6_3_field.pdf}
+    \caption{Bloch modes of line arrays ($T_\rho=0$, $p=3$), computed as the response of a periodic supercell driven at $\omega_{\rm pole}(1+10^{-7})$ and shown over eight cells. Top: $a=1~\si{\meter}$, (a) lower edge $\omega_X$ ($Qa=\pi$) and (b) upper edge $\omega_\Gamma$ ($Q=0$). Bottom: $\varepsilon_s=1/8$, (c) lower and (d) upper hybrid mode at $Q=k_c$; dashed: $z=-1/k_c$. Fluid: displacement potential $\operatorname{Re}\psi$, $\psi=\phi/(-\mathrm{i}\omega)$, which is in phase with $\eta$ and $q$, normalised per panel. Plate line and resonator glyphs: $0.4a\operatorname{Re}\eta$ and $0.4a\operatorname{Re}q$ for $\max|q|=1$; the mass colour gives $\arg(q/\eta)$. Leakage into the other Bloch modes is below $10^{-5}$.}
+    \label{fig:F6_3_modes}
+\end{figure*}
+
+
+% -----------------------------------------------------------------------------
+% 6.4  Insert right after \subsection{...}\label{subsec:res_arrays}.
+% -----------------------------------------------------------------------------
+
+Figure~\ref{fig:F6_4_array} shows the fields of a finite array of $20$ resonators across the stop band: the wave decays exponentially inside the array, and high in the band the decay saturates at the rate of the evanescent fluid mode, which fills the depth below the array.
+
+\begin{figure*}[pos=!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/F6_4_field.pdf}
+    \caption{Finite array of $N=20$ lossless resonators ($a=1~\si{\meter}$, $T_\rho=0$, $p=3$), incident wave from the left. (a) $\log_{10}|\eta|/|\eta_I|$ against position and frequency; white lines: first and last resonator; dashed: $\omega_X$ and $\omega_\Gamma$. (b) Resonator amplitudes $|q_n|/|\eta_I|$ at three frequencies in the stop band; dashed: decay rate $\operatorname{Im}Q$ of the Bloch mode at the zone boundary; dotted: decay rate of the evanescent continuation. (c, d) $\log_{10}|\phi|/|\phi_I|$ over the full depth at $\omega=9.70$ and $9.95~\si{\radian\per\second}$; $\blacktriangledown$: resonators. $|\mathcal{T}|$ from the same solves equals Figure~\ref{fig:fe_transmission}.}
+    \label{fig:F6_4_array}
+\end{figure*}
+
+
+% -----------------------------------------------------------------------------
+% 6.5  Insert right after \subsection{...}\label{subsec:res_finite}.
+% -----------------------------------------------------------------------------
+
+Figure~\ref{fig:F6_5_freeplate} shows the fields of a $5~\si{\meter}$ plate in open water with one critically damped resonator at two mirror positions: at $x_1=0.55~\si{\meter}$ the upstream wave is almost purely travelling and $94\%$ of the energy is absorbed, while at $x_1=4.45~\si{\meter}$ a standing wave forms upstream and only $6\%$ is absorbed.
+
+\begin{figure*}[pos=!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/F6_5_field.pdf}
+    \caption{Free plate in open water ($L_p=5~\si{\meter}$, $T_\rho=0$, $H=10~\si{\meter}$, $p=3$), regular wave from the left at $\widetilde\omega=10.076~\si{\radian\per\second}$. (a) Bare plate; (b) critically damped resonator ($m_{\rho,r}=0.01~\si{\meter\squared}$, $\omega_r=10~\si{\radian\per\second}$, $\zeta_{\rm crit}=0.0074$) at $x_1=0.55~\si{\meter}$; (c) the same resonator at the mirror position $x_1=4.45~\si{\meter}$. Fluid: $\operatorname{Re}\phi/\phi_I$, $\phi_I=-\mathrm{i}gA/\omega$ the incident surface potential; surface: $0.12~\si{\meter}\times\operatorname{Re}(\kappa/A)$ in open water (thin) and $\operatorname{Re}(\eta/A)$ on the plate (thick); dotted: upstream envelope $\pm|\kappa|/A$. Bars: $|\mathcal{R}|^2$, $|\mathcal{T}|^2$ and $\mathcal{A}$; $\mathcal{A}$ equals the bound to $5\times10^{-5}$. (d) Bound $\mathcal{A}_{\max}(x_1)$ (solid) and $\gamma_r(x_1)$ (dashed, right axis) along the plate, Figure~\ref{fig:fe_asym}.}
+    \label{fig:F6_5_freeplate}
+\end{figure*}
+
+
+% -----------------------------------------------------------------------------
+% 6.6  Insert at the end of the first paragraph of \subsection{Graded arrays}
+%      (after "...balances the dashpot power to $10^{-6}$."), then the figure.
+% -----------------------------------------------------------------------------
+
+Figure~\ref{fig:F6_6_graded} shows how the linearly graded array absorbs each frequency: the energy is taken by the resonators just upstream of the resonance point $x^*(\omega)$, along the WKB line.
+
+\begin{figure*}[pos=!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/F6_6_field.pdf}
+    \caption{Linearly graded array ($\omega_r$ from $10$ to $1~\si{\radian\per\second}$ over $L_g=500~\si{\meter}$, $a=1~\si{\meter}$, $\zeta=0.02$, uniform loading). (a) Power absorbed by each resonator, normalised by the incident flux, against position, at $17$ frequencies (baselines at $\omega$); solid: $\omega_r(x)$; dashed: WKB peak $x^*-\zeta\ell\Theta/(2\pi)$; dotted: $\pm\zeta\ell c(\Theta)$, equation~\eqref{eq:fwhm}. (b) Envelope $|\eta|/|\eta_I|$ at $\omega=2$, $3$, $5$ and $7~\si{\radian\per\second}$; dashed: $x^*(\omega)$. (c) Snapshot $\operatorname{Re}(\eta/\eta_I)$ and envelope at $\omega=5~\si{\radian\per\second}$ near $x^*$. The summed absorption equals the values of Figure~\ref{fig:wkb} to $10^{-8}$.}
+    \label{fig:F6_6_graded}
+\end{figure*}
+
+
+% -----------------------------------------------------------------------------
+% 6.7  Insert at the end of the first paragraph of \subsection{Three-dimensional
+%      plates} (after "...within $1.7\%$."), then the figure.
+% -----------------------------------------------------------------------------
+
+The scattered and total fields synthesised from this one solve are shown in Figure~\ref{fig:F6_7_3D}: the lossless resonator radiates an isotropic circular wave, and at critical coupling it casts a shadow behind it, the field picture of the optical theorem.
+
+\begin{figure*}[pos=!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/F6_7_field.pdf}
+    \caption{Point resonator on a large plate (test V11, $\widetilde\omega=9.9506~\si{\radian\per\second}$), unit plane wave $\eta_{\rm inc}=\mathrm{e}^{\mathrm{i}k_0x}$ along $x$; fields from one bare-plate solve, $\eta_{\rm sc}=F_1G_h$, mirrored from the quarter domain. (a) Relief of $\operatorname{Re}\eta_{\rm sc}$ at $\zeta=0$ for $r\le4.5\lambda_p$ (near-field peak clipped); (b) $|\eta_{\rm sc}|$ at $\zeta=0$; (c) $|\eta_{\rm tot}|$ at $\zeta_{\rm crit}$, where $|F_1|$ is half its lossless value; (d) scattered displacement potential $k_0\operatorname{Re}\psi_{\rm sc}$, $\psi=\phi/(-\mathrm{i}\omega)$, on the plane $y=0$ at $\zeta=0$. $G_h(\mathbf{0})$ equals the value of Figure~\ref{fig:L3_3} to round-off.}
+    \label{fig:F6_7_3D}
+\end{figure*}

@@ -44,7 +44,17 @@ const ASSETS = [
     ("S6_5", "S6_numerical_results/S6_5_finite_structures/L2-5_finite_size_dilution.jl", "plots/L2-5/splitting.png", "figures/L2_5_splitting.png"),
     ("S6_6", "S6_numerical_results/S6_6_graded_arrays/L2-6_graded_arrays.jl", "plots/L2-6/footprint_wkb.png", "figures/L2_6_footprint_wkb.png"),
     ("S6_7", "S6_numerical_results/S6_7_3D_plates/L3-3_single_resonator.jl", "plots/L3-3/single_resonator.png", "figures/L3_3_single_resonator.png"),
+    # Field figures (lead figure of each subsection 6.2–6.7)
+    ("S6_2", "S6_numerical_results/field_figures/F6_2_single_resonator_field.jl", "plots/F6-2/field.pdf", "figures/F6_2_field.pdf"),
+    ("S6_3", "S6_numerical_results/field_figures/F6_3_bloch_modes_field.jl", "plots/F6-3/field.pdf", "figures/F6_3_field.pdf"),
+    ("S6_4", "S6_numerical_results/field_figures/F6_4_finite_array_field.jl", "plots/F6-4/field.pdf", "figures/F6_4_field.pdf"),
+    ("S6_5", "S6_numerical_results/field_figures/F6_5_free_plate_field.jl", "plots/F6-5/field.pdf", "figures/F6_5_field.pdf"),
+    ("S6_6", "S6_numerical_results/field_figures/F6_6_graded_array_field.jl", "plots/F6-6/field.pdf", "figures/F6_6_field.pdf"),
+    ("S6_7", "S6_numerical_results/field_figures/F6_7_3D_resonator_field.jl", "plots/F6-7/field.pdf", "figures/F6_7_field.pdf"),
     # Supplementary material
+    ("SM", "S6_numerical_results/field_figures/animations.jl", "plots/F6-2/anim.mp4", "supplementary/animations/A6_2.mp4"),
+    ("SM", "S6_numerical_results/field_figures/animations.jl", "plots/F6-5/anim.mp4", "supplementary/animations/A6_5.mp4"),
+    ("SM", "S6_numerical_results/field_figures/animations.jl", "plots/F6-7/anim.mp4", "supplementary/animations/A6_7.mp4"),
     ("SM", "S6_numerical_results/S6_2_single_resonator/L1-3_single_line_resonator.jl", "plots/L1-3/convergence_p2.png", "supplementary/figures/L1_3_convergence_p2.png"),
     ("SM", "S6_numerical_results/S6_2_single_resonator/L1-3_single_line_resonator.jl", "plots/L1-3/convergence_p3.png", "supplementary/figures/L1_3_convergence_p3.png"),
     ("SM", "S6_numerical_results/S6_4_finite_arrays/L1-4_finite_array_foldy.jl", "plots/L1-4/transmission.png", "supplementary/figures/L1_4_transmission.png"),
