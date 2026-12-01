@@ -1,6 +1,6 @@
 #=
 L2-2 — Woodbury equivalence: monolithic FE and Foldy with the FE transfer compliance.
-Pre- and post-processing of the test defined in src/S6_numerical_results/S6_1_verification/L2_2_woodbury.jl.
+Pre- and post-processing of the test defined in src/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/L2_2_woodbury.jl.
 
 Study: the L2-1 channel (P1 plate, L_p = 20 m, H = 10 m, open water of 6
 evanescent decay lengths on each side), 8 elements per wavelength, p = 3; resonators at the 20 regular points;
@@ -20,7 +20,7 @@ Outputs:
   plots/L2-2/          woodbury.pdf/png (differences against ω; |η| along the plate at ω = 10)
 
 Run:
-  julia --project -O1 scripts/S6_numerical_results/S6_1_verification/L2-2_woodbury.jl [--smoke] [--force]
+  julia --project -O1 scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/L2-2_woodbury.jl [--smoke] [--force]
 =#
 
 using DrWatson
@@ -33,7 +33,7 @@ import HydroElasticFEM
 using HydroElasticFEM_Colomes2026.L2_2
 
 const TEST_ID = "L2-2"
-const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
+const REPO = normpath(joinpath(@__DIR__, "..", "..", "..", ".."))
 
 const STUDY_W = (2.0, 5.0, 8.0, 8.5, 9.0, 9.5, 9.8, 10.0, 10.2, 10.5, 11.0, 12.0)
 const SETS = (:identical, :random, :graded)

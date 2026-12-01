@@ -22,10 +22,10 @@ jobs:
             using Pkg;
             Pkg.instantiate()'
 
-      - name: Run every test script (scripts/S<sec>_*/S<sec>_<subsec>_*/L*.jl)
+      - name: Run every test script (scripts/S<sec>_*/S<sec>_<subsec>_*/[S<sec>_<subsubsec>_*/]L*.jl)
         run: |
           julia --project=envs/resonator_field -e 'using Pkg; Pkg.instantiate()'
-          for script in scripts/S*/S*/L*.jl; do
+          for script in scripts/S*/S*/L*.jl scripts/S*/S*/S*/L*.jl; do
             echo "::group::$script"
             case "$script" in
               *L1-7_*) julia --project=envs/resonator_field -O1 "$script" ;;
@@ -36,7 +36,7 @@ jobs:
 
       - name: Analytical figures, verification figures and tables
         run: |
-          for script in scripts/S*/S*/*_figures.jl scripts/S*/S*/verification_tables.jl; do
+          for script in scripts/S*/S*/*_figures.jl scripts/S6_*/S6_1_*/S6_1_*/S6_1_*_tables.jl scripts/S6_*/S6_1_*/S6_1_*/S6_1_*_figure.jl; do
             echo "::group::$script"
             julia --project=. -O1 "$script"
             echo "::endgroup::"

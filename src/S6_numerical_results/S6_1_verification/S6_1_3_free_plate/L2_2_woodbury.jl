@@ -39,7 +39,7 @@ f = (diag(1/α) − G_B)⁻¹ g_s, η = g_s + G_B f, q = f/(ω²m). Relative dif
 
 ## Reproduce
 
-    julia --project -O1 scripts/S6_numerical_results/S6_1_verification/L2-2_woodbury.jl
+    julia --project -O1 scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/L2-2_woodbury.jl
 """
 module L2_2
 

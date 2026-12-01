@@ -12,7 +12,7 @@ This repository contains the scripts that generate every figure and table of the
 | `S3_local_theory/S3_2_homogeneous/` | §3.2 Homogeneous resonator population | `S3_2_homogeneous_figures.jl` (analytical: local branches, fluid dilution) |
 | `S4_discrete_theory/S4_1_single_resonator/` | §4.1 A single resonator on an infinite plate | `S4_1_single_resonator_figures.jl` (analytical: optimal damping) |
 | `S4_discrete_theory/S4_2_bloch_lattices/` | §4.2 Bloch lattices | `S4_2_lattice_figures.jl` (analytical: lattice bands, stop band vs spacing) |
-| `S6_numerical_results/S6_1_verification/` | §6.1 Verification tests | `verification_figures.jl` (convergence figures), `verification_tables.jl` (Tables of §6.1), `L2-2_woodbury.jl`, `L3-2_point_resonator.jl` |
+| `S6_numerical_results/S6_1_verification/` | §6.1 Verification tests | one folder per subsubsection (`S6_1_1_infinite_plate/` … `S6_1_4_3D_plates/`), each with one script per test `V*_<name>.jl` (its table column, result rows and figure panels), `S6_1_<k>_tables.jl` and `S6_1_<k>_figure.jl`; run scripts `L2-2_woodbury.jl` (§6.1.3) and `L3-2_point_resonator.jl` (§6.1.4). Map of tests, tables and figures: [`S6_1_verification/README.md`](scripts/S6_numerical_results/S6_1_verification/README.md) |
 | `S6_numerical_results/S6_2_single_resonator/` | §6.2 Single resonator | `L1-3_single_line_resonator.jl`, `L1-3b_damping_across_frequency.jl` |
 | `S6_numerical_results/S6_3_line_arrays/` | §6.3 Line arrays | `L1-5_discrete_stop_band.jl`, `L1-6_spacing_sweep.jl`, `L1-8_fluid_dilution.jl` |
 | `S6_numerical_results/S6_4_finite_arrays/` | §6.4 Finite arrays | `L1-4_finite_array_foldy.jl` |
@@ -54,11 +54,11 @@ HydroElasticFEM.jl is tracked from its `main` branch; the Manifest pin is stored
 
 ```bash
 # 1. the tests (each writes data/exp_pro/<id>/ and plots/<id>/)
-for s in scripts/S*/S*/L*.jl; do
+for s in scripts/S*/S*/L*.jl scripts/S*/S*/S*/L*.jl; do
   case "$s" in *L1-7_*) julia --project=envs/resonator_field -O1 "$s" ;; *) julia --project -O1 "$s" ;; esac
 done
 # 2. analytical figures, §6.1 convergence figures and tables (read data/exp_pro/)
-for s in scripts/S*/S*/*_figures.jl scripts/S*/S*/verification_tables.jl; do julia --project -O1 "$s"; done
+for s in scripts/S*/S*/*_figures.jl scripts/S6_*/S6_1_*/S6_1_*/S6_1_*_{tables,figure}.jl; do julia --project -O1 "$s"; done
 # 3. compare with the Overleaf project and print the copy commands
 julia scripts/export_paper_assets.jl
 ```

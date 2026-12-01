@@ -51,7 +51,7 @@ that each process stays under the 4 GB cap.
 
 ## Reproduce
 
-    julia --project -O1 scripts/S6_numerical_results/S6_1_verification/L3-2_point_resonator.jl --list
+    julia --project -O1 scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/L3-2_point_resonator.jl --list
 """
 module L3_2
 

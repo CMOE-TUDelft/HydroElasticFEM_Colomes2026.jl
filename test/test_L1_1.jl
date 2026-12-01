@@ -1,5 +1,5 @@
 """
-Tests of L1-1 (src/S6_numerical_results/S6_1_verification/L1_1_bare_host_dispersion.jl),
+Tests of L1-1 (src/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/L1_1_bare_host_dispersion.jl),
 the configuration-A problem shared by L1-3, L1-4, L1-6, L1-8 and L2-4: the wave fit on
 synthetic fields, the layout and mesh rules and record naming.
 """

@@ -25,12 +25,16 @@ const ASSETS = [
     ("S4_1", "S4_discrete_theory/S4_1_single_resonator/S4_1_single_resonator_figures.jl", "plots/S4_1/resonator_damping.png", "figures/resonator_damping.png"),
     ("S4_2", "S4_discrete_theory/S4_2_bloch_lattices/S4_2_lattice_figures.jl", "plots/S4_2/discrete_vs_homogenised_bands.png", "figures/discrete_vs_homogenised_bands.png"),
     ("S4_2", "S4_discrete_theory/S4_2_bloch_lattices/S4_2_lattice_figures.jl", "plots/S4_2/lattice_stopband.png", "figures/lattice_stopband.png"),
-    ("S6_1", "S6_numerical_results/S6_1_verification/verification_figures.jl", "plots/S6_1/fig_resonator_convergence.pdf", "figures/fig_resonator_convergence.pdf"),
-    ("S6_1", "S6_numerical_results/S6_1_verification/verification_figures.jl", "plots/S6_1/fig_lattice_convergence.pdf", "figures/fig_lattice_convergence.pdf"),
-    ("S6_1", "S6_numerical_results/S6_1_verification/verification_figures.jl", "plots/S6_1/fig_freeplate_convergence.pdf", "figures/fig_freeplate_convergence.pdf"),
-    ("S6_1", "S6_numerical_results/S6_1_verification/verification_figures.jl", "plots/S6_1/fig_3D_convergence.pdf", "figures/fig_3D_convergence.pdf"),
-    [("S6_1", "S6_numerical_results/S6_1_verification/verification_tables.jl", "plots/S6_1/verif_$(c)_$(k).tex", "tables/verif_$(c)_$(k).tex")
-     for c in ("A", "L", "B", "3D") for k in ("inputs", "results")]...,
+    # §6.1: per subsubsection, Tables tab:verif_<c>_in, tab:verif_<c>_res and one convergence figure
+    # (which test script V*.jl gives which column, rows and panels: S6_1_verification/README.md)
+    [(sec, "S6_numerical_results/S6_1_verification/$(dir)/$(sec)_tables.jl", "plots/S6_1/verif_$(c)_$(k).tex", "tables/verif_$(c)_$(k).tex")
+     for (sec, dir, c) in (("S6_1_1", "S6_1_1_infinite_plate", "A"), ("S6_1_2", "S6_1_2_periodic_supercell", "L"),
+                           ("S6_1_3", "S6_1_3_free_plate", "B"), ("S6_1_4", "S6_1_4_3D_plates", "3D"))
+     for k in ("inputs", "results")]...,
+    ("S6_1_1", "S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/S6_1_1_figure.jl", "plots/S6_1/fig_resonator_convergence.pdf", "figures/fig_resonator_convergence.pdf"),
+    ("S6_1_2", "S6_numerical_results/S6_1_verification/S6_1_2_periodic_supercell/S6_1_2_figure.jl", "plots/S6_1/fig_lattice_convergence.pdf", "figures/fig_lattice_convergence.pdf"),
+    ("S6_1_3", "S6_numerical_results/S6_1_verification/S6_1_3_free_plate/S6_1_3_figure.jl", "plots/S6_1/fig_freeplate_convergence.pdf", "figures/fig_freeplate_convergence.pdf"),
+    ("S6_1_4", "S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/S6_1_4_figure.jl", "plots/S6_1/fig_3D_convergence.pdf", "figures/fig_3D_convergence.pdf"),
     ("S6_2", "S6_numerical_results/S6_2_single_resonator/L1-3_single_line_resonator.jl", "plots/L1-3/response_curves.png", "figures/L1_3_response_curves.png"),
     ("S6_2", "S6_numerical_results/S6_2_single_resonator/L1-3b_damping_across_frequency.jl", "plots/L1-3b/zeta_opt.png", "figures/L1_3b_zeta_opt.png"),
     ("S6_3", "S6_numerical_results/S6_3_line_arrays/L1-5_discrete_stop_band.jl", "plots/L1-5/bands.png", "figures/L1_5_bands.png"),
@@ -106,12 +110,12 @@ function main(args)
         isempty(wanted) || any(w -> startswith(sec, w), wanted) || continue
         s, d = joinpath(REPO, src), joinpath(overleaf, dst)
         if !isfile(s)
-            println("MISSING   ", rpad(sec, 5), rpad(src, 48), " (run scripts/", script, ")")
+            println("MISSING   ", rpad(sec, 7), rpad(src, 48), " (run scripts/", script, ")")
             nmissing += 1
             continue
         end
         same = same_file(s, d)
-        println(rpad(same ? "identical" : (isfile(d) ? "differs" : "new"), 10), rpad(sec, 5), rpad(src, 48), " → ", dst)
+        println(rpad(same ? "identical" : (isfile(d) ? "differs" : "new"), 10), rpad(sec, 7), rpad(src, 48), " → ", dst)
         (all_cmds || !same) && push!(cmds, "cp \"$(s)\" \"$(d)\"")
     end
     println()

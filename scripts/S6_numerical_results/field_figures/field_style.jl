@@ -11,7 +11,7 @@ Visual language (the same in all six figures):
   - resonators: mass-spring glyph at the attachment, mass displaced by A·Re q and
     filled by the phase arg(q/η) on the cyclic colormap `CMAP_PHASE`;
   - energy bar: stacked |R|², |T|², 𝒜.
-Palette and type follow scripts/S6_numerical_results/S6_1_verification/verification_figures.jl.
+Palette and type follow scripts/S6_numerical_results/S6_1_verification/figures_common.jl.
 =#
 
 using CairoMakie

@@ -1,6 +1,6 @@
 #=
 L3-2 — point resonator on the 3D plate (port of the legacy VT3D_B, set P3).
-Pre- and post-processing of src/S6_numerical_results/S6_1_verification/L3_2_point_resonator.jl (problem and solves
+Pre- and post-processing of src/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/L3_2_point_resonator.jl (problem and solves
 are documented there).
 
 Cases (one Julia process per (C_ρ, level, part), each with one assembly and
@@ -27,9 +27,9 @@ Outputs (relative to the repository root):
   plots/L3-2/          point_resonator.{pdf,png}
 
 Run:
-  julia --project -O1 scripts/S6_numerical_results/S6_1_verification/L3-2_point_resonator.jl --list
-  julia --project -O0 --heap-size-hint=2500M scripts/S6_numerical_results/S6_1_verification/L3-2_point_resonator.jl --case 1
-  julia --project scripts/S6_numerical_results/S6_1_verification/L3-2_point_resonator.jl            # tables, checks, figure
+  julia --project -O1 scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/L3-2_point_resonator.jl --list
+  julia --project -O0 --heap-size-hint=2500M scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/L3-2_point_resonator.jl --case 1
+  julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/L3-2_point_resonator.jl            # tables, checks, figure
 =#
 
 using DrWatson                 # CairoMakie is loaded in `post` only (≈ 0.7 GB less per compute process)
@@ -42,7 +42,7 @@ import HydroElasticFEM
 using HydroElasticFEM_Colomes2026.L3_2
 
 const TEST_ID = "L3-2"
-const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
+const REPO = normpath(joinpath(@__DIR__, "..", "..", "..", ".."))
 # Far field: `--graded` = the first run (P3 legacy grading, far cells change with the level; 4 GB cap);
 # default = the refinement L3-2r of 2026-10-28 (nested fixed far field Δx = λ_p/16, Δy = W/14, levels
 # h_min = h_far/{1, 2, 4, 8}; 3D batch rules, 20 GB cap).
