@@ -10,7 +10,7 @@ Sources read by the helpers:
     over the cases named by a regular expression, and other CSV files of
     data/exp_pro/<id>/. A pattern that matches no check is an error, so a renamed
     check cannot silently drop a table cell;
-  - the `@with_kw struct L*_Params` defaults in src/ (function `P`).
+  - the `@with_kw struct <Module>Params` defaults in src/ (function `P`).
 =#
 
 const _VERIF_TABLES_COMMON = true
@@ -20,7 +20,8 @@ using Printf
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
 const EXP = joinpath(REPO, "data", "exp_pro")
 const SRC = joinpath(REPO, "src")
-const OUT_DEFAULT = joinpath(REPO, "plots", "S6_1")
+"Output folder of a script in `dir`: plots/ mirrors scripts/."
+plots_dir(dir) = joinpath(REPO, "plots", relpath(dir, joinpath(REPO, "scripts")))
 
 # ─── Reading ───────────────────────────────────────────────────────────────────
 
@@ -167,10 +168,10 @@ function results_tex(rows; order=true, w=order ? (1.0, 4.7, 4.4, 2.8, 1.7) : (1.
     return String(take!(io))
 end
 
-"Output folder from `--out DIR` in `args` (default plots/S6_1/)."
-function outdir(args)
+"Output folder from `--out DIR` in `args` (default: `plots_dir(dir)`, the mirror of the calling script's folder)."
+function outdir(args, dir)
     i = findfirst(==("--out"), args)
-    out = i === nothing ? OUT_DEFAULT : abspath(args[i+1])
+    out = i === nothing ? plots_dir(dir) : abspath(args[i+1])
     mkpath(out)
     return out
 end

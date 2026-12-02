@@ -7,9 +7,9 @@ fill-reducing ordering instead of UMFPACK's default (AMD on A + Aᵀ for the
 structurally symmetric FE pattern). METIS is part of Julia's SuiteSparse
 build (`libsuitesparse_jll`), so no new dependency is needed.
 
-L3-0 measured the gain on the 3D configuration-A matrices: the LU fill drops
+infinite_plate_3D_mesh_sizing measured the gain on the 3D configuration-A matrices: the LU fill drops
 1.8× at N = 76 k and the projected fill 2.4× at N = 470 k, the flops 7.6×
-(docs/L3_implementation_report.md, L3-0).
+(docs/L3_implementation_report.md, infinite_plate_3D_mesh_sizing).
 
 ## Use
 

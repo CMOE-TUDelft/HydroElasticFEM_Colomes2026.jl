@@ -8,14 +8,14 @@ figure. Two scripts per folder assemble them into the paper's outputs:
 - `S6_1_<k>_tables.jl` writes the inputs and results tables (Base Julia only);
 - `S6_1_<k>_figure.jl` writes the convergence figure (CairoMakie).
 
-These scripts read processed data only (`data/exp_pro/<test-id>/`). The FE
+These scripts read processed data only (`data/exp_pro/<run name>/`). The FE
 computations are done by the run scripts `L<x>-<y>_<name>.jl` of the tests. Most of
 them are in the §6.2–§6.7 folders, because the same runs also give the physics
-figures there. L2-2 and L3-2 appear only in §6.1, so their run scripts are here.
+figures there. finite_plate_2D_woodbury_update and finite_plate_3D_point_resonator appear only in §6.1, so their run scripts are here.
 
 ## Map: paper output → script
 
-| §     | Paper output | File in `plots/S6_1/` (Overleaf) | Written by | Content from |
+| §     | Paper output | File in `plots/S6_numerical_results/S6_1_verification/<subsubsection>/` (Overleaf) | Written by | Content from |
 | ----- | --- | --- | --- | --- |
 | 6.1.1 | Table `tab:verif_A_in`  | `verif_A_inputs.tex` (`tables/`) | `S6_1_1_infinite_plate/S6_1_1_tables.jl` | common rows: the tables script; columns: V1, V2, V3 |
 | 6.1.1 | Table `tab:verif_A_res` | `verif_A_results.tex` (`tables/`) | `S6_1_1_infinite_plate/S6_1_1_tables.jl` | rows V1, V2, V3 |
@@ -32,19 +32,19 @@ figures there. L2-2 and L3-2 appear only in §6.1, so their run scripts are here
 
 ## Map: test → run → paper output
 
-| Test | Script | FE run (test id → `data/exp_pro/<id>/`) | Inputs table | Results table | Figure panels |
+| Test | Script | FE run (reads `data/exp_pro/<run name>/`) | Inputs table | Results table | Figure panels |
 | --- | --- | --- | --- | --- | --- |
-| V1  | `S6_1_1_infinite_plate/V1_single_resonator.jl` | `S6_2_single_resonator/L1-3_single_line_resonator.jl` (L1-3) | `tab:verif_A_in` | `tab:verif_A_res`, 5 rows | `fig:convergence` (a), (b) |
-| V2  | `S6_1_1_infinite_plate/V2_damping_across_frequency.jl` | `S6_2_single_resonator/L1-3b_damping_across_frequency.jl` (L1-3b) | `tab:verif_A_in` | `tab:verif_A_res`, 5 rows | — |
-| V3  | `S6_1_1_infinite_plate/V3_finite_arrays.jl` | `S6_4_finite_arrays/L1-4_finite_array_foldy.jl` (L1-4) | `tab:verif_A_in` | `tab:verif_A_res`, 4 rows | `fig:convergence` (c) |
-| V4  | `S6_1_2_periodic_supercell/V4_band_edges.jl` | `S6_3_line_arrays/L1-5_discrete_stop_band.jl` (L1-5) | `tab:verif_L_in` | `tab:verif_L_res`, 5 rows | `fig:lattice_convergence` (a), (b) |
-| V5  | `S6_1_2_periodic_supercell/V5_spacing_law.jl` | `S6_3_line_arrays/L1-6_spacing_sweep.jl` (L1-6) | `tab:verif_L_in` | `tab:verif_L_res`, 3 rows | `fig:lattice_convergence` (c) |
-| V6  | `S6_1_2_periodic_supercell/V6_fluid_dilution.jl` | `S6_3_line_arrays/L1-8_fluid_dilution.jl` (L1-8) | `tab:verif_L_in` | `tab:verif_L_res`, 4 rows | — |
-| V7  | `S6_1_3_free_plate/V7_transfer_compliance.jl` | `S6_5_finite_structures/L2-1_transfer_compliance.jl` (L2-1) | `tab:verif_B_in` | `tab:verif_B_res`, 2 rows | `fig:freeplate_convergence` (a), (b) |
-| V8  | `S6_1_3_free_plate/V8_woodbury_update.jl` | `S6_1_verification/S6_1_3_free_plate/L2-2_woodbury.jl` (L2-2) | `tab:verif_B_in` | `tab:verif_B_res`, 2 rows | — |
-| V9  | `S6_1_3_free_plate/V9_absorption_bound.jl` | `S6_5_finite_structures/L2-4_asymmetric_absorption.jl` (L2-4) | `tab:verif_B_in` | `tab:verif_B_res`, 4 rows | `fig:freeplate_convergence` (c) |
-| V10 | `S6_1_4_3D_plates/V10_point_resonator.jl` | `S6_1_verification/S6_1_4_3D_plates/L3-2_point_resonator.jl` (L3-2) | `tab:verif_3D_in` | `tab:verif_3D_res`, 2 rows | `fig:3D_convergence` (a), (b) |
-| V11 | `S6_1_4_3D_plates/V11_capture_width.jl` | `S6_7_3D_plates/L3-3_single_resonator.jl` (L3-3) | `tab:verif_3D_in` | `tab:verif_3D_res`, 4 rows | `fig:3D_convergence` (c) |
+| V1  | `S6_1_1_infinite_plate/V1_infinite_plate_2D_single_resonator.jl` | `S6_2_single_resonator/infinite_plate_2D_single_resonator.jl` | `tab:verif_A_in` | `tab:verif_A_res`, 5 rows | `fig:convergence` (a), (b) |
+| V2  | `S6_1_1_infinite_plate/V2_infinite_plate_2D_optimal_damping.jl` | `S6_2_single_resonator/infinite_plate_2D_optimal_damping.jl` | `tab:verif_A_in` | `tab:verif_A_res`, 5 rows | — |
+| V3  | `S6_1_1_infinite_plate/V3_infinite_plate_2D_finite_array.jl` | `S6_4_finite_arrays/infinite_plate_2D_finite_array.jl` | `tab:verif_A_in` | `tab:verif_A_res`, 4 rows | `fig:convergence` (c) |
+| V4  | `S6_1_2_periodic_supercell/V4_periodic_supercell_2D_band_edges.jl` | `S6_3_line_arrays/periodic_supercell_2D_band_edges.jl` | `tab:verif_L_in` | `tab:verif_L_res`, 5 rows | `fig:lattice_convergence` (a), (b) |
+| V5  | `S6_1_2_periodic_supercell/V5_periodic_supercell_2D_spacing_law.jl` | `S6_3_line_arrays/periodic_supercell_2D_spacing_law.jl` | `tab:verif_L_in` | `tab:verif_L_res`, 3 rows | `fig:lattice_convergence` (c) |
+| V6  | `S6_1_2_periodic_supercell/V6_periodic_supercell_2D_fluid_dilution.jl` | `S6_3_line_arrays/periodic_supercell_2D_fluid_dilution.jl` | `tab:verif_L_in` | `tab:verif_L_res`, 4 rows | — |
+| V7  | `S6_1_3_free_plate/V7_finite_plate_2D_transfer_compliance.jl` | `S6_5_finite_structures/finite_plate_2D_transfer_compliance.jl` | `tab:verif_B_in` | `tab:verif_B_res`, 2 rows | `fig:freeplate_convergence` (a), (b) |
+| V8  | `S6_1_3_free_plate/V8_finite_plate_2D_woodbury_update.jl` | `S6_1_verification/S6_1_3_free_plate/finite_plate_2D_woodbury_update.jl` | `tab:verif_B_in` | `tab:verif_B_res`, 2 rows | — |
+| V9  | `S6_1_3_free_plate/V9_finite_plate_2D_asymmetric_absorption.jl` | `S6_5_finite_structures/finite_plate_2D_asymmetric_absorption.jl` | `tab:verif_B_in` | `tab:verif_B_res`, 4 rows | `fig:freeplate_convergence` (c) |
+| V10 | `S6_1_4_3D_plates/V10_finite_plate_3D_point_resonator.jl` | `S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator.jl` | `tab:verif_3D_in` | `tab:verif_3D_res`, 2 rows | `fig:3D_convergence` (a), (b) |
+| V11 | `S6_1_4_3D_plates/V11_infinite_plate_3D_single_resonator.jl` | `S6_7_3D_plates/infinite_plate_3D_single_resonator.jl` | `tab:verif_3D_in` | `tab:verif_3D_res`, 4 rows | `fig:3D_convergence` (c) |
 
 Run-script paths are relative to `scripts/S6_numerical_results/`.
 
@@ -52,7 +52,7 @@ Run-script paths are relative to `scripts/S6_numerical_results/`.
 
 ```bash
 # one test alone: prints its inputs column and its result rows (Base Julia)
-julia scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/V1_single_resonator.jl
+julia scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/V1_infinite_plate_2D_single_resonator.jl
 
 # the tables and the figure of one subsubsection
 julia scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/S6_1_1_tables.jl [--out DIR]

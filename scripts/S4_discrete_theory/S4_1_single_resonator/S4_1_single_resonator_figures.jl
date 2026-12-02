@@ -19,7 +19,7 @@ Source: split from scripts/S4_discrete_theory/S4_2_bloch_lattices/S4_2_lattice_f
 (ex panel (b) of lattice_design), port of scripts/paper_figures/fig_lattice_design.py.
 
 Outputs:
-  plots/S4_1/resonator_damping.{png,pdf}
+  plots/S4_discrete_theory/S4_1_single_resonator/resonator_damping.{png,pdf}
   (stdout: the ζ_opt and Q_rad values quoted in the remark on optimal damping)
 
 Run:
@@ -31,7 +31,7 @@ using Printf
 using HydroElasticFEM_Colomes2026.References
 
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const OUT = joinpath(REPO, "plots", "S4_1")
+const OUT = joinpath(REPO, "plots", relpath(@__DIR__, joinpath(REPO, "scripts")))   # plots/ mirrors scripts/
 
 # ─── Parameters (Table 1) ───────────────────────────────────────────────────
 

@@ -11,13 +11,14 @@ categorical slots of the validated dataviz palette.
 
 const _VERIF_FIGURES_COMMON = true
 
+isdefined(@__MODULE__, :_VERIF_TABLES_COMMON) || include(joinpath(@__DIR__, "tables_common.jl"))   # plots_dir, FLOOR
+
 using CairoMakie
 using CSV
 using DataFrames
 
 const FIG_REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
 const FIG_EXP = joinpath(FIG_REPO, "data", "exp_pro")
-const FIG_OUT = joinpath(FIG_REPO, "plots", "S6_1")
 
 # Figure size in pt (7.0 in wide); saved with 1 unit = 1 pt, PNG at 300 dpi.
 const WIDTH = 7.0 * 72
@@ -29,7 +30,7 @@ const INK, MUTED, GRID, FLOORBAND = "#2b2b2b", "#6b6b6b", "#e6e6e3", "#f1f1ef"
 const DASH = Linestyle([0.0, 4.0, 7.0])
 const MARKER = Dict(2 => :circle, 3 => :rect)
 
-# λ_p(ω_r)/a of the reference line array (L1-5 header): T_ρ = 0 and 9.8
+# λ_p(ω_r)/a of the reference line array (periodic_supercell_2D_band_edges header): T_ρ = 0 and 9.8
 # (converts elements per cell into elements per wavelength; used by V3, V4)
 const EPC_TO_EPW = Dict(0.0 => 2.29, 9.8 => 3.26)
 
@@ -98,11 +99,12 @@ function bottom_legend!(fig, elems, labels)
     rowgap!(fig.layout, 4)
 end
 
-function save_figure(fig, name)
-    mkpath(FIG_OUT)
-    save(joinpath(FIG_OUT, name * ".pdf"), fig; pt_per_unit=1)
-    save(joinpath(FIG_OUT, name * ".png"), fig; px_per_unit=300 / 72)
-    println("wrote ", joinpath(FIG_OUT, name), ".{pdf,png}")
+"Save `fig` as `name`.{pdf,png} in `dir` (default plots/ mirror of the calling script: `plots_dir(@__DIR__)`)."
+function save_figure(fig, name, dir)
+    mkpath(dir)
+    save(joinpath(dir, name * ".pdf"), fig; pt_per_unit=1)
+    save(joinpath(dir, name * ".png"), fig; px_per_unit=300 / 72)
+    println("wrote ", joinpath(dir, name), ".{pdf,png}")
 end
 
 # Computer Modern throughout, so that text and the LaTeX labels match (and the manuscript).

@@ -23,7 +23,7 @@ Sources: ports of scripts/paper_figures/fig_dispersion.jl (Plots.jl) and
 scripts/paper_figures/fig_graded_dilution.py (matplotlib).
 
 Outputs:
-  plots/S3_2/LRH_t0.png, plots/S3_2/LRH_tpositive.png, plots/S3_2/graded_dilution.{png,pdf}
+  plots/S3_local_theory/S3_2_homogeneous/LRH_t0.png, plots/S3_local_theory/S3_2_homogeneous/LRH_tpositive.png, plots/S3_local_theory/S3_2_homogeneous/graded_dilution.{png,pdf}
   (stdout: k_c markers and the dilution numbers quoted in the text)
 
 Run:
@@ -35,7 +35,7 @@ using Printf
 using HydroElasticFEM_Colomes2026.References
 
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const OUT = joinpath(REPO, "plots", "S3_2")
+const OUT = joinpath(REPO, "plots", relpath(@__DIR__, joinpath(REPO, "scripts")))   # plots/ mirrors scripts/
 
 # ─── Parameters (Table 1) ───────────────────────────────────────────────────
 

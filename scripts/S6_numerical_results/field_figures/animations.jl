@@ -1,16 +1,16 @@
 #=
-animations.jl — Supplementary animations of the field figures F6-2, F6-5 and F6-7.
+animations.jl — Supplementary animations of the field figures infinite_plate_2D_single_resonator_field, finite_plate_2D_asymmetric_absorption_field and infinite_plate_3D_single_resonator_field.
 
 One wave period of the time-harmonic fields, Re(F e^{-iωt}), from the complex
 grids stored by the figure scripts (data/sims/F6-k/fields.jld2); no new solves.
 Run the figure scripts first. Each animation shows three periods (48 frames per
 period, 24 frames/s, i.e. 6 s) and loops seamlessly.
 
-  A6-2  single resonator (Fig. F6-2): (a) total reflection, (b) critical coupling,
+  A6-2  single resonator (Fig. infinite_plate_2D_single_resonator_field): (a) total reflection, (b) critical coupling,
         (c) transparency; plate η/η_I and total fluid potential φ/φ_I.
-  A6-5  free plate in open water (Fig. F6-5): bare, x₁ = 0.55 m, x₁ = 4.45 m;
+  A6-5  free plate in open water (Fig. finite_plate_2D_asymmetric_absorption_field): bare, x₁ = 0.55 m, x₁ = 4.45 m;
         fluid φ/φ_I, surface, resonator mass.
-  A6-7  3D point resonator (Fig. F6-7): top view of Re η_tot at ζ = 0 and at
+  A6-7  3D point resonator (Fig. infinite_plate_3D_single_resonator_field): top view of Re η_tot at ζ = 0 and at
         ζ_crit (shadow).
 
 Outputs: plots/F6-k/anim.mp4 (and anim_frame0.png for checking)
@@ -18,13 +18,13 @@ Run: julia --project -O1 scripts/S6_numerical_results/field_figures/animations.j
 =#
 
 module M2
-include(joinpath(@__DIR__, "F6_2_single_resonator_field.jl"))
+include(joinpath(@__DIR__, "infinite_plate_2D_single_resonator_field.jl"))
 end
 module M5
-include(joinpath(@__DIR__, "F6_5_free_plate_field.jl"))
+include(joinpath(@__DIR__, "finite_plate_2D_asymmetric_absorption_field.jl"))
 end
 module M7
-include(joinpath(@__DIR__, "F6_7_3D_resonator_field.jl"))
+include(joinpath(@__DIR__, "infinite_plate_3D_single_resonator_field.jl"))
 end
 
 using CairoMakie
@@ -42,7 +42,7 @@ load(id) = wload(joinpath(S.REPO, "data", "sims", id, "fields.jld2"))
 snap(F, θ) = real.(F .* cis(-θ))
 
 function finish(fig, θ, id)
-    out = joinpath(S.REPO, "plots", id)
+    out = joinpath(S.REPO, "plots", S.PLOTS_SUBDIR, id)
     θ[] = 0.0
     save(joinpath(out, "anim_frame0.png"), fig; px_per_unit=PX)
     record(fig, joinpath(out, "anim.mp4"), phases(); framerate=FPS, px_per_unit=PX) do t
@@ -56,7 +56,7 @@ tlabel(θ) = lift(t -> @sprintf("ωt/2π = %.2f", mod(t / 2π, 1.0)), θ)
 
 # ─── A6-2 ───────────────────────────────────────────────────────────────────
 function anim2()
-    d = load("F6-2")
+    d = load("infinite_plate_2D_single_resonator_field")
     xs, zs, xr, λ = d["xs"], d["zs"], d["x_r"], d["lambda"]
     ξ, ζ = (xs .- xr) ./ λ, zs ./ λ
     θ = Observable(0.0)
@@ -89,12 +89,12 @@ function anim2()
         resize_to_layout!(fig)
         fig
     end
-    finish(fig, θ, "F6-2")
+    finish(fig, θ, "infinite_plate_2D_single_resonator_field")
 end
 
 # ─── A6-5 ───────────────────────────────────────────────────────────────────
 function anim5()
-    d = load("F6-5")
+    d = load("finite_plate_2D_asymmetric_absorption_field")
     xs, zs, g, LP = d["xs"], d["zs"], d["g"], d["Lp"]
     φI(c) = -im * g * c["A"] / c["omega"]
     lim = maximum(S.symlim(abs.(d[k]["phi"] ./ φI(d[k]))) for k in ("a", "b", "c"))
@@ -156,12 +156,12 @@ function anim5()
         resize_to_layout!(fig)
         fig
     end
-    finish(fig, θ, "F6-5")
+    finish(fig, θ, "finite_plate_2D_asymmetric_absorption_field")
 end
 
 # ─── A6-7 ───────────────────────────────────────────────────────────────────
 function anim7()
-    d = load("F6-7")
+    d = load("infinite_plate_3D_single_resonator_field")
     λ = d["lambda"]
     f0, fc = M7.fields(d, 0.0), M7.fields(d, d["zeta_crit"])
     ξ = f0.x ./ λ
@@ -184,7 +184,7 @@ function anim7()
         resize_to_layout!(fig)
         fig
     end
-    finish(fig, θ, "F6-7")
+    finish(fig, θ, "infinite_plate_3D_single_resonator_field")
 end
 
 function main(args=ARGS)
