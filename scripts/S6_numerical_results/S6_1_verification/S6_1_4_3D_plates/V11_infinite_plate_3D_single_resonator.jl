@@ -11,7 +11,7 @@ Assembled by S6_1_4_tables.jl (tables) and S6_1_4_figure.jl (figure).
 
 FE run (infinite_plate_3D_single_resonator, also the source of Figure fig:L3_3 in §6.7):
   scripts/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator.jl
-Data read: data/exp_pro/infinite_plate_3D_single_resonator/checks.csv, frequencies.csv, zeta_sweep.csv
+Data read: data/exp_pro/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator/checks.csv, frequencies.csv, zeta_sweep.csv
 
 Run alone (Base Julia), to print its table cells:
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/V11_infinite_plate_3D_single_resonator.jl

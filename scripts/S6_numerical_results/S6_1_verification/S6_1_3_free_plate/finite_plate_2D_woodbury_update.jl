@@ -15,8 +15,8 @@ G_{B,h}, also a round-off measure, reaches 5e-10, so the matrix tolerance 1e-10
 is below the attainable level; both are reported.
 
 Outputs:
-  data/sims/finite_plate_2D_woodbury_update/      one DrWatson record per case
-  data/exp_pro/finite_plate_2D_woodbury_update/   errors.csv, checks.csv
+  data/sims/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/finite_plate_2D_woodbury_update/      one DrWatson record per case
+  data/exp_pro/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/finite_plate_2D_woodbury_update/   errors.csv, checks.csv
   plots/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/finite_plate_2D_woodbury_update/          woodbury.pdf/png (differences against ω; |η| along the plate at ω = 10)
 
 Run:
@@ -34,7 +34,7 @@ using HydroElasticFEM_Colomes2026.FinitePlate2DWoodburyUpdate
 
 const TEST_ID = "finite_plate_2D_woodbury_update"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 
 const STUDY_W = (2.0, 5.0, 8.0, 8.5, 9.0, 9.5, 9.8, 10.0, 10.2, 10.5, 11.0, 12.0)
 const SETS = (:identical, :random, :graded)
@@ -57,7 +57,7 @@ function hefem_pin()
 end
 
 function simulate(p::FinitePlate2DWoodburyUpdateParams; root::AbstractString=REPO, force::Bool=false)
-    path = joinpath(root, "data", "sims", TEST_ID)
+    path = joinpath(root, "data", "sims", SECTION_DIR, TEST_ID)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO,
                               storepatch=true, force=force) do p
         stats = @timed run_case(p)
@@ -121,11 +121,11 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO)
     records = [simulate(p; root=root, force=force) for p in cs]
     df = DataFrame([errors(p, d) for (p, d) in zip(cs, records)])
     ck = checks(df)
-    out = joinpath(root, "data", "exp_pro", TEST_ID)
+    out = joinpath(root, "data", "exp_pro", SECTION_DIR, TEST_ID)
     mkpath(out)
     CSV.write(joinpath(out, "errors.csv"), df)
     CSV.write(joinpath(out, "checks.csv"), ck)
-    plot_woodbury(df, cs, records, joinpath(root, "plots", PLOTS_SUBDIR, TEST_ID))
+    plot_woodbury(df, cs, records, joinpath(root, "plots", SECTION_DIR, TEST_ID))
     show(stdout, MIME"text/plain"(), df; allrows=true)
     println()
     @printf("%d/%d checks pass\n", count(ck.passed), nrow(ck))

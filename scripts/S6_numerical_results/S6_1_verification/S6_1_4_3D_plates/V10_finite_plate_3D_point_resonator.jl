@@ -10,7 +10,7 @@ Assembled by S6_1_4_tables.jl (tables) and S6_1_4_figure.jl (figure).
 
 FE run (finite_plate_3D_point_resonator; its figure goes to the supplementary material):
   scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator.jl
-Data read: data/exp_pro/finite_plate_3D_point_resonator/checks.csv, points.csv
+Data read: data/exp_pro/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator/checks.csv, points.csv
 
 Run alone (Base Julia), to print its table cells:
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/V10_finite_plate_3D_point_resonator.jl

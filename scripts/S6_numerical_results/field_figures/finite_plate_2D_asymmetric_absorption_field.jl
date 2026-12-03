@@ -6,7 +6,7 @@ wavelength (the profile mesh), regular wave incident from the left. Cases:
   (a) bare plate at ω̃ of (b);
   (b) critically damped resonator (m_ρ,r = 0.01, ω_r = 10) at x₁ = 0.55 m, bound 0.94;
   (c) the same resonator at the mirror position x₁ = 4.45 m, bound 0.06.
-ω̃(x₁) and γ_r(x₁) come from data/exp_pro/finite_plate_2D_asymmetric_absorption/profile.csv; ζ_crit solves
+ω̃(x₁) and γ_r(x₁) come from data/exp_pro/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_asymmetric_absorption/profile.csv; ζ_crit solves
 γ_d(ζ) = γ_r as in `FinitePlate2DAsymmetricAbsorption.run_case`. Monolithic solves (`FinitePlate2DTransferCompliance.build`, incident
 wave), fields from `FEFunction`. R, T from the open-water fits
 (`FinitePlate2DAsymmetricAbsorption.open_water_waves`), 𝒜 from the dashpot power. Check: 𝒜 of (b), (c)
@@ -17,7 +17,7 @@ Re φ/φ_I (φ_I = −igA/ω, the incident surface potential, so that φ/φ_I is
 surface z = s·Re(κ/A) (thin) and s·Re(η/A) (thick), resonator glyph; energy
 bars; (d) bound along the plate (profile) with γ_r on a twin axis.
 
-Outputs: data/sims/finite_plate_2D_asymmetric_absorption_field/fields.jld2, plots/S6_numerical_results/field_figures/finite_plate_2D_asymmetric_absorption_field/field.{pdf,png}
+Outputs: data/sims/S6_numerical_results/field_figures/finite_plate_2D_asymmetric_absorption_field/fields.jld2, plots/S6_numerical_results/field_figures/finite_plate_2D_asymmetric_absorption_field/field.{pdf,png}
 Run: julia --project -O1 scripts/S6_numerical_results/field_figures/finite_plate_2D_asymmetric_absorption_field.jl [--force]
 =#
 
@@ -40,7 +40,7 @@ const XS = (b=0.55, c=4.45)
 const OPEN = 3.0                       # open water shown on each side (m)
 const DEPTH = 1.5                      # depth shown (m)
 
-profile() = filter(r -> r.Lp == LP, CSV.read(joinpath(REPO, "data", "exp_pro", "finite_plate_2D_asymmetric_absorption", "profile.csv"), DataFrame))
+profile() = filter(r -> r.Lp == LP, CSV.read(joinpath(test_datadir(REPO, "exp_pro", "finite_plate_2D_asymmetric_absorption"), "profile.csv"), DataFrame))
 
 "One monolithic solve with an incident wave: fields on the display grid, R, T, 𝒜."
 function solve_case(p, ω, xs_res, res, xg, zg)
@@ -174,7 +174,7 @@ function plot(d)
 end
 
 function main(args=ARGS)
-    data, _ = produce_or_load(Dict("figure" => ID), joinpath(REPO, "data", "sims", ID);
+    data, _ = produce_or_load(Dict("figure" => ID), joinpath(REPO, "data", "sims", SECTION_DIR, ID);
                               filename=cfg -> "fields", tag=true, gitpath=REPO,
                               force="--force" in args) do cfg
         compute()

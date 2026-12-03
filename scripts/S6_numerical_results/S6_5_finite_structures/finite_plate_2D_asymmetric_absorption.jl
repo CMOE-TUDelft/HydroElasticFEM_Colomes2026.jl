@@ -25,8 +25,8 @@ Acceptance (test matrix §L2.4):
   - type D: bound on the two meshes, to 1e-3, where both exist.
 
 Outputs:
-  data/sims/finite_plate_2D_asymmetric_absorption/      one DrWatson record per case (profile cases in profile/)
-  data/exp_pro/finite_plate_2D_asymmetric_absorption/   errors.csv, absorption.csv (𝒜 against ζ), checks.csv; profile.csv (bound along the
+  data/sims/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_asymmetric_absorption/      one DrWatson record per case (profile cases in profile/)
+  data/exp_pro/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_asymmetric_absorption/   errors.csv, absorption.csv (𝒜 against ζ), checks.csv; profile.csv (bound along the
                        plate), profile_errors.csv, profile_checks.csv (kept apart: the verification
                        tables read errors.csv and checks.csv)
   plots/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_asymmetric_absorption/          bound.pdf/png (bound and max 𝒜 against x₁/L_p), absorption.pdf/png
@@ -46,7 +46,7 @@ using HydroElasticFEM_Colomes2026.FinitePlate2DAsymmetricAbsorption
 
 const TEST_ID = "finite_plate_2D_asymmetric_absorption"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 const PROFILE_DIR = "profile"
 
 positions(L) = sort(unique([L / 2, L / 4, L / 8, 0.25, L - L / 4, L - L / 8, L - 0.25]))
@@ -82,7 +82,7 @@ function hefem_pin()
 end
 
 function simulate(p::FinitePlate2DAsymmetricAbsorptionParams; root::AbstractString=REPO, force::Bool=false, sub::AbstractString="")
-    path = joinpath(root, "data", "sims", TEST_ID, sub)
+    path = joinpath(root, "data", "sims", SECTION_DIR, TEST_ID, sub)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO,
                               storepatch=true, force=force) do p
         stats = @timed run_case(p)
@@ -228,7 +228,7 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO,
     pe = isempty(ps) ? filter(r -> false, df) : DataFrame([errors(p, d) for (p, d) in zip(ps, precords)])
     pck = nrow(pe) == 0 ? DataFrame() : checks(pe)
     bp = bound_profile(df, pe)
-    out = joinpath(root, "data", "exp_pro", TEST_ID)
+    out = joinpath(root, "data", "exp_pro", SECTION_DIR, TEST_ID)
     mkpath(out)
     CSV.write(joinpath(out, "errors.csv"), df)
     CSV.write(joinpath(out, "absorption.csv"), ab)
@@ -236,7 +236,7 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO,
     CSV.write(joinpath(out, "profile.csv"), bp)
     CSV.write(joinpath(out, "profile_errors.csv"), pe)
     CSV.write(joinpath(out, "profile_checks.csv"), pck)
-    plots(df, ab, bp, joinpath(root, "plots", PLOTS_SUBDIR, TEST_ID))
+    plots(df, ab, bp, joinpath(root, "plots", SECTION_DIR, TEST_ID))
     show(stdout, MIME"text/plain"(), select(df, :Lp, :x1, :elements_per_wavelength, :omega_tilde, :bound, :max_absorbed,
                                             :absorbed_crit, :absorbed_mono, :power_err, :radiation_in, :wall_time_s); allrows=true)
     println()

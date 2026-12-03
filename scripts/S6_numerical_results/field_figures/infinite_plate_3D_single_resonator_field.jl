@@ -18,7 +18,7 @@ Figure (full width):
   (b) |η_sc| at ζ = 0 (top view); (c) |η_tot| at ζ_crit: forward shadow;
   (d) Re ψ_tot on the plane y = 0 at ζ_crit.
 
-Outputs: data/sims/infinite_plate_3D_single_resonator_field/fields.jld2, plots/S6_numerical_results/field_figures/infinite_plate_3D_single_resonator_field/field.{pdf,png}
+Outputs: data/sims/S6_numerical_results/field_figures/infinite_plate_3D_single_resonator_field/fields.jld2, plots/S6_numerical_results/field_figures/infinite_plate_3D_single_resonator_field/field.{pdf,png}
 Run (alone: ~3 min, ~9 GB): julia --project -O1 scripts/S6_numerical_results/field_figures/infinite_plate_3D_single_resonator_field.jl [--force]
 =#
 
@@ -44,7 +44,7 @@ function compute()
     rec = Dict{String,Any}()
     ηh, η0, _, uh, fmap = InfinitePlate3DSingleResonator.solve_one(p, l, p.ω; rec=rec, tag="bare")
     G0 = η0 / p.f
-    path = joinpath(REPO, "data", "sims", "infinite_plate_3D_single_resonator")
+    path = test_datadir(REPO, "sims", "infinite_plate_3D_single_resonator")
     f = only(filter(n -> startswith(n, "epw=4.5_frame=3.0_full=false_monolithic=false_order=3_r_sponge=5.0_ω=9.95_"),
                     readdir(path)))
     G0rec = wload(joinpath(path, f))["G0"]
@@ -131,7 +131,7 @@ function plot(d)
 end
 
 function main(args=ARGS)
-    data, _ = produce_or_load(Dict("figure" => ID), joinpath(REPO, "data", "sims", ID);
+    data, _ = produce_or_load(Dict("figure" => ID), joinpath(REPO, "data", "sims", SECTION_DIR, ID);
                               filename=cfg -> "fields", tag=true, gitpath=REPO,
                               force="--force" in args) do cfg
         compute()

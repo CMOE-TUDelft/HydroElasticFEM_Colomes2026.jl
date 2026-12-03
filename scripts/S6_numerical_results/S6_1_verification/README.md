@@ -8,7 +8,7 @@ figure. Two scripts per folder assemble them into the paper's outputs:
 - `S6_1_<k>_tables.jl` writes the inputs and results tables (Base Julia only);
 - `S6_1_<k>_figure.jl` writes the convergence figure (CairoMakie).
 
-These scripts read processed data only (`data/exp_pro/<run name>/`). The FE
+These scripts read processed data only (`data/exp_pro/<script folder>/<run name>/`). The FE
 computations are done by the run scripts `L<x>-<y>_<name>.jl` of the tests. Most of
 them are in the §6.2–§6.7 folders, because the same runs also give the physics
 figures there. finite_plate_2D_woodbury_update and finite_plate_3D_point_resonator appear only in §6.1, so their run scripts are here.
@@ -32,7 +32,7 @@ figures there. finite_plate_2D_woodbury_update and finite_plate_3D_point_resonat
 
 ## Map: test → run → paper output
 
-| Test | Script | FE run (reads `data/exp_pro/<run name>/`) | Inputs table | Results table | Figure panels |
+| Test | Script | FE run (reads `data/exp_pro/<script folder>/<run name>/`) | Inputs table | Results table | Figure panels |
 | --- | --- | --- | --- | --- | --- |
 | V1  | `S6_1_1_infinite_plate/V1_infinite_plate_2D_single_resonator.jl` | `S6_2_single_resonator/infinite_plate_2D_single_resonator.jl` | `tab:verif_A_in` | `tab:verif_A_res`, 5 rows | `fig:convergence` (a), (b) |
 | V2  | `S6_1_1_infinite_plate/V2_infinite_plate_2D_optimal_damping.jl` | `S6_2_single_resonator/infinite_plate_2D_optimal_damping.jl` | `tab:verif_A_in` | `tab:verif_A_res`, 5 rows | — |

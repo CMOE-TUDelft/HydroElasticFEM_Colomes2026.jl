@@ -18,7 +18,7 @@ regular, a = 1 m, and 5 random); ω ∈ {2, 5, 9.8, 10, 10.2} rad/s; p = 3.
   - profile: G_B(x, x) at 200 regular points (spacing 0.1 m, no random points)
     on 16 elements per wavelength, 6 decay lengths, for the diagonal figure.
     The points are not mesh nodes; these cases are stored in
-    data/sims/finite_plate_2D_transfer_compliance/profile/ (their record names do not carry n_regular).
+    data/sims/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_transfer_compliance/profile/ (their record names do not carry n_regular).
 
 Acceptance (test matrix §L2.1; reciprocity is an identity of the discrete
 problem, not a truncation diagnostic: the Sommerfeld condition keeps the
@@ -35,8 +35,8 @@ operator complex symmetric):
     lengths) ≤ 1e-5 and smaller than for 4 vs 6.
 
 Outputs:
-  data/sims/finite_plate_2D_transfer_compliance/      one DrWatson record per case (profile cases in profile/)
-  data/exp_pro/finite_plate_2D_transfer_compliance/   errors.csv, convergence.csv, diagonal.csv (G_B(x, x) at the 20 regular points),
+  data/sims/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_transfer_compliance/      one DrWatson record per case (profile cases in profile/)
+  data/exp_pro/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_transfer_compliance/   errors.csv, convergence.csv, diagonal.csv (G_B(x, x) at the 20 regular points),
                        checks.csv; profile.csv (G_B(x, x) at the 200 profile points),
                        profile_errors.csv, profile_checks.csv (kept apart: the verification tables read
                        errors.csv and checks.csv)
@@ -59,7 +59,7 @@ using HydroElasticFEM_Colomes2026.FinitePlate2DTransferCompliance
 
 const TEST_ID = "finite_plate_2D_transfer_compliance"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 
 # ─── 1. Cases ───────────────────────────────────────────────────────────────
 
@@ -103,7 +103,7 @@ function hefem_pin()
 end
 
 function simulate(p::FinitePlate2DTransferComplianceParams; root::AbstractString=REPO, force::Bool=false, sub::AbstractString="")
-    path = joinpath(root, "data", "sims", TEST_ID, sub)
+    path = joinpath(root, "data", "sims", SECTION_DIR, TEST_ID, sub)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO,
                               storepatch=true, force=force) do p
         stats = @timed run_case(p)
@@ -241,7 +241,7 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO)
     ck = checks(df, cv)
     pe = DataFrame([errors(p, d) for (p, d) in zip(ps, precords)])
     pck = nrow(pe) == 0 ? DataFrame() : checks(pe, DataFrame())
-    out = joinpath(root, "data", "exp_pro", TEST_ID)
+    out = joinpath(root, "data", "exp_pro", SECTION_DIR, TEST_ID)
     mkpath(out)
     CSV.write(joinpath(out, "errors.csv"), df)
     CSV.write(joinpath(out, "convergence.csv"), cv)
@@ -250,7 +250,7 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO)
     CSV.write(joinpath(out, "profile_errors.csv"), pe)
     CSV.write(joinpath(out, "profile_checks.csv"), pck)
     CSV.write(joinpath(out, "checks.csv"), ck)
-    plot_diagonal(dg, pf, joinpath(root, "plots", PLOTS_SUBDIR, TEST_ID))
+    plot_diagonal(dg, pf, joinpath(root, "plots", SECTION_DIR, TEST_ID))
 
     show(stdout, MIME"text/plain"(), select(df, :ω, :elements_per_wavelength, :gap_decays, :gap, :ndofs, :reciprocity, :mirror,
                                             :spring_residual, :wall_time_s); allrows=true)

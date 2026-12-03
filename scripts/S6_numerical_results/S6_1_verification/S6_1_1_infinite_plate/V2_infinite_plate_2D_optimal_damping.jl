@@ -10,7 +10,7 @@ Assembled by S6_1_1_tables.jl.
 
 FE run (infinite_plate_2D_optimal_damping, also the source of Figure fig:zeta_opt in §6.2):
   scripts/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping.jl
-Data read: data/exp_pro/infinite_plate_2D_optimal_damping/checks.csv, optimum.csv
+Data read: data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping/checks.csv, optimum.csv
 
 Run alone (Base Julia), to print its table cells:
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/V2_infinite_plate_2D_optimal_damping.jl

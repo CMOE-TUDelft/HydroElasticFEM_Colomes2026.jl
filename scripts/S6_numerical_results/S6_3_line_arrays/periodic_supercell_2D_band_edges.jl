@@ -20,8 +20,8 @@ Acceptance (test matrix §L1.5, §0.3), per T_ρ and order, on the finest mesh:
     and the FE gap is below half the homogenised anticrossing width.
 
 Outputs (relative to the repository root):
-  data/sims/periodic_supercell_2D_band_edges/      one DrWatson record per case (git commit, patch, HydroElasticFEM pin)
-  data/exp_pro/periodic_supercell_2D_band_edges/   errors.csv, rates.csv, checks.csv, band_markers.csv (FE points for fig:lat_bands)
+  data/sims/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/      one DrWatson record per case (git commit, patch, HydroElasticFEM pin)
+  data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/   errors.csv, rates.csv, checks.csv, band_markers.csv (FE points for fig:lat_bands)
   plots/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/          bands.pdf/png (lattice-sum bands, truncated local branches, FE markers),
                        convergence.pdf/png, edges_table.tex
 
@@ -44,7 +44,7 @@ import HydroElasticFEM_Colomes2026.InfinitePlate2DBareHost
 
 const TEST_ID = "periodic_supercell_2D_band_edges"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 
 # ─── 1. Cases ───────────────────────────────────────────────────────────────
 
@@ -74,7 +74,7 @@ end
 
 "Load the record of case `p`, or compute it with `PeriodicSupercell2DBandEdges.run_case` and save it with its provenance."
 function simulate(p::PeriodicSupercell2DBandEdgesParams; root::AbstractString=REPO, force::Bool=false)
-    path = joinpath(root, "data", "sims", TEST_ID)
+    path = joinpath(root, "data", "sims", SECTION_DIR, TEST_ID)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO,
                               storepatch=true, force=force) do p
         stats = @timed run_case(p)
@@ -285,7 +285,7 @@ end
     main(; smoke=false, force=false, root=REPO)
 
 Run the study: compute or load every case, write errors, rates, checks and the
-FE band markers to `<root>/data/exp_pro/periodic_supercell_2D_band_edges/`, figures and table to
+FE band markers to `<root>/data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/`, figures and table to
 `<root>/plots/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/`, and print a summary. Returns `(errors, checks)`.
 """
 function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO)
@@ -295,13 +295,13 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO)
     rt = rates(df)
     ck = checks(rt)
     bm = band_markers(cs, records)
-    out = joinpath(root, "data", "exp_pro", TEST_ID)
+    out = joinpath(root, "data", "exp_pro", SECTION_DIR, TEST_ID)
     mkpath(out)
     CSV.write(joinpath(out, "errors.csv"), df)
     CSV.write(joinpath(out, "rates.csv"), rt)
     CSV.write(joinpath(out, "checks.csv"), ck)
     CSV.write(joinpath(out, "band_markers.csv"), bm)
-    figdir = joinpath(root, "plots", PLOTS_SUBDIR, TEST_ID)
+    figdir = joinpath(root, "plots", SECTION_DIR, TEST_ID)
     plot_bands(bm, first(cs), figdir)
     plot_convergence(df, figdir)
     write_table(df, figdir)

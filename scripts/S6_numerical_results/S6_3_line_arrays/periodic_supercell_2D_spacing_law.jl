@@ -19,8 +19,8 @@ Acceptance (test matrix §L1.6, §0.3):
   - type I: Bloch projection leakage ≤ 1e-6.
 
 Outputs:
-  data/sims/periodic_supercell_2D_spacing_law/      one DrWatson record per case
-  data/exp_pro/periodic_supercell_2D_spacing_law/   errors.csv, gaps.csv (finest p = 3 per a, T_ρ), checks.csv
+  data/sims/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_spacing_law/      one DrWatson record per case
+  data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_spacing_law/   errors.csv, gaps.csv (finest p = 3 per a, T_ρ), checks.csv
   plots/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_spacing_law/          gap.pdf/png (FE, lattice sums and the gap laws against a), gap_table.tex
 
 Run:
@@ -38,7 +38,7 @@ using HydroElasticFEM_Colomes2026.PeriodicSupercell2DSpacingLaw
 
 const TEST_ID = "periodic_supercell_2D_spacing_law"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 
 # ─── 1. Cases ───────────────────────────────────────────────────────────────
 
@@ -67,7 +67,7 @@ function hefem_pin()
 end
 
 function simulate(p::PeriodicSupercell2DSpacingLawParams; root::AbstractString=REPO, force::Bool=false)
-    path = joinpath(root, "data", "sims", TEST_ID)
+    path = joinpath(root, "data", "sims", SECTION_DIR, TEST_ID)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO,
                               storepatch=true, force=force) do p
         stats = @timed run_case(p)
@@ -191,12 +191,12 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO)
     df = DataFrame([errors(p, d) for (p, d) in zip(cs, records)])
     ck = checks(df)
     gaps = filter(r -> r.order == 3, finest(df))
-    out = joinpath(root, "data", "exp_pro", TEST_ID)
+    out = joinpath(root, "data", "exp_pro", SECTION_DIR, TEST_ID)
     mkpath(out)
     CSV.write(joinpath(out, "errors.csv"), df)
     CSV.write(joinpath(out, "gaps.csv"), gaps)
     CSV.write(joinpath(out, "checks.csv"), ck)
-    figdir = joinpath(root, "plots", PLOTS_SUBDIR, TEST_ID)
+    figdir = joinpath(root, "plots", SECTION_DIR, TEST_ID)
     plot_gap(gaps, figdir)
     write_table(gaps, figdir)
 

@@ -23,8 +23,8 @@ The splitting is also reported relative to the in-vacuo value √(n₀m_ρ,r/m_�
 in HydroElasticFEM; the in-vacuo value is a closed form.)
 
 Outputs:
-  data/sims/periodic_supercell_2D_fluid_dilution/      one DrWatson record per case
-  data/exp_pro/periodic_supercell_2D_fluid_dilution/   errors.csv, checks.csv
+  data/sims/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_fluid_dilution/      one DrWatson record per case
+  data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_fluid_dilution/   errors.csv, checks.csv
   plots/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_fluid_dilution/          dilution.pdf/png (correction vs ε_s; splitting vs √μ(k_c)), dilution_table.tex
 
 Run:
@@ -42,7 +42,7 @@ using HydroElasticFEM_Colomes2026.PeriodicSupercell2DFluidDilution
 
 const TEST_ID = "periodic_supercell_2D_fluid_dilution"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 
 # ─── 1. Cases ───────────────────────────────────────────────────────────────
 
@@ -72,7 +72,7 @@ function hefem_pin()
 end
 
 function simulate(p::PeriodicSupercell2DFluidDilutionParams; root::AbstractString=REPO, force::Bool=false)
-    path = joinpath(root, "data", "sims", TEST_ID)
+    path = joinpath(root, "data", "sims", SECTION_DIR, TEST_ID)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO,
                               storepatch=true, force=force) do p
         stats = @timed run_case(p)
@@ -189,11 +189,11 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO)
     records = [simulate(p; root=root, force=force) for p in cs]
     df = DataFrame([errors(p, d) for (p, d) in zip(cs, records)])
     ck = checks(df)
-    out = joinpath(root, "data", "exp_pro", TEST_ID)
+    out = joinpath(root, "data", "exp_pro", SECTION_DIR, TEST_ID)
     mkpath(out)
     CSV.write(joinpath(out, "errors.csv"), df)
     CSV.write(joinpath(out, "checks.csv"), ck)
-    figdir = joinpath(root, "plots", PLOTS_SUBDIR, TEST_ID)
+    figdir = joinpath(root, "plots", SECTION_DIR, TEST_ID)
     plot_dilution(df, figdir)
     write_table(df, figdir)
 

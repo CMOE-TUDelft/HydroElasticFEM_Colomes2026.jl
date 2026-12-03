@@ -10,7 +10,7 @@ Assembled by S6_1_3_tables.jl (tables) and S6_1_3_figure.jl (figure).
 
 FE run (finite_plate_2D_transfer_compliance, also the source of Figure fig:GB_diagonal in §6.5):
   scripts/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_transfer_compliance.jl
-Data read: data/exp_pro/finite_plate_2D_transfer_compliance/checks.csv, convergence.csv
+Data read: data/exp_pro/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_transfer_compliance/checks.csv, convergence.csv
 
 Run alone (Base Julia), to print its table cells:
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/V7_finite_plate_2D_transfer_compliance.jl

@@ -31,7 +31,7 @@ using Printf
 using HydroElasticFEM_Colomes2026.References
 
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const OUT = joinpath(REPO, "plots", relpath(@__DIR__, joinpath(REPO, "scripts")))   # plots/ mirrors scripts/
+const OUT = joinpath(REPO, "plots", relpath(@__DIR__, joinpath(REPO, "scripts")))   # plots/ and data/ mirror scripts/
 
 # ─── Parameters (Table 1) ───────────────────────────────────────────────────
 

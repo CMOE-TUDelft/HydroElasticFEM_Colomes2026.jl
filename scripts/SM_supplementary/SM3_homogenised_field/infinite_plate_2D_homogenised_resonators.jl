@@ -39,8 +39,8 @@ Acceptance (frozen in verification_test_matrix_2026-10-22.md §L1.7):
     d ln|δ|/d ln Π_L over the four spacings ≥ 2 − 0.3.
 
 Outputs (relative to the repository root):
-  data/sims/infinite_plate_2D_homogenised_resonators/      one DrWatson record per case (git commit, patch, HydroElasticFEM worktree commit)
-  data/exp_pro/infinite_plate_2D_homogenised_resonators/   sweep.csv, ladder.csv, rates.csv, gamma.csv, checks.csv
+  data/sims/SM_supplementary/SM3_homogenised_field/infinite_plate_2D_homogenised_resonators/      one DrWatson record per case (git commit, patch, HydroElasticFEM worktree commit)
+  data/exp_pro/SM_supplementary/SM3_homogenised_field/infinite_plate_2D_homogenised_resonators/   sweep.csv, ladder.csv, rates.csv, gamma.csv, checks.csv
   plots/SM_supplementary/SM3_homogenised_field/infinite_plate_2D_homogenised_resonators/          bands_overlay.pdf/png (FE overlay on the discrete and homogenised bands,
                        δ against Π_L), k_error.pdf/png (k_h error against ω)
 
@@ -62,7 +62,8 @@ import HydroElasticFEM_Colomes2026.InfinitePlate2DBareHost
 
 const TEST_ID = "infinite_plate_2D_homogenised_resonators"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+include(joinpath(REPO, "scripts", "section_paths.jl"))   # test_datadir
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 const ENV = joinpath(REPO, "envs", "resonator_field")
 
 include(joinpath(REPO, "src", "SM_supplementary", "SM3_homogenised_field", "infinite_plate_2D_homogenised_resonators.jl"))
@@ -111,7 +112,7 @@ end
 
 "Load the record of case `p`, or compute it with `InfinitePlate2DHomogenisedResonators.run_case` and save it with its provenance."
 function simulate(p; root::AbstractString=REPO, force::Bool=false)
-    path = joinpath(root, "data", "sims", TEST_ID)
+    path = joinpath(root, "data", "sims", SECTION_DIR, TEST_ID)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO,
                               storepatch=true, force=force) do p
         stats = @timed run_case(p)
@@ -241,7 +242,7 @@ Third panel: |ω_Γ − ω_r/√(1 + Π_L)|/ω_r against Π_L (FE), with Π_L².
 """
 function plot_overlay(sw::DataFrame, gm::DataFrame, dir::AbstractString; a=1.0, stride=8, ωlim=(6.0, 13.0))
     mkpath(dir)
-    l15 = joinpath(REPO, "data", "exp_pro", "periodic_supercell_2D_band_edges", "band_markers.csv")
+    l15 = joinpath(test_datadir(REPO, "exp_pro", "periodic_supercell_2D_band_edges"), "band_markers.csv")
     disc = isfile(l15) ? CSV.read(l15, DataFrame) : DataFrame(T_ρ=Float64[], qa=Float64[], omega_h=Float64[])
     theme = Theme(fontsize=12, Axis=(xgridvisible=false, ygridvisible=false))
     with_theme(theme) do
@@ -326,7 +327,7 @@ end
     main(; smoke=false, force=false, groups=nothing, root=REPO)
 
 Compute or load every case (only the cases of `groups` when given, then
-stop), write the tables and checks to `<root>/data/exp_pro/infinite_plate_2D_homogenised_resonators/` and the
+stop), write the tables and checks to `<root>/data/exp_pro/SM_supplementary/SM3_homogenised_field/infinite_plate_2D_homogenised_resonators/` and the
 figures to `<root>/plots/SM_supplementary/SM3_homogenised_field/infinite_plate_2D_homogenised_resonators/`, and print a summary.
 """
 function main(; smoke::Bool=false, force::Bool=false, groups=nothing, root::AbstractString=REPO)
@@ -349,14 +350,14 @@ function main(; smoke::Bool=false, force::Bool=false, groups=nothing, root::Abst
     gm = gamma_rows(gcs, [simulate(p; root=root, force=force) for p in gcs])
     ck = checks(sw, rt, ld, gm)
 
-    out = joinpath(root, "data", "exp_pro", TEST_ID)
+    out = joinpath(root, "data", "exp_pro", SECTION_DIR, TEST_ID)
     mkpath(out)
     CSV.write(joinpath(out, "sweep.csv"), sw)
     CSV.write(joinpath(out, "ladder.csv"), ld)
     CSV.write(joinpath(out, "rates.csv"), leftjoin(per_mesh, rt; on=[:T_ρ, :order], makeunique=true))
     CSV.write(joinpath(out, "gamma.csv"), gm)
     CSV.write(joinpath(out, "checks.csv"), ck)
-    figdir = joinpath(root, "plots", PLOTS_SUBDIR, TEST_ID)
+    figdir = joinpath(root, "plots", SECTION_DIR, TEST_ID)
     plot_overlay(sw, gm, figdir)
     plot_k_error(sw, figdir)
 

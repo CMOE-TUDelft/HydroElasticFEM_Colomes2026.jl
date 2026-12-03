@@ -16,7 +16,7 @@ Figure (full width):
       mode continuing the fluid evanescent root (Im Q₁ ≈ κ₁), `bloch_decay_1d`;
   (c, d) log10|φ|/|φ_I| over the full depth near ω_X and high in the stop band.
 
-Outputs: data/sims/infinite_plate_2D_finite_array_field/fields.jld2, plots/S6_numerical_results/field_figures/infinite_plate_2D_finite_array_field/field.{pdf,png}
+Outputs: data/sims/S6_numerical_results/field_figures/infinite_plate_2D_finite_array_field/fields.jld2, plots/S6_numerical_results/field_figures/infinite_plate_2D_finite_array_field/field.{pdf,png}
 Run: julia --project -O1 scripts/S6_numerical_results/field_figures/infinite_plate_2D_finite_array_field.jl [--force]
 =#
 
@@ -64,7 +64,7 @@ function compute()
         @info @sprintf("ω = %.4f  (%d/%d)", ω, i, length(ωs))
     end
     # consistency with the infinite_plate_2D_finite_array record (curve sweep, same mesh)
-    rec = wload(findrecord(joinpath(REPO, "data", "sims", "infinite_plate_2D_finite_array"),
+    rec = wload(findrecord(test_datadir(REPO, "sims", "infinite_plate_2D_finite_array"),
                            "N=20_T_ρ=0.0_elements_per_cell=4_order=3_sweep=curve_ζ=0.0_"))
     δ = rec["dispersion_error"]
     for ω in (ωs[10], ωs[40])
@@ -143,7 +143,7 @@ function plot(d)
 end
 
 function main(args=ARGS)
-    data, _ = produce_or_load(Dict("figure" => ID), joinpath(REPO, "data", "sims", ID);
+    data, _ = produce_or_load(Dict("figure" => ID), joinpath(REPO, "data", "sims", SECTION_DIR, ID);
                               filename=cfg -> "fields", tag=true, gitpath=REPO,
                               force="--force" in args) do cfg
         compute()

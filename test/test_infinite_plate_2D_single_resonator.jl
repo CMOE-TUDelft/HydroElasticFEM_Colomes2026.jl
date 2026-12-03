@@ -47,7 +47,7 @@ end
         @test size(out.errors, 1) == 1
         @test out.errors.err_omega[1] < 1e-6            # P3, 10 el./λ_p: ≈ 6e-9
         @test out.errors.err_peak[1] < 1e-6             # |R(ω̃) + 1| ≈ 2e-10
-        @test isfile(joinpath(tmp, "data", "exp_pro", "infinite_plate_2D_single_resonator", "checks.csv"))
+        @test isfile(joinpath(tmp, "data", "exp_pro", "S6_numerical_results", "S6_2_single_resonator", "infinite_plate_2D_single_resonator", "checks.csv"))
         @test isfile(joinpath(tmp, "plots", "S6_numerical_results", "S6_2_single_resonator", "infinite_plate_2D_single_resonator", "convergence_p3.pdf"))
     end
 end

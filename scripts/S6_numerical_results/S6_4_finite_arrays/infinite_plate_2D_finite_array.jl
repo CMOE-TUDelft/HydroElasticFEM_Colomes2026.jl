@@ -31,8 +31,8 @@ Acceptance (test matrix §L1.4):
   exceeds it, so the rate between two finite N is not a single Im q.
 
 Outputs:
-  data/sims/infinite_plate_2D_finite_array/      one DrWatson record per case
-  data/exp_pro/infinite_plate_2D_finite_array/   errors.csv, curves.csv, decay.csv, checks.csv
+  data/sims/S6_numerical_results/S6_4_finite_arrays/infinite_plate_2D_finite_array/      one DrWatson record per case
+  data/exp_pro/S6_numerical_results/S6_4_finite_arrays/infinite_plate_2D_finite_array/   errors.csv, curves.csv, decay.csv, checks.csv
   plots/S6_numerical_results/S6_4_finite_arrays/infinite_plate_2D_finite_array/          transmission.pdf/png (|T_N| FE vs Foldy), decay.pdf/png
 
 Run:
@@ -52,7 +52,7 @@ using HydroElasticFEM_Colomes2026.References: bloch_decay_1d, resonator_from_fre
 
 const TEST_ID = "infinite_plate_2D_finite_array"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 
 # ─── 1. Cases ───────────────────────────────────────────────────────────────
 
@@ -83,7 +83,7 @@ function hefem_pin()
 end
 
 function simulate(p::InfinitePlate2DFiniteArrayParams; root::AbstractString=REPO, force::Bool=false)
-    path = joinpath(root, "data", "sims", TEST_ID)
+    path = joinpath(root, "data", "sims", SECTION_DIR, TEST_ID)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO,
                               storepatch=true, force=force) do p
         stats = @timed run_case(p)
@@ -275,13 +275,13 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO,
     cv = curves(cs, records)
     dc = decay(cv, first(cs))
     ck = checks(df, dc)
-    out = joinpath(root, "data", "exp_pro", TEST_ID)
+    out = joinpath(root, "data", "exp_pro", SECTION_DIR, TEST_ID)
     mkpath(out)
     CSV.write(joinpath(out, "errors.csv"), df)
     CSV.write(joinpath(out, "curves.csv"), cv)
     CSV.write(joinpath(out, "decay.csv"), dc)
     CSV.write(joinpath(out, "checks.csv"), ck)
-    figdir = joinpath(root, "plots", PLOTS_SUBDIR, TEST_ID)
+    figdir = joinpath(root, "plots", SECTION_DIR, TEST_ID)
     plot_transmission(cv, figdir)
     plot_decay(dc, first(cs), figdir)
 

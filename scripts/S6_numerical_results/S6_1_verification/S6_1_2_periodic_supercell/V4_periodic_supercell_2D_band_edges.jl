@@ -10,7 +10,7 @@ Assembled by S6_1_2_tables.jl (tables) and S6_1_2_figure.jl (figure).
 
 FE run (periodic_supercell_2D_band_edges, also the source of Figure fig:fe_bands in §6.3):
   scripts/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges.jl
-Data read: data/exp_pro/periodic_supercell_2D_band_edges/checks.csv, errors.csv
+Data read: data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/checks.csv, errors.csv
 
 Run alone (Base Julia), to print its table cells:
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_2_periodic_supercell/V4_periodic_supercell_2D_band_edges.jl

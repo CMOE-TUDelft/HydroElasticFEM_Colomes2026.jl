@@ -49,7 +49,7 @@ A test is named after the problem it solves and what it computes: `<problem>_<di
 | `infinite_plate_3D_single_resonator` | V11, §6.7 | L3-3 |
 | `infinite_plate_2D_homogenised_resonators` | Supplementary §3 | L1-7 |
 
-The field figures of §6.2–§6.7 (`scripts/S6_numerical_results/field_figures/`, F6-2 … F6-7 in `docs/`) are named after the test they show, with the suffix `_field`. The same name is used for the run script `scripts/S*/S*/<name>.jl`, the module file `src/S*/S*/<name>.jl` (module `<Name>` in CamelCase, e.g. `InfinitePlate2DSingleResonator`), and the output folders `data/sims/<name>/`, `data/exp_pro/<name>/` and `plots/<name>/`. The development reports in `docs/` still use the old ids.
+The field figures of §6.2–§6.7 (`scripts/S6_numerical_results/field_figures/`, F6-2 … F6-7 in `docs/`) are named after the test they show, with the suffix `_field`. The same name is used for the run script `scripts/S*/S*/<name>.jl`, the module file `src/S*/S*/<name>.jl` (module `<Name>` in CamelCase, e.g. `InfinitePlate2DSingleResonator`), and the output folders `data/sims/<script folder>/<name>/`, `data/exp_pro/<script folder>/<name>/` and `plots/<script folder>/<name>/`. The development reports in `docs/` still use the old ids.
 
 ### Scripts and modules
 
@@ -73,18 +73,20 @@ The outputs are stored relative to the repository root:
 
 | Location | Content | Committed |
 | --- | --- | --- |
-| `data/sims/<name>/` | one DrWatson record per case: all parameters, git commit and patch, HydroElasticFEM pin (URL, revision, tree hash), Julia version, wall time | no |
-| `data/exp_pro/<name>/` | processed results and `checks.csv` (pass/fail per acceptance criterion) | yes |
-| `plots/<script folder>/<name>/` | figures of a test; `plots/` mirrors `scripts/`, e.g. `plots/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/` (`.pdf`, `.png`) | yes |
+| `data/sims/<script folder>/<name>/` | one DrWatson record per case: all parameters, git commit and patch, HydroElasticFEM pin (URL, revision, tree hash), Julia version, wall time | no |
+| `data/exp_pro/<script folder>/<name>/` | processed results and `checks.csv` (pass/fail per acceptance criterion) | yes |
+| `plots/<script folder>/<name>/` | figures of a test, e.g. `plots/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/` (`.pdf`, `.png`) | yes |
 | `plots/<script folder>/` | figures and tables of the subsection-level scripts, e.g. `plots/S3_local_theory/S3_2_homogeneous/` (analytical figures) and `plots/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/` (§6.1 tables and convergence figure) | yes |
-| `data/exp_pro/S4_2/` | data of the analytical §4.2 figures | yes |
+| `data/exp_pro/<script folder>/` | data of the subsection-level scripts, e.g. `data/exp_pro/S4_discrete_theory/S4_2_bloch_lattices/gap_regime.csv` (analytical §4.2 figures) | yes |
+
+`plots/`, `data/sims/` and `data/exp_pro/` all mirror `scripts/`: `<script folder>` is the folder of the script under `scripts/`, e.g. `S6_numerical_results/S6_2_single_resonator`. A script works out its own folder from where it sits; a script that reads another test's outputs looks up that test's script with `test_datadir` (`scripts/section_paths.jl`). Moving a script therefore moves its outputs on the next run, except `data/sims/`, which is not committed and must be moved by hand.
 
 HydroElasticFEM.jl is tracked from its `main` branch; the Manifest pin is stored in every record. Use `-O1`: compilation dominates the run time at the default optimisation level.
 
 ## How to reproduce the paper figures and tables
 
 ```bash
-# 1. the tests (each writes data/exp_pro/<name>/ and plots/<script folder>/<name>/)
+# 1. the tests (each writes data/exp_pro/<script folder>/<name>/ and plots/<script folder>/<name>/)
 shopt -s nullglob
 for s in scripts/S*/S*/{infinite,periodic,finite}_*.jl scripts/S*/S*/S*/{infinite,periodic,finite}_*.jl; do
   case "$s" in *infinite_plate_2D_homogenised_resonators.jl) julia --project=envs/resonator_field -O1 "$s" ;; *) julia --project -O1 "$s" ;; esac

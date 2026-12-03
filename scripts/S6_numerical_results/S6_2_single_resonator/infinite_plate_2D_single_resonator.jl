@@ -22,8 +22,8 @@ Acceptance (test matrix §0.3), per T_ρ, c, attachment and order:
 The width is also compared with (1 + c/c_crit)ω̃/Q_rad (reported).
 
 Outputs (relative to the repository root):
-  data/sims/infinite_plate_2D_single_resonator/      one DrWatson record per case (git commit, patch, HydroElasticFEM pin)
-  data/exp_pro/infinite_plate_2D_single_resonator/   errors.csv, rates.csv, checks.csv, curves.csv
+  data/sims/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/      one DrWatson record per case (git commit, patch, HydroElasticFEM pin)
+  data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/   errors.csv, rates.csv, checks.csv, curves.csv
   plots/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/          one convergence figure per order (.pdf, .png; dashed:
                        theoretical rate 2(p − 1)), response curves, table (.tex)
 
@@ -46,7 +46,7 @@ using HydroElasticFEM_Colomes2026.InfinitePlate2DSingleResonator
 
 const TEST_ID = "infinite_plate_2D_single_resonator"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 
 # ─── 1. Cases ───────────────────────────────────────────────────────────────
 
@@ -87,7 +87,7 @@ with all parameters, the git commit and patch of this repository, the
 HydroElasticFEM pin, Julia version, wall time and allocations.
 """
 function simulate(p::InfinitePlate2DSingleResonatorParams; root::AbstractString=REPO, force::Bool=false)
-    path = joinpath(root, "data", "sims", TEST_ID)
+    path = joinpath(root, "data", "sims", SECTION_DIR, TEST_ID)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO,
                               storepatch=true, force=force) do p
         stats = @timed run_case(p)
@@ -293,7 +293,7 @@ end
     main(; smoke=false, force=false, root=REPO, only=nothing)
 
 Run the study: compute or load every case, write the errors, rates, checks and
-curves to `<root>/data/exp_pro/infinite_plate_2D_single_resonator/`, the figures and table to
+curves to `<root>/data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/`, the figures and table to
 `<root>/plots/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/`, and print a summary. Returns `(errors, checks)`. With
 `only` (case indices), compute those records and return without post-processing.
 """
@@ -312,13 +312,13 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO,
     rt = rates(df)
     ck = checks(rt)
     cv = curves(cs, records)
-    out = joinpath(root, "data", "exp_pro", TEST_ID)
+    out = joinpath(root, "data", "exp_pro", SECTION_DIR, TEST_ID)
     mkpath(out)
     CSV.write(joinpath(out, "errors.csv"), df)
     CSV.write(joinpath(out, "rates.csv"), rt)
     CSV.write(joinpath(out, "checks.csv"), ck)
     CSV.write(joinpath(out, "curves.csv"), cv)
-    figdir = joinpath(root, "plots", PLOTS_SUBDIR, TEST_ID)
+    figdir = joinpath(root, "plots", SECTION_DIR, TEST_ID)
     plot_convergence(df, figdir)
     plot_curves(cv, figdir)
     write_table(df, figdir)

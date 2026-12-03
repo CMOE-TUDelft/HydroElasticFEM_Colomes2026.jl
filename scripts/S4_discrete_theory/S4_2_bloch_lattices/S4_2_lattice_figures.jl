@@ -34,7 +34,7 @@ Sources: ports of scripts/paper_figures/fig_discrete_bands.py,
 scripts/paper_figures/fig_lattice_design.py and scripts/paper_figures/gap_regime.py.
 
 Outputs:
-  data/exp_pro/S4_2/gap_regime.csv   exact stop-band table (reused unless --force)
+  data/exp_pro/S4_discrete_theory/S4_2_bloch_lattices/gap_regime.csv   exact stop-band table (reused unless --force)
   plots/S4_discrete_theory/S4_2_bloch_lattices/discrete_vs_homogenised_bands.png, plots/S4_discrete_theory/S4_2_bloch_lattices/lattice_stopband.{png,pdf}
 
 Run:
@@ -49,8 +49,8 @@ using Roots: find_zero, Bisection
 using HydroElasticFEM_Colomes2026.References
 
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const OUT = joinpath(REPO, "plots", relpath(@__DIR__, joinpath(REPO, "scripts")))   # plots/ mirrors scripts/
-const DATA = joinpath(REPO, "data", "exp_pro", "S4_2")
+const OUT = joinpath(REPO, "plots", relpath(@__DIR__, joinpath(REPO, "scripts")))   # plots/ and data/ mirror scripts/
+const DATA = joinpath(REPO, "data", "exp_pro", relpath(@__DIR__, joinpath(REPO, "scripts")))   # data/ mirrors scripts/
 const GAP_CSV = joinpath(DATA, "gap_regime.csv")
 
 # ─── Parameters (Table 1) ───────────────────────────────────────────────────

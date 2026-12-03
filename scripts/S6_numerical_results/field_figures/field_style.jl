@@ -20,7 +20,8 @@ using Gridap.CellData: Interpolable, KDTreeSearch
 const GPoint = Gridap.Point            # (Makie also exports a Point)
 
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+include(joinpath(@__DIR__, "..", "..", "section_paths.jl"))   # test_datadir
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 
 # ─── Paper style ────────────────────────────────────────────────────────────
 
@@ -48,7 +49,7 @@ tag!(ax, s; color=INK) = text!(ax, 0.01, 0.97; text=s, space=:relative, fontsize
 
 "Save `fig` as PDF (1 unit = 1 pt) and PNG (300 dpi) in plots/S6_numerical_results/field_figures/<id>/<name>."
 function save_fig(fig, id, name)
-    out = joinpath(REPO, "plots", PLOTS_SUBDIR, id)
+    out = joinpath(REPO, "plots", SECTION_DIR, id)
     mkpath(out)
     save(joinpath(out, name * ".pdf"), fig; pt_per_unit=1)
     save(joinpath(out, name * ".png"), fig; px_per_unit=300 / 72)

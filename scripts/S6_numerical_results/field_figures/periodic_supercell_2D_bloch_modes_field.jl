@@ -17,7 +17,7 @@ Figure (full width): 2 × 2 panels over eight cells, x/a and z/a; fluid Re φ
 (mass at A Re q, filled by arg(q/η)); all normalised so that max|q| = 1 at the
 snapshot where resonator 1 is at its maximum. Bottom: dashed z = −1/k_c.
 
-Outputs: data/sims/periodic_supercell_2D_bloch_modes_field/fields.jld2, plots/S6_numerical_results/field_figures/periodic_supercell_2D_bloch_modes_field/field.{pdf,png}
+Outputs: data/sims/S6_numerical_results/field_figures/periodic_supercell_2D_bloch_modes_field/fields.jld2, plots/S6_numerical_results/field_figures/periodic_supercell_2D_bloch_modes_field/field.{pdf,png}
 Run: julia --project -O1 scripts/S6_numerical_results/field_figures/periodic_supercell_2D_bloch_modes_field.jl [--force]
 =#
 
@@ -57,9 +57,9 @@ end
 
 function compute()
     p5 = PeriodicSupercell2DBandEdgesParams(T_ρ=0.0, elements_per_cell=16, order=3)
-    d5 = wload(findrecord(joinpath(REPO, "data", "sims", "periodic_supercell_2D_band_edges"), "T_ρ=0.0_elements_per_cell=16_order=3_"))
+    d5 = wload(findrecord(test_datadir(REPO, "sims", "periodic_supercell_2D_band_edges"), "T_ρ=0.0_elements_per_cell=16_order=3_"))
     p8 = PeriodicSupercell2DFluidDilutionParams()                                     # reference case: C_ρ = 0.49, H = 10, ω_r = 10, M = 8
-    d8 = wload(findrecord(joinpath(REPO, "data", "sims", "periodic_supercell_2D_fluid_dilution"),
+    d8 = wload(findrecord(test_datadir(REPO, "sims", "periodic_supercell_2D_fluid_dilution"),
                           "C_ρ=0.49_H=10.0_M=8_T_ρ=0.0_elements_per_wavelength=32_order=3_ω_r=10.0_"))
     c8 = PeriodicSupercell2DFluidDilution.derived(p8)
     out = Dict{String,Any}("a5" => p5.a, "a8" => c8.a, "kc" => c8.kc)
@@ -152,7 +152,7 @@ function plot(d)
 end
 
 function main(args=ARGS)
-    data, _ = produce_or_load(Dict("figure" => ID), joinpath(REPO, "data", "sims", ID);
+    data, _ = produce_or_load(Dict("figure" => ID), joinpath(REPO, "data", "sims", SECTION_DIR, ID);
                               filename=cfg -> "fields", tag=true, gitpath=REPO,
                               force="--force" in args) do cfg
         compute()

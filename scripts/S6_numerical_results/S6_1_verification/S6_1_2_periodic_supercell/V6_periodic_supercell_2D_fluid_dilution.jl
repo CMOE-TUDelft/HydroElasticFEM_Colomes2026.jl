@@ -10,7 +10,7 @@ Assembled by S6_1_2_tables.jl.
 
 FE run (periodic_supercell_2D_fluid_dilution, also the source of Figure fig:fe_dilution in §6.3):
   scripts/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_fluid_dilution.jl
-Data read: data/exp_pro/periodic_supercell_2D_fluid_dilution/checks.csv
+Data read: data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_fluid_dilution/checks.csv
 
 Run alone (Base Julia), to print its table cells:
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_2_periodic_supercell/V6_periodic_supercell_2D_fluid_dilution.jl

@@ -10,7 +10,7 @@ Assembled by S6_1_3_tables.jl.
 
 FE run (finite_plate_2D_woodbury_update; its figure goes to the supplementary material):
   scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/finite_plate_2D_woodbury_update.jl
-Data read: data/exp_pro/finite_plate_2D_woodbury_update/checks.csv
+Data read: data/exp_pro/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/finite_plate_2D_woodbury_update/checks.csv
 
 Run alone (Base Julia), to print its table cells:
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/V8_finite_plate_2D_woodbury_update.jl

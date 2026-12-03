@@ -36,8 +36,8 @@ Acceptance (test matrix §L2.6; set before the runs from the local theory):
     |R| within 1e-2 (density set, ω = 10).
 
 Outputs:
-  data/sims/finite_plate_2D_graded_arrays/      one DrWatson record per case (set, ω)
-  data/exp_pro/finite_plate_2D_graded_arrays/   footprint.csv, density.csv, checks.csv
+  data/sims/S6_numerical_results/S6_6_graded_arrays/finite_plate_2D_graded_arrays/      one DrWatson record per case (set, ω)
+  data/exp_pro/S6_numerical_results/S6_6_graded_arrays/finite_plate_2D_graded_arrays/   footprint.csv, density.csv, checks.csv
   plots/S6_numerical_results/S6_6_graded_arrays/finite_plate_2D_graded_arrays/          profiles.pdf/png, footprint.pdf/png, density.pdf/png,
                        footprint_wkb.pdf/png (paper Fig. fig:wkb, §6.6: FE footprints
                        of the frequency set, n = 8, against the WKB law c(Θ) and
@@ -45,7 +45,7 @@ Outputs:
 
 Run:
   julia --project -O1 scripts/S6_numerical_results/S6_6_graded_arrays/finite_plate_2D_graded_arrays.jl [--smoke] [--force] [--cases 1:5]
-  With every record in data/sims/finite_plate_2D_graded_arrays present (no --force), the run only loads the
+  With every record in data/sims/S6_numerical_results/S6_6_graded_arrays/finite_plate_2D_graded_arrays present (no --force), the run only loads the
   records and redoes the tables and figures (no FE solve).
 =#
 
@@ -61,7 +61,7 @@ using HydroElasticFEM_Colomes2026.FinitePlate2DGradedArrays
 
 const TEST_ID = "finite_plate_2D_graded_arrays"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 
 const FREQ_W = (2.0, 3.0, 5.0, 7.0)
 const DENS_W = Tuple(range(9.5, 10.5; length=41))
@@ -91,7 +91,7 @@ function hefem_pin()
 end
 
 function simulate(p::FinitePlate2DGradedArraysParams; root::AbstractString=REPO, force::Bool=false)
-    path = joinpath(root, "data", "sims", TEST_ID)
+    path = joinpath(root, "data", "sims", SECTION_DIR, TEST_ID)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO,
                               storepatch=true, force=force) do p
         stats = @timed run_case(p)
@@ -345,12 +345,12 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO,
     fp = footprint_table(cs, records)
     dn = density_table(cs, records)
     ck = checks(cs, records, fp, dn)
-    out = joinpath(root, "data", "exp_pro", TEST_ID)
+    out = joinpath(root, "data", "exp_pro", SECTION_DIR, TEST_ID)
     mkpath(out)
     CSV.write(joinpath(out, "footprint.csv"), fp)
     CSV.write(joinpath(out, "density.csv"), dn)
     CSV.write(joinpath(out, "checks.csv"), ck)
-    plots = joinpath(root, "plots", PLOTS_SUBDIR, TEST_ID)
+    plots = joinpath(root, "plots", SECTION_DIR, TEST_ID)
     plot_profiles(cs, records, plots)
     plot_footprint(fp, plots)
     plot_density(dn, plots)

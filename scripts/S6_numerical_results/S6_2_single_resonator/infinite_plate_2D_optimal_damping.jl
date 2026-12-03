@@ -25,8 +25,8 @@ Acceptance (test matrix §L1.3b), per T_ρ and ω_r, finest mesh:
     renormalisation shift, O(1e-3)).
 
 Outputs:
-  data/sims/infinite_plate_2D_optimal_damping/     one DrWatson record per case
-  data/exp_pro/infinite_plate_2D_optimal_damping/  errors.csv, optimum.csv, checks.csv
+  data/sims/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping/     one DrWatson record per case
+  data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping/  errors.csv, optimum.csv, checks.csv
   plots/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping/         absorption.pdf/png (𝒜(ω̃) against c/c_crit, FE and exact),
                        zeta_opt.pdf/png (ζ at the FE maximum against ω_r, eq:zeta_opt and the bound)
 
@@ -48,7 +48,7 @@ using HydroElasticFEM_Colomes2026.References: k0, dD0, natural_frequency, resona
 
 const TEST_ID = "infinite_plate_2D_optimal_damping"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 
 # ─── 1. Cases ───────────────────────────────────────────────────────────────
 
@@ -90,7 +90,7 @@ function hefem_pin()
 end
 
 function simulate(p::InfinitePlate2DSingleResonatorParams; root::AbstractString=REPO, force::Bool=false)
-    path = joinpath(root, "data", "sims", TEST_ID)
+    path = joinpath(root, "data", "sims", SECTION_DIR, TEST_ID)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO,
                               storepatch=true, force=force) do p
         stats = @timed run_case(p)
@@ -239,12 +239,12 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO,
     df = DataFrame([errors(p, d) for (p, d) in zip(cs, records)])
     opt = optimum(df)
     ck = checks(df, opt)
-    out = joinpath(root, "data", "exp_pro", TEST_ID)
+    out = joinpath(root, "data", "exp_pro", SECTION_DIR, TEST_ID)
     mkpath(out)
     CSV.write(joinpath(out, "errors.csv"), df)
     CSV.write(joinpath(out, "optimum.csv"), opt)
     CSV.write(joinpath(out, "checks.csv"), ck)
-    figdir = joinpath(root, "plots", PLOTS_SUBDIR, TEST_ID)
+    figdir = joinpath(root, "plots", SECTION_DIR, TEST_ID)
     plot_absorption(df, figdir)
     plot_zeta(opt, first(cs), figdir)
 

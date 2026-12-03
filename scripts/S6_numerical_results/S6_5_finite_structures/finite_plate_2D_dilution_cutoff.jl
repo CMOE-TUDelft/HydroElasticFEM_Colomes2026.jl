@@ -27,8 +27,8 @@ Acceptance (test matrix §L2.5):
   and the paper's √μ_B and the local √μ(β₁/L) against the FE.
 
 Outputs:
-  data/sims/finite_plate_2D_dilution_cutoff/      one DrWatson record per case (profile cases in profile/)
-  data/exp_pro/finite_plate_2D_dilution_cutoff/   errors.csv, checks.csv; profile_errors.csv, profile_checks.csv (kept apart:
+  data/sims/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_dilution_cutoff/      one DrWatson record per case (profile cases in profile/)
+  data/exp_pro/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_dilution_cutoff/   errors.csv, checks.csv; profile_errors.csv, profile_checks.csv (kept apart:
                        errors.csv and checks.csv hold the study cases only)
   plots/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_dilution_cutoff/          splitting.pdf/png (splitting against L for each H)
 
@@ -47,7 +47,7 @@ using HydroElasticFEM_Colomes2026.FinitePlate2DDilutionCutoff
 
 const TEST_ID = "finite_plate_2D_dilution_cutoff"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 
 const STUDY_L = (2.3, 4.6, 11.5, 23.0, 46.0)
 const STUDY_H = (3.0, 10.0, 30.0)
@@ -81,7 +81,7 @@ function hefem_pin()
 end
 
 function simulate(p::FinitePlate2DDilutionCutoffParams; root::AbstractString=REPO, force::Bool=false, sub::AbstractString="")
-    path = joinpath(root, "data", "sims", TEST_ID, sub)
+    path = joinpath(root, "data", "sims", SECTION_DIR, TEST_ID, sub)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO,
                               storepatch=true, force=force) do p
         stats = @timed run_case(p)
@@ -188,13 +188,13 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO,
     precords = [simulate(p; root=root, force=force, sub=PROFILE_DIR) for p in ps]
     pe = isempty(ps) ? filter(r -> false, df) : DataFrame([errors(p, d) for (p, d) in zip(ps, precords)])
     pck = checks(pe)
-    out = joinpath(root, "data", "exp_pro", TEST_ID)
+    out = joinpath(root, "data", "exp_pro", SECTION_DIR, TEST_ID)
     mkpath(out)
     CSV.write(joinpath(out, "errors.csv"), df)
     CSV.write(joinpath(out, "checks.csv"), ck)
     CSV.write(joinpath(out, "profile_errors.csv"), pe)
     CSV.write(joinpath(out, "profile_checks.csv"), pck)
-    plot_split(df, pe, joinpath(root, "plots", PLOTS_SUBDIR, TEST_ID))
+    plot_split(df, pe, joinpath(root, "plots", SECTION_DIR, TEST_ID))
     show(stdout, MIME"text/plain"(), select(df, :Lp, :H, :elements_per_wavelength, :N, :omega_1, :split, :sqrt_mu_mode,
                                             :sqrt_mu_B, :ratio_mode, :ratio_galerkin, :modal_mass_ratio, :proj, :wall_time_s); allrows=true)
     println()

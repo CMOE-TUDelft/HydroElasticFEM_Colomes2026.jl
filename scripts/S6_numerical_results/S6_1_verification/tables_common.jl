@@ -6,9 +6,9 @@ Included by the per-test scripts V*.jl and by the S6_1_*_tables.jl scripts of th
 four subsubsection folders. It defines no tables itself.
 
 Sources read by the helpers:
-  - data/exp_pro/<id>/checks.csv (name, kind, value, tolerance, passed), aggregated
+  - data/exp_pro/<script folder>/<id>/checks.csv (name, kind, value, tolerance, passed), aggregated
     over the cases named by a regular expression, and other CSV files of
-    data/exp_pro/<id>/. A pattern that matches no check is an error, so a renamed
+    data/exp_pro/<script folder>/<id>/. A pattern that matches no check is an error, so a renamed
     check cannot silently drop a table cell;
   - the `@with_kw struct <Module>Params` defaults in src/ (function `P`).
 =#
@@ -18,7 +18,7 @@ const _VERIF_TABLES_COMMON = true
 using Printf
 
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const EXP = joinpath(REPO, "data", "exp_pro")
+include(joinpath(REPO, "scripts", "section_paths.jl"))   # test_datadir: data/exp_pro/<section of the run>/<run>/
 const SRC = joinpath(REPO, "src")
 "Output folder of a script in `dir`: plots/ mirrors scripts/."
 plots_dir(dir) = joinpath(REPO, "plots", relpath(dir, joinpath(REPO, "scripts")))
@@ -41,9 +41,9 @@ function splitcsv(line::AbstractString)
     return out
 end
 
-"Rows of data/exp_pro/<id>/<file> as Dicts column → string."
+"Rows of data/exp_pro/<script folder>/<id>/<file> as Dicts column → string."
 function table(id, file)
-    lines = filter(!isempty, readlines(joinpath(EXP, id, file)))
+    lines = filter(!isempty, readlines(joinpath(test_datadir(REPO, "exp_pro", id), file)))
     head = splitcsv(lines[1])
     return [Dict(zip(head, splitcsv(l))) for l in lines[2:end]]
 end

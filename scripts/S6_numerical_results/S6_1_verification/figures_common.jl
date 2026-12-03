@@ -18,7 +18,6 @@ using CSV
 using DataFrames
 
 const FIG_REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const FIG_EXP = joinpath(FIG_REPO, "data", "exp_pro")
 
 # Figure size in pt (7.0 in wide); saved with 1 unit = 1 pt, PNG at 300 dpi.
 const WIDTH = 7.0 * 72
@@ -36,7 +35,7 @@ const EPC_TO_EPW = Dict(0.0 => 2.29, 9.8 => 3.26)
 
 # ─── Helpers ──────────────────────────────────────────────────────────────────
 
-readcsv(id, file) = CSV.read(joinpath(FIG_EXP, id, file), DataFrame)
+readcsv(id, file) = CSV.read(joinpath(test_datadir(FIG_REPO, "exp_pro", id), file), DataFrame)
 
 "LaTeX label (same as L\"…\"); the V*.jl scripts use it so that they parse without Makie."
 tex(s) = Makie.latexstring(s)

@@ -2,7 +2,7 @@
 animations.jl — Supplementary animations of the field figures infinite_plate_2D_single_resonator_field, finite_plate_2D_asymmetric_absorption_field and infinite_plate_3D_single_resonator_field.
 
 One wave period of the time-harmonic fields, Re(F e^{-iωt}), from the complex
-grids stored by the figure scripts (data/sims/F6-k/fields.jld2); no new solves.
+grids stored by the figure scripts (data/sims/S6_numerical_results/field_figures/<name>_field/fields.jld2); no new solves.
 Run the figure scripts first. Each animation shows three periods (48 frames per
 period, 24 frames/s, i.e. 6 s) and loops seamlessly.
 
@@ -37,12 +37,12 @@ const NPER, NFR, FPS = 3, 48, 24
 const PX = 3.0                                  # px per pt (≈ 216 dpi)
 phases() = range(0, 2π * NPER; length=NPER * NFR + 1)[1:end-1]
 
-load(id) = wload(joinpath(S.REPO, "data", "sims", id, "fields.jld2"))
+load(id) = wload(joinpath(S.REPO, "data", "sims", S.SECTION_DIR, id, "fields.jld2"))
 
 snap(F, θ) = real.(F .* cis(-θ))
 
 function finish(fig, θ, id)
-    out = joinpath(S.REPO, "plots", S.PLOTS_SUBDIR, id)
+    out = joinpath(S.REPO, "plots", S.SECTION_DIR, id)
     θ[] = 0.0
     save(joinpath(out, "anim_frame0.png"), fig; px_per_unit=PX)
     record(fig, joinpath(out, "anim.mp4"), phases(); framerate=FPS, px_per_unit=PX) do t

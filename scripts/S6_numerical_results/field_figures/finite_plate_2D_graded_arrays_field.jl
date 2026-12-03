@@ -19,7 +19,7 @@ Figure (full width):
   (b) |η(x)|/|η_I| (log) at ω = 2, 3, 5, 7 with x*(ω) marked;
   (c) Re(η/η_I) at ω = 5 around x*.
 
-Outputs: data/sims/finite_plate_2D_graded_arrays_field/fields.jld2, plots/S6_numerical_results/field_figures/finite_plate_2D_graded_arrays_field/field.{pdf,png}
+Outputs: data/sims/S6_numerical_results/field_figures/finite_plate_2D_graded_arrays_field/fields.jld2, plots/S6_numerical_results/field_figures/finite_plate_2D_graded_arrays_field/field.{pdf,png}
 Run: julia --project -O1 scripts/S6_numerical_results/field_figures/finite_plate_2D_graded_arrays_field.jl [--force]
      (about 2–3 min and up to ~8 GB per frequency; run alone)
 =#
@@ -72,7 +72,7 @@ end
 
 function compute()
     out = Dict{String,Any}("omegas" => OMEGAS)
-    dir = joinpath(REPO, "data", "sims", "finite_plate_2D_graded_arrays")
+    dir = test_datadir(REPO, "sims", "finite_plate_2D_graded_arrays")
     for ω in OMEGAS
         t = @elapsed d = one_frequency(ω)
         @info @sprintf("ω = %.2f: %.0f s, ndofs = %d, 𝒜 = %.4f", ω, t, d["ndofs"], sum(d["absorbed"]))
@@ -158,7 +158,7 @@ function plot(d)
 end
 
 function main(args=ARGS)
-    data, _ = produce_or_load(Dict("figure" => ID), joinpath(REPO, "data", "sims", ID);
+    data, _ = produce_or_load(Dict("figure" => ID), joinpath(REPO, "data", "sims", SECTION_DIR, ID);
                               filename=cfg -> "fields", tag=true, gitpath=REPO,
                               force="--force" in args) do cfg
         compute()

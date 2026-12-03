@@ -10,7 +10,7 @@ Assembled by S6_1_3_tables.jl (tables) and S6_1_3_figure.jl (figure).
 
 FE run (finite_plate_2D_asymmetric_absorption, also the source of Figure fig:fe_asym in §6.5):
   scripts/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_asymmetric_absorption.jl
-Data read: data/exp_pro/finite_plate_2D_asymmetric_absorption/checks.csv, errors.csv
+Data read: data/exp_pro/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_asymmetric_absorption/checks.csv, errors.csv
 
 Run alone (Base Julia), to print its table cells:
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/V9_finite_plate_2D_asymmetric_absorption.jl

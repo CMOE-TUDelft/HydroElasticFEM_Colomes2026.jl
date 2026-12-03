@@ -17,7 +17,7 @@ Figure (full width): per row, (top) |η|/|η_I| and Re(η/η_I) along the plate,
 the incident crest is at the resonator); right: energy bar.
 
 Outputs:
-  data/sims/infinite_plate_2D_single_resonator_field/fields.jld2   sampled fields (complex), not FE vectors
+  data/sims/S6_numerical_results/field_figures/infinite_plate_2D_single_resonator_field/fields.jld2   sampled fields (complex), not FE vectors
   plots/S6_numerical_results/field_figures/infinite_plate_2D_single_resonator_field/field.{pdf,png}
 
 Run:
@@ -32,7 +32,7 @@ using HydroElasticFEM_Colomes2026.InfinitePlate2DSingleResonator: InfinitePlate2
 include(joinpath(@__DIR__, "field_style.jl"))
 
 const ID = "infinite_plate_2D_single_resonator_field"
-const L13_REC = joinpath(REPO, "data", "sims", "infinite_plate_2D_single_resonator")
+const L13_REC = test_datadir(REPO, "sims", "infinite_plate_2D_single_resonator")
 record_name(p::InfinitePlate2DSingleResonatorParams) = savename(p; accesses=VARIABLE, sigdigits=4) * "_fixed=" * fixed_hash(p) * ".jld2"
 
 # ─── Compute ────────────────────────────────────────────────────────────────
@@ -125,7 +125,7 @@ function plot(d)
 end
 
 function main(args=ARGS)
-    data, _ = produce_or_load(Dict("figure" => ID), joinpath(REPO, "data", "sims", ID);
+    data, _ = produce_or_load(Dict("figure" => ID), joinpath(REPO, "data", "sims", SECTION_DIR, ID);
                               filename=cfg -> "fields", tag=true, gitpath=REPO,
                               force="--force" in args) do cfg
         compute()

@@ -22,8 +22,8 @@ Cases (one Julia process each, under rss_guard + run_limited, one heavy-run lock
             domain, each with the monolithic resonator (ζ = 0.0129)
 
 Outputs (relative to the repository root):
-  data/sims/infinite_plate_3D_single_resonator/      one DrWatson record per case (not committed)
-  data/exp_pro/infinite_plate_3D_single_resonator/   frequencies.csv, zeta_sweep.csv, sensitivity.csv, checks.csv
+  data/sims/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator/      one DrWatson record per case (not committed)
+  data/exp_pro/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator/   frequencies.csv, zeta_sweep.csv, sensitivity.csv, checks.csv
   plots/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator/          single_resonator.{pdf,png}
 
 Run:
@@ -45,7 +45,7 @@ using .InfinitePlate3DSingleResonator
 
 const TEST_ID = "infinite_plate_3D_single_resonator"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 const P1 = HostSpec(g=9.8, ρ=1000.0, H=10.0, m_ρ=0.01, C_ρ=0.49)
 const R0 = resonator_from_frequency(0.01, 10.0)
 const ΩT = round(renormalised_frequency(P1, R0; dim=3), digits=4)          # 9.9506
@@ -83,7 +83,7 @@ end
 
 function simulate(i::Int)
     p = cases()[i]
-    path = joinpath(REPO, "data", "sims", TEST_ID)
+    path = joinpath(REPO, "data", "sims", SECTION_DIR, TEST_ID)
     data, _ = produce_or_load(p, path; filename=record_name, tag=true, gitpath=REPO, storepatch=false) do p
         t0 = time()
         d = run_case(p)
@@ -101,7 +101,7 @@ end
 # ─── Post-processing ────────────────────────────────────────────────────────
 
 function records()
-    path = joinpath(REPO, "data", "sims", TEST_ID)
+    path = joinpath(REPO, "data", "sims", SECTION_DIR, TEST_ID)
     out = Tuple{Int,InfinitePlate3DSingleResonatorParams,Dict}[]
     for (i, p) in enumerate(cases())
         f = joinpath(path, record_name(p) * ".jld2")
@@ -301,7 +301,7 @@ Frozen-mesh (h = λ_p/5) records of the P frequencies run before the post-freeze
 """
 function fine_mesh_table(recs)
     rows = NamedTuple[]
-    path = joinpath(REPO, "data", "sims", TEST_ID)
+    path = joinpath(REPO, "data", "sims", SECTION_DIR, TEST_ID)
     for (i, p, d) in recs
         variant(p) == "P" || continue
         q = InfinitePlate3DSingleResonatorParams(p; epw=5.0)
@@ -321,7 +321,7 @@ function fine_mesh_table(recs)
 end
 
 function figure(ft, sw, P, rh)
-    dir = joinpath(REPO, "plots", PLOTS_SUBDIR, TEST_ID); mkpath(dir)
+    dir = joinpath(REPO, "plots", SECTION_DIR, TEST_ID); mkpath(dir)
     with_theme(Theme(fontsize=12, Axis=(xgridvisible=false, ygridvisible=false))) do
         fig = Figure(size=(1180, 400))
         # (a) σ_abs k₀ against ω at ζ_crit and 3ζ_crit; σ_sc k₀/4 at ζ = 0
@@ -377,7 +377,7 @@ function post()
     rh = renormalised_h(P)
     ck = checks(recs, ft, sw, P, rh)
     st = sensitivity_table(recs)
-    out = joinpath(REPO, "data", "exp_pro", TEST_ID); mkpath(out)
+    out = joinpath(REPO, "data", "exp_pro", SECTION_DIR, TEST_ID); mkpath(out)
     CSV.write(joinpath(out, "frequencies.csv"), ft)
     CSV.write(joinpath(out, "zeta_sweep.csv"), sw)
     CSV.write(joinpath(out, "sensitivity.csv"), st)

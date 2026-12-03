@@ -65,6 +65,6 @@ end
         @test out.errors.err_gap[1] < 1e-3
         out = PeriodicSupercell2DFluidDilutionScriptSandbox.main(; smoke=true, root=tmp)
         @test out.errors.err_split[1] < 1e-4
-        @test isfile(joinpath(tmp, "data", "exp_pro", "periodic_supercell_2D_fluid_dilution", "checks.csv"))
+        @test isfile(joinpath(tmp, "data", "exp_pro", "S6_numerical_results", "S6_3_line_arrays", "periodic_supercell_2D_fluid_dilution", "checks.csv"))
     end
 end

@@ -22,8 +22,8 @@ penalty control (P-γ), the C_ρ scaling of |G_h| and the Hertz/Wyman limit
 (B-W1, B-W2).
 
 Outputs (relative to the repository root):
-  data/sims/finite_plate_3D_point_resonator/      one DrWatson record per case
-  data/exp_pro/finite_plate_3D_point_resonator/   points.csv, convergence.csv, fits.csv, winkler.csv, checks.csv
+  data/sims/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator/      one DrWatson record per case
+  data/exp_pro/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator/   points.csv, convergence.csv, fits.csv, winkler.csv, checks.csv
   plots/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator/          point_resonator.{pdf,png}
 
 Run:
@@ -43,7 +43,7 @@ using HydroElasticFEM_Colomes2026.FinitePlate3DPointResonator
 
 const TEST_ID = "finite_plate_3D_point_resonator"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", "..", ".."))
-const PLOTS_SUBDIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ mirrors scripts/
+const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
 # Far field: `--graded` = the first run (P3 legacy grading, far cells change with the level; 4 GB cap);
 # default = the refinement L3-2r of 2026-10-28 (nested fixed far field Δx = λ_p/16, Δy = W/14, levels
 # h_min = h_far/{1, 2, 4, 8}; 3D batch rules, 20 GB cap).
@@ -75,7 +75,7 @@ end
 
 function simulate(i::Int)
     p, mode = cases()[i]
-    path = joinpath(REPO, "data", "sims", TEST_ID)
+    path = joinpath(REPO, "data", "sims", SECTION_DIR, TEST_ID)
     data, _ = produce_or_load(p, path; filename=q -> record_name(q, mode), tag=true, gitpath=REPO,
                               storepatch=false) do p
         t0 = time()
@@ -98,7 +98,7 @@ end
 
 "Records (params, mode, record), parts of one (C_ρ, level) merged into mode :fe (only when all parts exist)."
 function records()
-    path = joinpath(REPO, "data", "sims", TEST_ID)
+    path = joinpath(REPO, "data", "sims", SECTION_DIR, TEST_ID)
     out = Tuple{FinitePlate3DPointResonatorParams,Symbol,Dict}[]
     merged = Dict{Tuple{Float64,String},Vector{Dict}}()
     for (p, mode) in cases()
@@ -340,7 +340,7 @@ function convergence_table(byC)
 end
 
 function figure(byC, fits, wk)
-    dir = joinpath(REPO, "plots", PLOTS_SUBDIR, TEST_ID, OUT_SUB); mkpath(dir)
+    dir = joinpath(REPO, "plots", SECTION_DIR, TEST_ID, OUT_SUB); mkpath(dir)
     with_theme(Theme(fontsize=12, Axis=(xgridvisible=false, ygridvisible=false))) do
         fig = Figure(size=(1180, 430))
         # (a) azimuthal mean of η about x_r, S3 at L3 (P3), with the free-a₀ fit and c_pred
@@ -395,7 +395,7 @@ function post()
     pt = points_table(recs)
     ck, fits, wk, byC = checks(recs)
     cv = convergence_table(byC)
-    out = joinpath(REPO, "data", "exp_pro", TEST_ID, OUT_SUB); mkpath(out)
+    out = joinpath(REPO, "data", "exp_pro", SECTION_DIR, TEST_ID, OUT_SUB); mkpath(out)
     CSV.write(joinpath(out, "points.csv"), pt)
     CSV.write(joinpath(out, "convergence.csv"), cv)
     CSV.write(joinpath(out, "fits.csv"), fits)

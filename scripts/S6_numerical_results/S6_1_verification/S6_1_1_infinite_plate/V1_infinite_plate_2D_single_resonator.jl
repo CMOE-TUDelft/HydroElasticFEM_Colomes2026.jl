@@ -10,7 +10,7 @@ Assembled by S6_1_1_tables.jl (tables) and S6_1_1_figure.jl (figure).
 
 FE run (infinite_plate_2D_single_resonator, also the source of Figure fig:single_resonator in §6.2):
   scripts/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator.jl
-Data read: data/exp_pro/infinite_plate_2D_single_resonator/checks.csv, rates.csv, errors.csv
+Data read: data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/checks.csv, rates.csv, errors.csv
 
 Run alone (Base Julia), to print its table cells:
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/V1_infinite_plate_2D_single_resonator.jl

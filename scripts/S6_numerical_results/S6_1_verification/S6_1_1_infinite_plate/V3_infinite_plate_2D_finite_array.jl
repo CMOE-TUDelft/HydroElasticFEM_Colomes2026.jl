@@ -11,7 +11,7 @@ Assembled by S6_1_1_tables.jl (tables) and S6_1_1_figure.jl (figure).
 FE run (infinite_plate_2D_finite_array, also the source of Figures fig:fe_transmission and
 fig:fe_decay in §6.4):
   scripts/S6_numerical_results/S6_4_finite_arrays/infinite_plate_2D_finite_array.jl
-Data read: data/exp_pro/infinite_plate_2D_finite_array/checks.csv, errors.csv
+Data read: data/exp_pro/S6_numerical_results/S6_4_finite_arrays/infinite_plate_2D_finite_array/checks.csv, errors.csv
 
 Run alone (Base Julia), to print its table cells:
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/V3_infinite_plate_2D_finite_array.jl
