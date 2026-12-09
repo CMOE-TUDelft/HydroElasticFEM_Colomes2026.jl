@@ -16,7 +16,7 @@ subsections of the paper, `S<sec>_<name>/S<sec>_<subsec>_<name>/`.
 
 `InfinitePlate2DHomogenisedResonators` (supplementary) and
 `InfinitePlate3DSingleResonator` (§6.7) are not included here: their scripts
-include them directly (the first needs `envs/resonator_field`).
+include them directly.
 """
 module HydroElasticFEM_Colomes2026
 

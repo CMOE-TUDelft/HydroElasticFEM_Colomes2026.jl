@@ -19,7 +19,7 @@ This repository contains the scripts that generate every figure and table of the
 | `S6_numerical_results/S6_5_finite_structures/` | §6.5 Finite structures | `finite_plate_2D_transfer_compliance.jl`, `finite_membrane_2D_wet_resonance.jl`, `finite_plate_2D_asymmetric_absorption.jl`, `finite_plate_2D_dilution_cutoff.jl` |
 | `S6_numerical_results/S6_6_graded_arrays/` | §6.6 Graded arrays | `finite_plate_2D_graded_arrays.jl` |
 | `S6_numerical_results/S6_7_3D_plates/` | §6.7 Three-dimensional plates | `infinite_plate_3D_single_resonator.jl` |
-| `SM_supplementary/SM3_homogenised_field/` | Supplementary §3 | `infinite_plate_2D_homogenised_resonators.jl` (runs in `envs/resonator_field`) |
+| `SM_supplementary/SM3_homogenised_field/` | Supplementary §3 | `infinite_plate_2D_homogenised_resonators.jl` |
 
 ### Test names
 
@@ -81,7 +81,7 @@ The outputs are stored relative to the repository root:
 
 The LaTeX tables of the paper (`*.tex`) are written into `plots/` by the scripts but are not committed; of the `plots/` contents, only the figures used in the paper are committed.
 
-HydroElasticFEM.jl is tracked from its `main` branch; the Manifest pin is stored in every record. Use `-O1`: compilation dominates the run time at the default optimisation level.
+HydroElasticFEM.jl is pinned to v0.1.4 (`Project.toml`); the resolved revision is stored in every record. Use `-O1`: compilation dominates the run time at the default optimisation level.
 
 ## How to reproduce the paper figures and tables
 
@@ -89,7 +89,7 @@ HydroElasticFEM.jl is tracked from its `main` branch; the Manifest pin is stored
 # 1. the tests (each writes data/exp_pro/<script folder>/<name>/ and plots/<script folder>/<name>/)
 shopt -s nullglob
 for s in scripts/S*/S*/{infinite,periodic,finite}_*.jl scripts/S*/S*/S*/{infinite,periodic,finite}_*.jl; do
-  case "$s" in *infinite_plate_2D_homogenised_resonators.jl) julia --project=envs/resonator_field -O1 "$s" ;; *) julia --project -O1 "$s" ;; esac
+  julia --project -O1 "$s"
 done
 # 2. analytical figures, §6.1 convergence figures and tables (read data/exp_pro/)
 for s in scripts/S*/S*/*_figures.jl scripts/S6_*/S6_1_*/S6_1_*/S6_1_*_{tables,figure}.jl; do julia --project -O1 "$s"; done

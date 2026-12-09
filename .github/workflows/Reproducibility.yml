@@ -24,14 +24,10 @@ jobs:
 
       - name: Run every test script (scripts/S<sec>_*/S<sec>_<subsec>_*/[S<sec>_<subsec>_<subsubsec>_*/]<problem>_<dim>_<name>.jl)
         run: |
-          julia --project=envs/resonator_field -e 'using Pkg; Pkg.instantiate()'
           shopt -s nullglob
           for script in scripts/S*/S*/{infinite,periodic,finite}_*.jl scripts/S*/S*/S*/{infinite,periodic,finite}_*.jl; do
             echo "::group::$script"
-            case "$script" in
-              *infinite_plate_2D_homogenised_resonators.jl) julia --project=envs/resonator_field -O1 "$script" ;;
-              *)       julia --project=. -O1 "$script" ;;
-            esac
+            julia --project=. -O1 "$script"
             echo "::endgroup::"
           done
 

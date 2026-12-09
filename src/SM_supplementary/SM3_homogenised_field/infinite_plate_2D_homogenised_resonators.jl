@@ -41,17 +41,13 @@ against `omega_gamma_1d` (lattice sums) and against ω_r/√(1 + Π_L).
 
 ## Environment
 
-The upstream `ResonatorField` is on branch `feat/resonator-field` of
-HydroElasticFEM.jl (not merged yet). This file is therefore not included in
-the package module: the infinite_plate_2D_homogenised_resonators script includes it and runs in
-`envs/resonator_field` (`julia --project=envs/resonator_field -O1`). After the
-PR merges, add `include("infinite_plate_2D_homogenised_resonators.jl")` to
-`src/HydroElasticFEM_Colomes2026.jl`, replace `HydroElasticFEM_Colomes2026.` by `..`
-in the imports below, and run infinite_plate_2D_homogenised_resonators in the root environment.
+Uses `ResonatorField` from HydroElasticFEM v0.1.4 (root environment). The file
+is not included in the package module: the infinite_plate_2D_homogenised_resonators
+script includes it.
 
 ## Reproduce
 
-    julia --project=envs/resonator_field -O1 scripts/SM_supplementary/SM3_homogenised_field/infinite_plate_2D_homogenised_resonators.jl
+    julia --project -O1 scripts/SM_supplementary/SM3_homogenised_field/infinite_plate_2D_homogenised_resonators.jl
 """
 module InfinitePlate2DHomogenisedResonators
 

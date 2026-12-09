@@ -25,7 +25,7 @@ TimerOutputs = "a759f4b9-e2f1-59dc-863e-4aeb61b1ea8f"
 WaveSpec = "908d4cf6-a6c0-449c-92e4-852c8f288332"
 
 [sources]
-HydroElasticFEM = {rev = "main", url = "https://github.com/CMOE-TUDelft/HydroElasticFEM.jl"}
+HydroElasticFEM = {url = "https://github.com/CMOE-TUDelft/HydroElasticFEM.jl", rev = "631674b099099aeb4a9cab57391db0a639bbf0a2"}  # = v0.1.4 (registration pending)
 
 [compat]
 CSV = "0.10.16"
@@ -33,7 +33,7 @@ CairoMakie = "0.15.11"
 DataFrames = "1.8.2"
 DrWatson = "2.19.1"
 Gridap = "0.20.9"
-HydroElasticFEM = "0.1.2"
+HydroElasticFEM = "0.1.4"
 JLD2 = "0.6.7"
 JuliaFormatter = "2.14.0"
 LinearAlgebra = "1.11.0"

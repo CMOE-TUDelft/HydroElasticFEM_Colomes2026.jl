@@ -3,14 +3,8 @@ infinite_plate_2D_homogenised_resonators — Homogenised resonator field and the
 Pre- and post-processing of the test defined in src/SM_supplementary/SM3_homogenised_field/infinite_plate_2D_homogenised_resonators.jl
 (physics, relation to the paper and observables are documented there).
 
-ENVIRONMENT. The homogenised field uses the upstream `ResonatorField`, which is
-on the HydroElasticFEM.jl branch `feat/resonator-field` (not merged yet). infinite_plate_2D_homogenised_resonators
-therefore runs in its own environment, envs/resonator_field, which develops
-that branch's worktree and this repository; the root environment is not
-touched. After the PR merges, infinite_plate_2D_homogenised_resonators moves to the root environment: include
-src/SM_supplementary/SM3_homogenised_field/infinite_plate_2D_homogenised_resonators.jl in the package module (see its header),
-replace the `include` below by `using HydroElasticFEM_Colomes2026.InfinitePlate2DHomogenisedResonators`, and run
-with `julia --project -O1`.
+ENVIRONMENT. The homogenised field uses `ResonatorField` from HydroElasticFEM
+v0.1.4, the version pinned in the root environment.
 
 Study: P1 host (Table 1 of the paper), H = 10 m, ω_r = 10 rad/s, lossless,
 T_ρ ∈ {0, 9.8}.
@@ -45,7 +39,7 @@ Outputs (relative to the repository root):
                        δ against Π_L), k_error.pdf/png (k_h error against ω)
 
 Run (one heavy run at a time; split with --cases):
-  julia --project=envs/resonator_field -O1 scripts/SM_supplementary/SM3_homogenised_field/infinite_plate_2D_homogenised_resonators.jl [--cases G] [--smoke] [--force]
+  julia --project -O1 scripts/SM_supplementary/SM3_homogenised_field/infinite_plate_2D_homogenised_resonators.jl [--cases G] [--smoke] [--force]
     G ∈ {ladder, full0, full9.8, gamma, gamma0, gamma9.8}: compute only that group and stop (no post-processing).
 =#
 
@@ -64,7 +58,6 @@ const TEST_ID = "infinite_plate_2D_homogenised_resonators"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
 include(joinpath(REPO, "scripts", "section_paths.jl"))   # test_datadir
 const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
-const ENV = joinpath(REPO, "envs", "resonator_field")
 
 include(joinpath(REPO, "src", "SM_supplementary", "SM3_homogenised_field", "infinite_plate_2D_homogenised_resonators.jl"))
 using .InfinitePlate2DHomogenisedResonators
@@ -98,16 +91,13 @@ end
 
 record_name(p) = savename(p; accesses=InfinitePlate2DHomogenisedResonators._variable(p), sigdigits=4) * "_fixed=" * fixed_hash(p)
 
-"HydroElasticFEM as developed in envs/resonator_field (path and the worktree commit)."
+"HydroElasticFEM as resolved in the root Manifest (source, revision, tree hash and version)."
 function hefem_pin()
-    manifest = joinpath(ENV, "Manifest.toml")
+    manifest = joinpath(REPO, "Manifest.toml")
     isfile(manifest) || return Dict("hefem_source" => "unknown")
     e = only(TOML.parsefile(manifest)["deps"]["HydroElasticFEM"])
-    path = get(e, "path", "")
-    rev = isdir(path) ? readchomp(`git -C $path rev-parse HEAD`) : "unknown"
-    branch = isdir(path) ? readchomp(`git -C $path rev-parse --abbrev-ref HEAD`) : "unknown"
-    return Dict("hefem_source" => get(e, "repo-url", path), "hefem_rev" => rev, "hefem_branch" => branch,
-                "hefem_version" => string(pkgversion(HydroElasticFEM)), "environment" => "envs/resonator_field")
+    return Dict("hefem_source" => get(e, "repo-url", get(e, "path", "registry")), "hefem_rev" => get(e, "repo-rev", "unknown"),
+                "hefem_tree" => get(e, "git-tree-sha1", "unknown"), "hefem_version" => string(pkgversion(HydroElasticFEM)))
 end
 
 "Load the record of case `p`, or compute it with `InfinitePlate2DHomogenisedResonators.run_case` and save it with its provenance."
