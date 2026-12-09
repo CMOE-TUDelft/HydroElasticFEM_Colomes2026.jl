@@ -106,6 +106,6 @@ function save_figure(fig, name, dir)
     println("wrote ", joinpath(dir, name), ".{pdf,png}")
 end
 
-# Computer Modern throughout, so that text and the LaTeX labels match (and the manuscript).
+# Computer Modern throughout, so that text and the LaTeX labels match (and the paper).
 newfigure(h) = Figure(size=(WIDTH, h), fontsize=8, figure_padding=(4, 6, 2, 4),
                       fonts=(regular=Makie.texfont(), bold=Makie.texfont(:bold), italic=Makie.texfont(:italic)))

@@ -1,14 +1,14 @@
 #=
 V7 — Transfer compliance G_{B,h} of a free plate of length 20 m at 25 points and
-five frequencies (§6.1.3 of Paper C).
+five frequencies (§6.1.3 of the paper).
 
-Paper output                                  Produced here by
-  Table tab:verif_B_in,  column V7              V7_inputs()
-  Table tab:verif_B_res, the two V7 rows        V7_results()
-  Figure fig:freeplate_convergence, panels (a), (b)   V7_panels!(fig), V7_legend()
+Output                                        Produced here by
+  Input table, column V7                      V7_inputs()
+  Results table, the two V7 rows              V7_results()
+  Convergence figure, panels (a), (b)         V7_panels!(fig), V7_legend()
 Assembled by S6_1_3_tables.jl (tables) and S6_1_3_figure.jl (figure).
 
-FE run (finite_plate_2D_transfer_compliance, also the source of Figure fig:GB_diagonal in §6.5):
+FE run (finite_plate_2D_transfer_compliance, also the source of the transfer-compliance figure in §6.5):
   scripts/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_transfer_compliance.jl
 Data read: data/exp_pro/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_transfer_compliance/checks.csv, convergence.csv
 
@@ -38,7 +38,7 @@ function V7_results()
     ]
 end
 
-# ─── Figure fig:freeplate_convergence, panels (a) and (b) (needs figures_common.jl) ─
+# ─── Convergence figure, panels (a) and (b) (needs figures_common.jl) ─
 
 V7_freqs() = [(2.0, C1, :circle), (5.0, C2, :rect), (9.8, C3, :utriangle), (10.0, C4, :diamond), (10.2, C5, :dtriangle)]
 

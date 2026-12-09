@@ -1,14 +1,14 @@
 #=
-V1 — Single resonator on the infinite plate (§6.1.1 of Paper C).
+V1 — Single resonator on the infinite plate (§6.1.1 of the paper).
 A resonator on a node or at an element midpoint, with c/c_crit ∈ {0, 1}.
 
-Paper output                                  Produced here by
-  Table tab:verif_A_in,  column V1              V1_inputs()
-  Table tab:verif_A_res, the five V1 rows       V1_results()
-  Figure fig:convergence, panels (a), (b)       V1_panels!(fig), V1_legend()
+Output                                        Produced here by
+  Input table, column V1                      V1_inputs()
+  Results table, the five V1 rows             V1_results()
+  Convergence figure, panels (a), (b)         V1_panels!(fig), V1_legend()
 Assembled by S6_1_1_tables.jl (tables) and S6_1_1_figure.jl (figure).
 
-FE run (infinite_plate_2D_single_resonator, also the source of Figure fig:single_resonator in §6.2):
+FE run (infinite_plate_2D_single_resonator, also the source of the single-resonator figure in §6.2):
   scripts/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator.jl
 Data read: data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/checks.csv, rates.csv, errors.csv
 
@@ -46,7 +46,7 @@ function V1_results()
     ]
 end
 
-# ─── Figure fig:convergence, panels (a) and (b) (needs figures_common.jl) ──────
+# ─── Convergence figure, panels (a) and (b) (needs figures_common.jl) ──────
 
 const V1_CASES = [  # (c/c_crit, snap, label, colour slot)
     (0.0, "node", raw"\text{node, }c=0", 1),

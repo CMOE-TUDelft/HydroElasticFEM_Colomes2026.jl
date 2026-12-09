@@ -12,8 +12,8 @@ Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 Roots = "f2b01f46-fcfa-551c-844a-d8ac1e96c665"
 TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 
-# L1-7 environment: the upstream ResonatorField branch (not merged) and this repository, by path.
-# After the PR merges, L1-7 moves to the root environment and this folder can be removed.
+# infinite_plate_2D_homogenised_resonators environment: the upstream ResonatorField branch (not merged) and this repository, by path.
+# After the PR merges, infinite_plate_2D_homogenised_resonators moves to the root environment and this folder can be removed.
 [sources]
 HydroElasticFEM = {path = "/Users/ocolomesgene/Progs/git_repos/CMOE/HydroElasticFEM.jl.worktrees/feat-resonator-field"}
 HydroElasticFEM_Colomes2026 = {path = "../.."}

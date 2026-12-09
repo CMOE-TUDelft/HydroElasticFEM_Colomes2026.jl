@@ -1,11 +1,11 @@
 #=
 V10 — Point resonator at the centre of a plate in a channel of width 2 m, cells
-graded down to λ_p/128 next to the attachment, p = 2 (§6.1.4 of Paper C).
+graded down to λ_p/128 next to the attachment, p = 2 (§6.1.4 of the paper).
 
-Paper output                                  Produced here by
-  Table tab:verif_3D_in,  column V10            V10_inputs()
-  Table tab:verif_3D_res, the two V10 rows      V10_results()
-  Figure fig:3D_convergence, panels (a), (b)    V10_panels!(fig)
+Output                                        Produced here by
+  Input table, column V10                     V10_inputs()
+  Results table, the two V10 rows             V10_results()
+  Convergence figure, panels (a), (b)         V10_panels!(fig)
 Assembled by S6_1_4_tables.jl (tables) and S6_1_4_figure.jl (figure).
 
 FE run (finite_plate_3D_point_resonator; its figure goes to the supplementary material):
@@ -49,7 +49,7 @@ function V10_results()
     ]
 end
 
-# ─── Figure fig:3D_convergence, panels (a) and (b) (needs figures_common.jl) ───
+# ─── Convergence figure, panels (a) and (b) (needs figures_common.jl) ───
 
 V10_stiffness() = [(0.05, C1, :circle, raw"C_\rho=0.05g"), (0.005, C2, :rect, raw"C_\rho=0.005g"),
                    (0.0005, C3, :utriangle, raw"C_\rho=0.0005g")]

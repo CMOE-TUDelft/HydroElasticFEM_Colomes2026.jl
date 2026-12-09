@@ -1,8 +1,7 @@
 #=
-S6_1_2_figure.jl — Convergence figure of §6.1.2 (configuration L) of Paper C:
+S6_1_2_figure.jl — Convergence figure of §6.1.2 (configuration L) of the paper:
 
-  Figure fig:lattice_convergence → fig_lattice_convergence.{pdf,png} (mirror of this folder under plots/)
-                                   (Overleaf figures/fig_lattice_convergence.pdf)
+  Convergence figure → fig_lattice_convergence.{pdf,png} (mirror of this folder under plots/)
       (a) band edges, max of the relative errors of ω_Γ and ω_X, and (b) gap
           ω_Γ − ω_X, against elements per plate wavelength, a = 1 m; colour = T_ρ,
           marker = p → V4_periodic_supercell_2D_band_edges.jl

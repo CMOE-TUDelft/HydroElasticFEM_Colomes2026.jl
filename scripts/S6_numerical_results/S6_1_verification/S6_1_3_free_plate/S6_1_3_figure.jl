@@ -1,8 +1,7 @@
 #=
-S6_1_3_figure.jl — Convergence figure of §6.1.3 (configuration B) of Paper C:
+S6_1_3_figure.jl — Convergence figure of §6.1.3 (configuration B) of the paper:
 
-  Figure fig:freeplate_convergence → fig_freeplate_convergence.{pdf,png} (mirror of this folder under plots/)
-                                     (Overleaf figures/fig_freeplate_convergence.pdf)
+  Convergence figure → fig_freeplate_convergence.{pdf,png} (mirror of this folder under plots/)
       (a) change of G_B between successive meshes and (b) change of G_B with the
           truncation of the open water, colour and marker = frequency
           → V7_finite_plate_2D_transfer_compliance.jl

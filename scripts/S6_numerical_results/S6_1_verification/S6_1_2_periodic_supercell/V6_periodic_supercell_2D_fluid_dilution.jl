@@ -1,14 +1,14 @@
 #=
 V6 — Band splitting at the crossing wavenumber k_c for seven host and resonator
-variants and three scale ratios ε_s (fluid dilution, §6.1.2 of Paper C).
+variants and three scale ratios ε_s (fluid dilution, §6.1.2 of the paper).
 
-Paper output                                  Produced here by
-  Table tab:verif_L_in,  column V6              V6_inputs()
-  Table tab:verif_L_res, the four V6 rows       V6_results()
-  (no panel of Figure fig:lattice_convergence)
+Output                                        Produced here by
+  Input table, column V6                      V6_inputs()
+  Results table, the four V6 rows             V6_results()
+  (no panel of the convergence figure)
 Assembled by S6_1_2_tables.jl.
 
-FE run (periodic_supercell_2D_fluid_dilution, also the source of Figure fig:fe_dilution in §6.3):
+FE run (periodic_supercell_2D_fluid_dilution, also the source of the fluid-dilution figure in §6.3):
   scripts/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_fluid_dilution.jl
 Data read: data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_fluid_dilution/checks.csv
 

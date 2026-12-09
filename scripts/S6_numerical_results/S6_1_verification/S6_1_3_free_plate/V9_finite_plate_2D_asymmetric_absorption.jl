@@ -1,14 +1,14 @@
 #=
 V9 — One resonator at seven positions on free plates of 5 and 20 m, wave incident
-from the left: absorbed fraction against the bound (§6.1.3 of Paper C).
+from the left: absorbed fraction against the bound (§6.1.3 of the paper).
 
-Paper output                                  Produced here by
-  Table tab:verif_B_in,  column V9              V9_inputs()
-  Table tab:verif_B_res, the four V9 rows       V9_results()
-  Figure fig:freeplate_convergence, panel (c)   V9_panel!(fig)
+Output                                        Produced here by
+  Input table, column V9                      V9_inputs()
+  Results table, the four V9 rows             V9_results()
+  Convergence figure, panel (c)               V9_panel!(fig)
 Assembled by S6_1_3_tables.jl (tables) and S6_1_3_figure.jl (figure).
 
-FE run (finite_plate_2D_asymmetric_absorption, also the source of Figure fig:fe_asym in §6.5):
+FE run (finite_plate_2D_asymmetric_absorption, also the source of the asymmetric-absorption figure in §6.5):
   scripts/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_asymmetric_absorption.jl
 Data read: data/exp_pro/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_asymmetric_absorption/checks.csv, errors.csv
 
@@ -43,7 +43,7 @@ function V9_results()
     ]
 end
 
-# ─── Figure fig:freeplate_convergence, panel (c) (needs figures_common.jl) ─────
+# ─── Convergence figure, panel (c) (needs figures_common.jl) ─────
 
 """
 Panel (c): deviation of the absorbed fraction at critical coupling from the bound

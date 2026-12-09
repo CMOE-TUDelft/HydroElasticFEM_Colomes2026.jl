@@ -4,20 +4,18 @@
 ## Relation to the paper
 
 In the local model the resonators couple to the floating plate through the
-wavenumber-dependent mass ratio μ(k) = n₀m_ρ,r/(m_ρ + M_f,ρ(k, H))
-(eq:lat_mu), and at the crossing wavenumber k_c, ω₀(k_c) = ω_r, the two
+wavenumber-dependent mass ratio μ(k) = n₀m_ρ,r/(m_ρ + M_f,ρ(k, H)),
+and at the crossing wavenumber k_c, ω₀(k_c) = ω_r, the two
 branches are separated by exactly
 
-    (ω₊(k_c) − ω₋(k_c))/ω_r = √μ(k_c)                                       (eq:anticrossing)
+    (ω₊(k_c) − ω₋(k_c))/ω_r = √μ(k_c)
 
 with the fluid added mass in the denominator: for the parameters of Table 1,
 √μ(k_c) = 0.163 (T_ρ = 0), 0.138 (T_ρ = 9.8), against √(n₀m_ρ,r/m_ρ) = 1 in
-vacuo (`subsubsec:fluid_dilution`). Depth enters only through k_c
-(eq:gravity_bound). This test checks that the discrete lattice, computed with
+vacuo (§3.2.1). Depth enters only through k_c.
+This test checks that the discrete lattice, computed with
 the FE, has this splitting at q = k_c and that the discreteness correction
 vanishes as the spacing decreases at fixed loading.
-
-Verification test matrix: §L1.8.
 
 ## Problem
 

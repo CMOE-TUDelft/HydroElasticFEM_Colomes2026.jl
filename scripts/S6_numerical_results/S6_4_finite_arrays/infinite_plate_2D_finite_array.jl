@@ -10,7 +10,7 @@ Study: P1 host, H = 10 m, m_ρ,r = 0.01 m², ω_r = 10 rad/s, a = 1 m.
   - convergence (5 frequencies): N = 10, T_ρ ∈ {0, 9.8}, ζ ∈ {0, 0.05}, p = 3
     with 4, 8, 16 elements per cell.
 
-Acceptance (test matrix §L1.4):
+Acceptance:
   - type D, curves: max over ω of |R_h − R|, |T_h − T| and |𝒜_h − 𝒜| against
     the Foldy solution ≤ 1e-3 (𝒜 of Foldy is the dashpot power, which
     satisfies the energy identity exactly, so 𝒜_h = 1 − |R_h|² − |T_h|² against

@@ -26,7 +26,7 @@ const PERIODIC_SUPERCELL_2D_FLUID_DILUTION_SCRIPT = joinpath(@__DIR__, "..", "sc
     end
     @test isempty(bloch_qa_1d(h, r, 1.0, 9.8))                           # inside [ω_X, ω_Γ] = [9.646, 9.986]
     @test D0(h, π, bare_frequency(h, π)) ≈ 0 atol = 1e-9
-    # gap laws against the lattice sums (test matrix §0.2b: within 2 % for ak_c/π ≲ 0.75)
+    # gap laws against the lattice sums (within 2 % for ak_c/π ≲ 0.75)
     for a in (0.25, 0.5)
         ra = resonator_from_frequency(0.01a, 10.0)
         exact = (omega_gamma_1d(h, ra, a) - omega_X_1d(h, ra, a; ωmin=9.0, npts=4001)) / 10

@@ -11,8 +11,8 @@ G_B(x, x) has a kink at the load, so an attachment inside an element converges
 only at first order: this ladder puts all three positions on nodes at every level.
 Profile (figure line): ω̃ alone at every mesh node of [0, 25] m of the finest mesh.
 
-Acceptance (test matrix §L2.3), finest mesh unless stated:
-  - type I: the fixed-point iteration of eq:eigWet converges (< 30 iterations);
+Acceptance, finest mesh unless stated:
+  - type I: the fixed-point iteration for the wet modes (§5.5.1) converges (< 30 iterations);
   - type D: mesh error estimate of ω̃ (Green function) and of ω_wet (modal),
     |ω₁₄₀ − ω₂₈₀|/ω₂₈₀ ≤ 1e-4;
   - type D: modal ω_wet and Green-function ω̃ agree to 1e-3 (relative); the

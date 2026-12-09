@@ -6,22 +6,20 @@
 Identical lossless line resonators with spacing a on the bare host have Bloch
 bands given by
 
-    1/α(ω) = 𝒮(q, ω),   𝒮(q, ω) = (1/a) Σₙ 1/𝒟₀(q + 2πn/a, ω)          (eq:bloch_condition)
+    1/α(ω) = 𝒮(q, ω),   𝒮(q, ω) = (1/a) Σₙ 1/𝒟₀(q + 2πn/a, ω)
 
 Because 𝒟₀ → −∞ as k → 0 (fluid incompressibility), the band above the lower
 band starts at the zone centre at
 
-    1/(ω_Γ²m_r) = 1/k_r + 𝒮′(0, ω_Γ)/a,   ω_Γ ≃ ω_r/√(1 + Π_L)          (eq:lat_gamma)
+    1/(ω_Γ²m_r) = 1/k_r + 𝒮′(0, ω_Γ)/a,   ω_Γ ≃ ω_r/√(1 + Π_L)
 
 and the lower band ends at the zone boundary q = π/a at ω_X, the root of
 1/α = 𝒮(π/a, ω). The complete stop band [ω_X, ω_Γ] is set by the discrete
-geometry (`subsubsec:lat_long_wave`, `fig:lat_bands`): for the parameters of
+geometry (the paper, §4.2.1): for the parameters of
 Table 1 and a = 1 m, [9.646, 9.986] (T_ρ = 0) and [9.916, 9.990]
 (T_ρ = 9.8). The homogenised model has no complete stop band; its anticrossing
 width (0.163, 0.138) and the band edges obtained by truncating the local
 branches at qa = π (Liu et al. 2025: [ω₋(π/a), ω_r]) must *not* be reproduced.
-
-Verification test matrix: §L1.5.
 
 ## Problem
 
@@ -85,7 +83,7 @@ elements per cell so that every resonator sits on a node).
     elements_per_cell::Int = 8            # horizontal elements per cell of length a
     order::Int = 2                        # polynomial order of ϕ and η
 
-    # ── Fixed: host, set P1 of the test matrix = Table 1 of the paper ────────
+    # ── Fixed: host, set P1 = Table 1 of the paper ────────
     g::Float64 = 9.8
     ρ::Float64 = 1000.0
     H::Float64 = 10.0

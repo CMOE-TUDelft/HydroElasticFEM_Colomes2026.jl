@@ -5,17 +5,14 @@
 
 Frequency grading ω_r(x) moves the local resonance along the structure: an
 incident frequency ω is absorbed around the turning point x*(ω), ω_r(x*) = ω
-(`eq:x_star_linear`, `eq:x_star_exp`), over a footprint
-Δx ≈ ω|dx*/dω| max{2ζ, √μ(k_c(x*))} (`eq:footprint_general`,
-`eq:footprint_lin_exp`): with uniform resonator mass √μ grows with ω_r, so
-grading the mass by `eq:mass_grading_rule`, n m_ρ,r = μ*(m_ρ + M_f,ρ(k_c, H)),
+(linear and exponential laws), over a footprint
+Δx ≈ ω|dx*/dω| max{2ζ, √μ(k_c(x*))}: with uniform resonator mass √μ grows with ω_r, so
+grading the mass as n m_ρ,r = μ*(m_ρ + M_f,ρ(k_c, H)),
 makes the footprint of the exponential law independent of ω. Density grading
-n = n₀e^{−x/L_g} at fixed ω_r (`eq:density_grade`) is an apodisation of the
+n = n₀e^{−x/L_g} at fixed ω_r is an apodisation of the
 resonator impedance, adiabatic for λ/L_g ≪ 1
-(`eq:homogenization_scale_separation`); it should reflect less than an abrupt
+(scale separation of the homogenisation); it should reflect less than an abrupt
 array with the same number of resonators.
-
-Verification test matrix: §L2.6.
 
 ## Problem
 
@@ -65,7 +62,7 @@ Sets (`set`):
 
 Dissipated power per resonator Pᵢ = ½ω Im αᵢ |ηᵢ|² normalised by the incident
 plate-wave flux (ω/4)𝒟₀′(k₀)|A⁺_bare|² (per unit ρ; `References.energy_flux`,
-verified in L1-2); R, T; energy balance |R|² + |T|² + ΣPᵢ = 1. Checks of the
+verified in infinite_plate_2D_bare_host); R, T; energy balance |R|² + |T|² + ΣPᵢ = 1. Checks of the
 construction: G_B,h against spring-based columns (`FinitePlate2DTransferCompliance.green_columns`) at a
 few points; sponge reflection |A⁻_bare/A⁺_bare| in W2.
 
@@ -189,7 +186,7 @@ function sponges(p, lay, x0)
                                                             power=p.sponge_power), cᵨ=c)]
 end
 
-"Mass-graded loading n m_ρ,r = μ*(m_ρ + M_f,ρ(k_c, H)) at resonance frequency ω_r (`eq:mass_grading_rule`)."
+"Mass-graded loading n m_ρ,r = μ*(m_ρ + M_f,ρ(k_c, H)) at resonance frequency ω_r."
 graded_loading(p, ω_r) = p.sqrt_mu_star^2 * (p.m_ρ + added_mass(k0(host(p), ω_r), p.H))
 
 """
@@ -235,8 +232,7 @@ end
 """
     predictions(p, ω, family, ζ, mass)
 
-Local-theory turning point x* and footprint Δx (`eq:x_star_linear`,
-`eq:x_star_exp`, `eq:footprint_general`) for the frequency-graded arrays;
+Local-theory turning point x* and footprint Δx for the frequency-graded arrays;
 √μ = √μ* for the mass-graded loading, else from the uniform loading at k_c(x*).
 """
 function predictions(p, ω, family, ζ, mass)

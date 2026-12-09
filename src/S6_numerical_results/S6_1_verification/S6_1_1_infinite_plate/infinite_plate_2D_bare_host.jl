@@ -5,22 +5,20 @@
 
 The bare host is the floating plate without resonators. Its symbol
 
-    D₀(k, ω) = ρg + (1 − iωτ)Tk² + (1 − iωτ_b)Dk⁴ − ω²[m + ρ/(k tanh kH)]     (eq:host_symbol)
+    D₀(k, ω) = ρg + (1 − iωτ)Tk² + (1 − iωτ_b)Dk⁴ − ω²[m + ρ/(k tanh kH)]
 
 defines the propagating root k₀ (D₀(k₀) = 0, the flexural–gravity wave), and in
 the vertical section the response to a unit point force is the Green function
 
-    G(x) = i Σₘ e^{ikₘ|x|}/D₀′(kₘ),   Im G(x) = cos(k₀x)/D₀′(k₀)             (eq:lat_green_1d)
+    G(x) = i Σₘ e^{ikₘ|x|}/D₀′(kₘ),   Im G(x) = cos(k₀x)/D₀′(k₀)
 
 whose propagating term radiates two waves of amplitude 1/D₀′(k₀), carrying the
-power ½ω Im G(0) (eq:point_power, eq:energy_flux). G, k₀ and γ_r = Im G(0) are
-the building blocks of every resonator result of Section 4
-(`sec:discrete_lattice`): a resonator enters only through 1/α − G(0). This test
-checks that the monolithic FE formulation (eq:discreteform_freq, Section
-`sec:numerical_formulation`) reproduces them. The code uses density-normalised
+power ½ω Im G(0). G, k₀ and γ_r = Im G(0) are
+the building blocks of every resonator result of Section 4:
+a resonator enters only through 1/α − G(0). This test
+checks that the monolithic FE formulation (frequency-domain discrete form,
+Section 5) reproduces them. The code uses density-normalised
 quantities (D₀/ρ, F/ρ), so G here is ρ times the G of the paper.
-
-Verification test matrix: §L1.1 (with the γ_r part of §L1.2).
 
 ## Problem
 
@@ -105,7 +103,7 @@ Parameters of one infinite_plate_2D_bare_host case. Lengths of the layout are in
     order::Int = 2                        # polynomial order of ϕ and η
     T_ρ::Float64 = 0.0                    # pre-tension / ρ (m³/s²)
 
-    # ── Fixed: host, set P1 of the test matrix = Table 1 of the paper ────────
+    # ── Fixed: host, set P1 = Table 1 of the paper ────────
     g::Float64 = 9.8                      # gravity (m/s²)
     ρ::Float64 = 1000.0                   # fluid density (kg/m³)
     H::Float64 = 10.0                     # depth (m)

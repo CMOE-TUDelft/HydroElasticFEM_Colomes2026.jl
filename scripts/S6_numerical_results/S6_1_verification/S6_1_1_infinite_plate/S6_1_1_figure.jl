@@ -1,8 +1,7 @@
 #=
-S6_1_1_figure.jl — Convergence figure of §6.1.1 (configuration A) of Paper C:
+S6_1_1_figure.jl — Convergence figure of §6.1.1 (configuration A) of the paper:
 
-  Figure fig:convergence → fig_resonator_convergence.{pdf,png} (mirror of this folder under plots/)
-                           (Overleaf figures/fig_resonator_convergence.pdf)
+  Convergence figure → fig_resonator_convergence.{pdf,png} (mirror of this folder under plots/)
       (a) renormalised resonance ω̃_r and (b) half-power bandwidth of a single
           resonator, T_ρ = 0; colour = attachment and damping, marker = order p
           → V1_infinite_plate_2D_single_resonator.jl

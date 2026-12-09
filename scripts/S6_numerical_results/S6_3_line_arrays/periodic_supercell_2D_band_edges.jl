@@ -8,7 +8,7 @@ m_ρ,r = 0.01 m², ω_r = 10 rad/s, spacing a = 1 m, lossless.
   - convergence ladder: T_ρ ∈ {0, 9.8}; p = 2 with 8, 16, 32, 64 and p = 3
     with 4, 8, 16, 32 elements per cell (λ_p(ω_r)/a = 2.29 and 3.26).
 
-Acceptance (test matrix §L1.5, §0.3), per T_ρ and order, on the finest mesh:
+Acceptance, per T_ρ and order, on the finest mesh:
   - type D: relative error of ω_Γ, ω_X, of the interior band samples and of
     the bare-host frequency at q = π/a ≤ 1e-4; of the gap ω_Γ − ω_X ≤ 1e-3;
     for p = 2 the observed rate of ω_X and of the bare-host frequency on the
@@ -21,7 +21,7 @@ Acceptance (test matrix §L1.5, §0.3), per T_ρ and order, on the finest mesh:
 
 Outputs (relative to the repository root):
   data/sims/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/      one DrWatson record per case (git commit, patch, HydroElasticFEM pin)
-  data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/   errors.csv, rates.csv, checks.csv, band_markers.csv (FE points for fig:lat_bands)
+  data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/   errors.csv, rates.csv, checks.csv, band_markers.csv (FE points for the Bloch-band figure of §4.2)
   plots/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/          bands.pdf/png (lattice-sum bands, truncated local branches, FE markers),
                        convergence.pdf/png, edges_table.tex
 

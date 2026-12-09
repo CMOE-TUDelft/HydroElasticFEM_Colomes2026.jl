@@ -1,13 +1,13 @@
 #=
-V5 — Gap against the spacing a at fixed loading n₀ m_ρ,r (§6.1.2 of Paper C).
+V5 — Gap against the spacing a at fixed loading n₀ m_ρ,r (§6.1.2 of the paper).
 
-Paper output                                  Produced here by
-  Table tab:verif_L_in,  column V5              V5_inputs()
-  Table tab:verif_L_res, the three V5 rows      V5_results()
-  Figure fig:lattice_convergence, panel (c)     V5_panel!(fig)
+Output                                        Produced here by
+  Input table, column V5                      V5_inputs()
+  Results table, the three V5 rows            V5_results()
+  Convergence figure, panel (c)               V5_panel!(fig)
 Assembled by S6_1_2_tables.jl (tables) and S6_1_2_figure.jl (figure).
 
-FE run (periodic_supercell_2D_spacing_law, also the source of Figure fig:fe_gap in §6.3):
+FE run (periodic_supercell_2D_spacing_law, also the source of the gap figure in §6.3):
   scripts/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_spacing_law.jl
 Data read: data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_spacing_law/checks.csv, errors.csv
 
@@ -37,7 +37,7 @@ function V5_results()
     ]
 end
 
-# ─── Figure fig:lattice_convergence, panel (c) (needs figures_common.jl) ───────
+# ─── Convergence figure, panel (c) (needs figures_common.jl) ───────
 
 "Panel (c): relative error of the gap on the finest mesh against the spacing a, in fig[1, 3]."
 function V5_panel!(fig)

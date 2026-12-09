@@ -20,7 +20,7 @@ regular, a = 1 m, and 5 random); ω ∈ {2, 5, 9.8, 10, 10.2} rad/s; p = 3.
     The points are not mesh nodes; these cases are stored in
     data/sims/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_transfer_compliance/profile/ (their record names do not carry n_regular).
 
-Acceptance (test matrix §L2.1; reciprocity is an identity of the discrete
+Acceptance (reciprocity is an identity of the discrete
 problem, not a truncation diagnostic: the Sommerfeld condition keeps the
 operator complex symmetric):
   - type I, every case (profile cases: same checks, in profile_checks.csv): ‖G − Gᵀ‖/‖G‖ ≤ 1e-8; mirror symmetry of the regular

@@ -1,11 +1,11 @@
 #=
 V8 — Free plate with 20 resonators (identical, random and graded): monolithic FE
-against the Woodbury update with the FE transfer compliance (§6.1.3 of Paper C).
+against the Woodbury update with the FE transfer compliance (§6.1.3 of the paper).
 
-Paper output                                  Produced here by
-  Table tab:verif_B_in,  column V8              V8_inputs()
-  Table tab:verif_B_res, the two V8 rows        V8_results()
-  (no panel of Figure fig:freeplate_convergence)
+Output                                        Produced here by
+  Input table, column V8                      V8_inputs()
+  Results table, the two V8 rows              V8_results()
+  (no panel of the convergence figure)
 Assembled by S6_1_3_tables.jl.
 
 FE run (finite_plate_2D_woodbury_update; its figure goes to the supplementary material):

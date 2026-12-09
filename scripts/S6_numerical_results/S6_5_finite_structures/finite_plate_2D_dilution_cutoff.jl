@@ -10,7 +10,7 @@ Profile (figure): the same case on 16 elements per wavelength at L ∈ {3, 4, 6,
 14, 18, 28, 36} m (a = 1 m exactly, so N = 3 and 4 are included), with L ≤ 23 m at
 H = 30 m. √μ_B is a closed formula and is plotted on a fine grid.
 
-Acceptance (test matrix §L2.5):
+Acceptance:
   - type I: the hybridised modes have a projection ≥ 0.2 on the bare mode (the
     pair is identified);
   - type A: FE splitting against the single-mode Galerkin prediction (bare
@@ -138,7 +138,7 @@ function checks(df::DataFrame)
            DataFrame(rows)
 end
 
-"√μ_B of the paper (eq:mu_B), closed formula."
+"√μ_B of the paper (§4.4), closed formula."
 sqrt_mu_B(L, H; loading=FinitePlate2DDilutionCutoffParams().loading) = sqrt(loading * π * tanh(π * H / L) / L)
 
 function plot_split(df::DataFrame, pe::DataFrame, dir::AbstractString)

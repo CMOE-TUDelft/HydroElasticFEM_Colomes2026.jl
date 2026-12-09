@@ -3,8 +3,7 @@ infinite_plate_3D_single_resonator — single resonator on a large 3D plate, qua
 Pre- and post-processing of src/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator.jl (problem, mesh and
 solves are documented there).
 
-Binding configuration (frozen in row L3.3 of verification_test_matrix_2026-10-22.md
-before the binding runs): set P1, ω_r = 10, m_r = 0.01 m³; p = 3, h = λ_p/5 frozen, run at
+Binding configuration (frozen before the binding runs): set P1, ω_r = 10, m_r = 0.01 m³; p = 3, h = λ_p/5 frozen, run at
 h = λ_p/4.5 (post-freeze deviation: guard footprint 18.2–18.6 GiB at λ_p/5; R_s = 22 cells = 4.89λ_p,
 frame 14 cells = 3.11λ_p, L_q = 8λ_p)
 (λ_p at ω = 10), nz = 8; quarter domain L_q = 8λ_p: undamped region

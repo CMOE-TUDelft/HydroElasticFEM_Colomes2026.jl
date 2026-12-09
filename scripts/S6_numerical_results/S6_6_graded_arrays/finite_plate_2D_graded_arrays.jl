@@ -16,7 +16,7 @@ ends (src/S6_numerical_results/S6_6_graded_arrays/finite_plate_2D_graded_arrays.
   - mesh check: 12 elements per wavelength at ω ∈ {5, 7} (frequency set) and
     ω = 10 (density set).
 
-Acceptance (test matrix §L2.6; set before the runs from the local theory):
+Acceptance (set before the runs from the local theory):
   - type I, every case: G_B,h (evaluation matrix) against spring-based columns
     ≤ 1e-8; reciprocity ≤ 1e-8; energy balance |R|² + |T|² + ΣP − 1 ≤ 1e-3 for
     every array; bare plate: |A⁺(W2)/A⁺(W1)| − 1 ≤ 1e-3 (lossless lead);
@@ -24,8 +24,8 @@ Acceptance (test matrix §L2.6; set before the runs from the local theory):
   - type A, frequency set, a = 0.25 m (ε_s ≤ 0.1; at a = 1 m, ε_s reaches
     0.36 at ω = 7 and the local law is not expected to hold — reported):
     peak of the dissipated power per unit length within Δx/2 of x*
-    (eq:x_star_linear, eq:x_star_exp), and FWHM/Δx ∈ [0.5, 2]
-    (eq:footprint_general);
+    (local theory of §3.3, linear and exponential gradings), and
+    FWHM/Δx ∈ [0.5, 2] (footprint width of §3.3);
   - type A: exponential law, mass-graded, a = 0.25 m, ζ = 0.02: footprint flat
     in ω, max/min FWHM ≤ 1.3 (reported for the uniform loading);
   - type A, density set: band-averaged |R|² (41 frequencies) of the taper
@@ -39,7 +39,7 @@ Outputs:
   data/sims/S6_numerical_results/S6_6_graded_arrays/finite_plate_2D_graded_arrays/      one DrWatson record per case (set, ω)
   data/exp_pro/S6_numerical_results/S6_6_graded_arrays/finite_plate_2D_graded_arrays/   footprint.csv, density.csv, checks.csv
   plots/S6_numerical_results/S6_6_graded_arrays/finite_plate_2D_graded_arrays/          profiles.pdf/png, footprint.pdf/png, density.pdf/png,
-                       footprint_wkb.pdf/png (paper Fig. fig:wkb, §6.6: FE footprints
+                       footprint_wkb.pdf/png (WKB figure of §6.6: FE footprints
                        of the frequency set, n = 8, against the WKB law c(Θ) and
                        the WKB absorbed fraction 1 − e^{−Θ}; `FinitePlate2DGradedArrays.opacity`, `FinitePlate2DGradedArrays.wkb_width`)
 
@@ -283,7 +283,7 @@ function plot_density(dn::DataFrame, dir::AbstractString)
 end
 
 """
-Paper figure fig:wkb (§6.6): the FE footprints of the frequency set (n = 8, all a, ζ)
+WKB figure of the paper (§6.6): the FE footprints of the frequency set (n = 8, all a, ζ)
 against the WKB law. (a) c = FWHM/(2ζℓ) vs the opacity Θ (`FinitePlate2DGradedArrays.opacity`) with the
 law c(Θ) (`FinitePlate2DGradedArrays.wkb_width`); (b) FE absorbed fraction vs 1 − e^{−Θ}.
 """

@@ -3,13 +3,13 @@
 
 ## Purpose
 
-Matrix row L3.3 (Phase 4, §6.5). A point resonator at the centre of a
+Paper §6.5. A point resonator at the centre of a
 plate that covers the whole free surface (configuration A, set P1, H = 10 m),
-in a 3D fluid. The checks are the 3D absorption bound σ_abs ≤ 1/k₀
-(`eq:absorption_bound`), the optical theorem (extinction = absorption +
+in a 3D fluid. The checks are the 3D absorption bound σ_abs ≤ 1/k₀,
+the optical theorem (extinction = absorption +
 scattering) and the ζ sweep through critical coupling, against the
-single-resonator theory of `subsubsec:energy_flux_single`
-(`eq:green_function`, `eq:ImG`, `eq:single_force`, `eq:single_sigma`).
+single-resonator theory of §4.1 (3D Green function, Im G(0), resonator
+force and cross-sections).
 
 ## Problem
 
@@ -40,7 +40,7 @@ solves the resonator in the FE system (library `resonator_array`, M/4, K/4,
 C/4 on the quarter) for the identity check.
 
 Included by `scripts/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator.jl` (not part
-of the package module list, which other cards edit in parallel).
+of the package module list).
 """
 module InfinitePlate3DSingleResonator
 

@@ -1,15 +1,15 @@
 #=
 V11 — Point resonator at the centre of a plate covering the whole surface: one
 quarter of a square of side 16 λ_p with a Kelvin–Voigt absorbing frame, p = 3
-(§6.1.4 of Paper C).
+(§6.1.4 of the paper).
 
-Paper output                                  Produced here by
-  Table tab:verif_3D_in,  column V11            V11_inputs()
-  Table tab:verif_3D_res, the four V11 rows     V11_results()
-  Figure fig:3D_convergence, panel (c)          V11_panel!(fig)
+Output                                        Produced here by
+  Input table, column V11                     V11_inputs()
+  Results table, the four V11 rows            V11_results()
+  Convergence figure, panel (c)               V11_panel!(fig)
 Assembled by S6_1_4_tables.jl (tables) and S6_1_4_figure.jl (figure).
 
-FE run (infinite_plate_3D_single_resonator, also the source of Figure fig:L3_3 in §6.7):
+FE run (infinite_plate_3D_single_resonator, also the source of the capture-width figure in §6.7):
   scripts/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator.jl
 Data read: data/exp_pro/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator/checks.csv, frequencies.csv, zeta_sweep.csv
 
@@ -48,7 +48,7 @@ function V11_results()
     ]
 end
 
-# ─── Figure fig:3D_convergence, panel (c) (needs figures_common.jl) ────────────
+# ─── Convergence figure, panel (c) (needs figures_common.jl) ────────────
 
 const V11_OMEGA_TILDE = 9.9506
 

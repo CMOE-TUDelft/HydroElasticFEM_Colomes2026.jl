@@ -10,15 +10,13 @@ unit point force at x₁, the radiated power is ½ω Im G_B(x₁, x₁) =
 to a wave incident from x → −∞ is proportional to a⁻ (a Haskind-type relation).
 The absorbed fraction of a single resonator is then bounded by
 
-    𝒜 ≤ |a⁻|²/(|a⁻|² + |a⁺|²)                                            (eq:lat_absorbed_B)
+    𝒜 ≤ |a⁻|²/(|a⁻|² + |a⁺|²)
 
 with equality at critical coupling γ_d = γ_r = Im G_B(x₁, x₁) at the renormalised
 resonance. It reduces to ½ for a symmetric radiator (resonator at the centre of
 a symmetric structure) and can approach one near an edge, which is the basis of
 the claim that a resonator on a finite structure can absorb more than half of
-the incident energy (introduction, PROVISIONAL clause).
-
-Verification test matrix: §L2.4.
+the incident energy (introduction of the paper).
 
 ## Problem
 

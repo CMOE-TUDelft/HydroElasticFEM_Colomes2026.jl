@@ -8,19 +8,16 @@ m_ρ = 0.01 m, C_ρ = 0.49 m⁵ s⁻², T_ρ ∈ {0, 9.8} m³ s⁻², resonator 
 n₀m_ρ,r = 0.01 m (n₀ = 1, m_ρ,r = 0.01).
 
 Figures:
-  - fig:homogeneous_branches — LRH_t0.png, LRH_tpositive.png: bare branch ω₀(k)
-    and the two local branches ω∓(k) (eq. omega_k_x_closed_form) against ka/π
+  - Homogeneous branches — LRH_t0.png, LRH_tpositive.png: bare branch ω₀(k)
+    and the two local branches ω∓(k) (closed form of §3.2) against ka/π
     (a = 1 m), ω_r line and the anticrossing gap ω₋(k_c), ω₊(k_c) at ±k_c, for
     T_ρ = 0 and T_ρ = 9.8.
-  - fig:dilution — graded_dilution.{png,pdf}: (a) hybridisation √μ(k_c),
+  - Fluid dilution — graded_dilution.{png,pdf}: (a) hybridisation √μ(k_c),
     μ = n₀m_ρ,r/(m_ρ + M_f,ρ(k_c)), against ω_r at fixed n₀m_ρ,r = 0.01 m, with the
     limp-surface upper bound ω_r√(n₀m_ρ,r/g); (b) resonator mass n₀m_ρ,r needed to
     keep the Fig. 1 hybridisation (√μ at ω_r = 10, T_ρ = 0) along a frequency-graded
     population, with the lower bound μg/ω_r². Shaded: ocean waves (0.3–1.3 rad/s)
     and the Liu et al. (2025) range (8–11 rad/s).
-
-Sources: ports of scripts/paper_figures/fig_dispersion.jl (Plots.jl) and
-scripts/paper_figures/fig_graded_dilution.py (matplotlib).
 
 Outputs:
   plots/S3_local_theory/S3_2_homogeneous/LRH_t0.png, plots/S3_local_theory/S3_2_homogeneous/LRH_tpositive.png, plots/S3_local_theory/S3_2_homogeneous/graded_dilution.{png,pdf}
@@ -53,7 +50,7 @@ end
 "Effective inertia m_ρ + M_f,ρ(k_c) at the crossing with ω_r."
 inertia_c(h::HostSpec, ω_r) = h.m_ρ + added_mass(k0(h, ω_r), h.H)
 
-# ─── fig:homogeneous_branches ───────────────────────────────────────────────
+# ─── Homogeneous branches ─────────────────────────────────────────────────────
 
 function dispersion_panel(title, tag, h)
     ka_π = collect(range(-π, π; length=701)) ./ π
@@ -96,7 +93,7 @@ function dispersion_panel(title, tag, h)
 end
 
 function dispersion_figures()
-    println("fig:homogeneous_branches")
+    println("homogeneous branches (LRH_t0, LRH_tpositive)")
     for (T, name, title) in ((0.0, "LRH_t0", L"\text{LRH plate},\ T_\rho=0"),
                              (9.8, "LRH_tpositive", L"\text{LRH plate},\ T_\rho>0"))
         fig = dispersion_panel(title, "T_ρ = $T", host(T))
@@ -105,7 +102,7 @@ function dispersion_figures()
     end
 end
 
-# ─── fig:dilution ───────────────────────────────────────────────────────────
+# ─── Fluid dilution ──────────────────────────────────────────────────────────
 
 const HOST_STYLE = ((0.0, colorant"#2a78d6", :solid, L"plate, $T_\rho=0$"),
                     (9.8, colorant"#eb6834", (:dash, :dense), L"plate, $T_\rho=9.8$"))
@@ -177,7 +174,7 @@ function dilution_figure()
     save(joinpath(OUT, "graded_dilution.pdf"), fig; pt_per_unit=1)
 
     # numbers quoted in the text
-    println("fig:dilution")
+    println("graded dilution")
     @printf("  μ_target = %.12f, √μ_target = %.12f\n", μ_target, sqrt(μ_target))
     for T in TS
         h = host(T)

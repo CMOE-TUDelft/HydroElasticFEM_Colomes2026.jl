@@ -7,16 +7,13 @@ m_ρ = 0.01 m, C_ρ = 0.49 m⁵ s⁻², T_ρ ∈ {0, 9.8} m³ s⁻²; resonator 
 width m_ρ,r = 0.01 m².
 
 Figures:
-  - fig:zeta_opt — resonator_damping.{png,pdf}: optimal damping ratio ζ_opt of a
+  - Optimal damping — resonator_damping.{png,pdf}: optimal damping ratio ζ_opt of a
     single resonator in the vertical section, ζ_opt = (1 − √(1 − 4κ²))/(4κ),
-    κ = m_ρ,r ω_r²/𝒟₀′(k₀) = 1/Q_rad (eq. zeta_opt), against ω_r, with the bound
-    m_ρ,r k₀²/2 (eq. zeta_bound). Shaded: ocean waves (0.3–1.3 rad/s).
+    κ = m_ρ,r ω_r²/𝒟₀′(k₀) = 1/Q_rad (critical coupling, §4.1), against ω_r, with the bound
+    m_ρ,r k₀²/2 (§4.1). Shaded: ocean waves (0.3–1.3 rad/s).
 
 Formulas from `HydroElasticFEM_Colomes2026.References` (Q_rad, k0,
 resonator_from_frequency).
-
-Source: split from scripts/S4_discrete_theory/S4_2_bloch_lattices/S4_2_lattice_figures.jl
-(ex panel (b) of lattice_design), port of scripts/paper_figures/fig_lattice_design.py.
 
 Outputs:
   plots/S4_discrete_theory/S4_1_single_resonator/resonator_damping.{png,pdf}
@@ -42,16 +39,16 @@ const MR1 = 0.01                                 # m_ρ,r (m²), resonator mass 
 const STYLE = Dict(0.0 => (colorant"#2a78d6", :solid, L"$T_\rho=0$"),
                    9.8 => (colorant"#eb6834", (:dash, :dense), L"$T_\rho=9.8$"))
 
-"Optimal damping ratio from critical coupling, eq. zeta_opt: 2ζ/(1+4ζ²) = κ = 1/Q_rad."
+"Optimal damping ratio from critical coupling (§4.1): 2ζ/(1+4ζ²) = κ = 1/Q_rad."
 function zeta_opt(h::HostSpec, ω_r; mr=MR1)
     κ = 1 / Q_rad(h, resonator_from_frequency(mr, ω_r), ω_r)
     return (1 - sqrt(1 - 4κ^2)) / (4κ)
 end
 
-# ─── fig:zeta_opt ───────────────────────────────────────────────────────────
+# ─── Optimal damping ───────────────────────────────────────────────────────────
 
 function damping_figure()
-    println("fig:zeta_opt")
+    println("optimal damping")
     # Drawn at 0.6\textwidth of the paper (cas-sc: 0.6 × 468 pt ≈ 281 pt; 1 unit = 1 pt),
     # so fonts (9 pt), line widths and markers read at their nominal size when
     # included at width=0.6\linewidth.

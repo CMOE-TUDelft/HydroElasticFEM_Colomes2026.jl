@@ -7,15 +7,13 @@ A line resonator (mass m_ρ,r, spring k_ρ,r, dashpot c_ρ,r per unit fluid
 density) attached to the bare host scatters an incident wave with
 
     R = iγ_r/(x − iΓ),   T = 1 + R,   Γ = γ_r + γ_d,
-    x(ω) = Re(1/α(ω) − G(0; ω))                                 (eq:lat_detuning)
+    x(ω) = Re(1/α(ω) − G(0; ω))
 
 (`References.single_resonator_1d`). The renormalised resonance ω̃ is the root
-of x (eq:lat_renorm_single): there R = −1 and T = 0 for a lossless resonator,
+of x: there R = −1 and T = 0 for a lossless resonator,
 and the absorbed fraction 𝒜 = 1 − |R|² − |T|² reaches ½ at critical coupling
-γ_d = γ_r (eq:lat_absorbed_1d). The half-power points |x| = Γ set the width,
+γ_d = γ_r. The half-power points |x| = Γ set the width,
 ≈ (1 + c/c_crit)ω̃/Q_rad (2ω̃/Q_rad at critical coupling).
-
-Verification test matrix: §L1.3.
 
 ## Problem
 
@@ -85,7 +83,7 @@ are those of `InfinitePlate2DBareHostParams`, so that `InfinitePlate2DBareHost.s
     order::Int = 2                        # polynomial order of ϕ and η
     n_omega::Int = 0                      # response-curve frequencies (0: resonance only)
 
-    # ── Fixed: host, set P1 of the test matrix = Table 1 of the paper ────────
+    # ── Fixed: host, set P1 = Table 1 of the paper ────────
     g::Float64 = 9.8
     ρ::Float64 = 1000.0
     H::Float64 = 10.0

@@ -7,11 +7,11 @@ evanescent decay lengths on each side), 8 elements per wavelength, p = 3; resona
 point load at x = 7.25 m; sets :identical, :random, :graded;
 ω ∈ {2, 5, 8, 8.5, 9, 9.5, 9.8, 10, 10.2, 10.5, 11, 12} rad/s.
 
-Acceptance (test matrix §L2.2), every case: type I,
+Acceptance, every case: type I,
 ‖η_mono − η_Foldy‖/‖η_mono‖ ≤ 1e-8 and the same for the resonator
 displacements q. The difference is round-off of the sparse direct solver: on
 the same systems (up to 3.5e5 unknowns at ω = 12) the reciprocity residual of
-G_{B,h}, also a round-off measure, reaches 5e-10, so the matrix tolerance 1e-10
+G_{B,h}, also a round-off measure, reaches 5e-10, so the nominal tolerance 1e-10
 is below the attainable level; both are reported.
 
 Outputs:

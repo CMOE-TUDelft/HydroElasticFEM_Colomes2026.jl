@@ -4,18 +4,18 @@ Pre- and post-processing of the test defined in src/S6_numerical_results/S6_3_li
 (physics, relation to the paper and observables are documented there).
 
 Study: P1 host, H = 10 m, ω_r = 10 rad/s, fixed loading n₀m_ρ,r = 0.01 m,
-lossless; a ∈ {0.25, 0.35, 0.5, 0.7, 0.85, 1.0, 1.1} m (the lattice-sum table of
-the test matrix §0.2b), T_ρ ∈ {0, 9.8}; p = 3 with 4, 8, 16 and p = 2 with
+lossless; a ∈ {0.25, 0.35, 0.5, 0.7, 0.85, 1.0, 1.1} m (the spacings of the
+lattice-sum reference table), T_ρ ∈ {0, 9.8}; p = 3 with 4, 8, 16 and p = 2 with
 16, 32, 64 elements per cell.
 
-Acceptance (test matrix §L1.6, §0.3):
+Acceptance:
   - type D, every a, T_ρ and order, finest mesh: ω_Γ and ω_X to 1e-4
     relative, and the gap ω_Γ − ω_X to 1e-2 relative (the gap is 7e-5 ω_r at
     a = 0.25, so this needs edges accurate to ~1e-7);
   - type A, T_ρ = 0, p = 3: fitted slope d ln Δω/d ln a of the FE gaps for
-    a ≤ 0.5 within 4 ± 0.3 (eq:gap_a4); FE gap within 2 % of eq:gap_asymptotic
+    a ≤ 0.5 within 4 ± 0.3 (a⁴ law of §4.2.1); FE gap within 2 % of the long-wave gap asymptote of §4.2.1
     for ak_c/π ≤ 0.75; ratio FE gap / truncated-local gap within 5 % of 1.89
-    for a ≤ 0.7 (test matrix). The T_ρ = 9.8 values are reported.
+    for a ≤ 0.7. The T_ρ = 9.8 values are reported.
   - type I: Bloch projection leakage ≤ 1e-6.
 
 Outputs:
@@ -139,7 +139,7 @@ end
 
 # ─── 4. Figures and tables ──────────────────────────────────────────────────
 
-"Gap against a, one panel per T_ρ: FE (p = 3, finest), lattice sums, eq:gap_asymptotic, eq:gap_a4, truncated local."
+"Gap against a, one panel per T_ρ: FE (p = 3, finest), lattice sums, long-wave gap asymptote and a⁴ law (§4.2.1), truncated local."
 function plot_gap(gaps::DataFrame, dir::AbstractString)
     nrow(gaps) == 0 && return
     theme = Theme(fontsize=12, Axis=(xgridvisible=false, ygridvisible=false))

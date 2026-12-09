@@ -1,14 +1,14 @@
 #=
 S6_1_2_tables.jl — Tables of §6.1.2 (closed periodic supercell, configuration L)
-of Paper C:
+of the paper:
 
-  Table tab:verif_L_in   → verif_L_inputs.tex   (Overleaf tables/verif_L_inputs.tex)
+  Input table → verif_L_inputs.tex
       common rows: here; column V4, V5, V6: V*_inputs() of the test scripts
-  Table tab:verif_L_res  → verif_L_results.tex  (Overleaf tables/verif_L_results.tex)
+  Results table → verif_L_results.tex
       rows V4: V4_periodic_supercell_2D_band_edges.jl, V5: V5_periodic_supercell_2D_spacing_law.jl, V6: V6_periodic_supercell_2D_fluid_dilution.jl
 
-Only the `tabular` environments are written; captions, labels and font size are in
-the manuscript, which \input's the files.
+Only the `tabular` environments are written, as LaTeX table files; captions, labels
+and font size are not included.
 
 Usage (Base Julia only):
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_2_periodic_supercell/S6_1_2_tables.jl [--out DIR]

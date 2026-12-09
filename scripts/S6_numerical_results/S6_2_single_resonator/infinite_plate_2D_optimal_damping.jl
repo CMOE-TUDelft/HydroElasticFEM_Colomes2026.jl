@@ -5,22 +5,22 @@ The physics, the FE problem and the observables of one case are those of infinit
 resonator frequency and the dashpot.
 
 Relation to the paper: critical coupling γ_d = γ_r gives the optimal damping
-ratio 2ζ_opt/(1 + 4ζ_opt²) = m_ρ,r ω_r²/𝒟₀′(k₀) (eq:zeta_opt), bounded by
-m_ρ,r k₀²/2 (eq:zeta_bound): at ω_r = 1 the fluid makes up > 98 % of 𝒟₀′ and
-ζ_opt = 4.3e-5 (`fig:lattice_design`(b)). At critical coupling the absorbed
+ratio 2ζ_opt/(1 + 4ζ_opt²) = m_ρ,r ω_r²/𝒟₀′(k₀) (optimal-damping formula of §4.1), bounded by
+m_ρ,r k₀²/2 (§4.1): at ω_r = 1 the fluid makes up > 98 % of 𝒟₀′ and
+ζ_opt = 4.3e-5. At critical coupling the absorbed
 fraction at resonance is ½, and 𝒜(ω̃) = 4x/(1 + x)², x = γ_d/γ_r, otherwise.
 
 Study: P1 host, H = 10 m, m_ρ,r = 0.01 m², T_ρ ∈ {0, 9.8},
 ω_r ∈ {1, 2, 5, 10} rad/s, c/c_crit ∈ {¼, ½, 1, 2, 4} (resonator on a node),
 p = 3 with 10 and 20 elements per λ_p(ω_r).
 
-Acceptance (test matrix §L1.3b), per T_ρ and ω_r, finest mesh:
+Acceptance, per T_ρ and ω_r, finest mesh:
   - type D: ω̃ (relative) and 𝒜(ω̃) (absolute) against the exact
     single-resonator solution with the same resonator to 1e-3, every c;
     |𝒜(ω̃) − ½| ≤ 1e-3 at c = c_crit;
   - type D: the maximum of the FE 𝒜(ω̃) over c, located by a parabola in
     log c through c/c_crit ∈ {½, 1, 2}, at c_crit within 1e-2 (relative);
-    the corresponding ζ against ζ_opt of eq:zeta_opt is reported (c_crit is
+    the corresponding ζ against ζ_opt of the optimal-damping formula (§4.1) is reported (c_crit is
     defined at the renormalised resonance, ζ_opt at ω_r, so they differ by the
     renormalisation shift, O(1e-3)).
 
@@ -28,7 +28,7 @@ Outputs:
   data/sims/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping/     one DrWatson record per case
   data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping/  errors.csv, optimum.csv, checks.csv
   plots/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping/         absorption.pdf/png (𝒜(ω̃) against c/c_crit, FE and exact),
-                       zeta_opt.pdf/png (ζ at the FE maximum against ω_r, eq:zeta_opt and the bound)
+                       zeta_opt.pdf/png (ζ at the FE maximum against ω_r, optimal-damping formula and its bound)
 
 Run:
   julia --project -O1 scripts/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping.jl [--smoke] [--force] [--cases 1:10]
@@ -110,7 +110,7 @@ end
 
 # ─── 3. Post-processing ─────────────────────────────────────────────────────
 
-"ζ_opt of eq:zeta_opt (smaller root of 2ζ/(1 + 4ζ²) = m_ρ,r ω_r²/𝒟₀′(k₀)) and the bound of eq:zeta_bound."
+"ζ_opt of the optimal-damping formula of §4.1 (smaller root of 2ζ/(1 + 4ζ²) = m_ρ,r ω_r²/𝒟₀′(k₀)) and its bound m_ρ,r k₀²/2."
 function zeta_opt(p::InfinitePlate2DSingleResonatorParams)
     h = InfinitePlate2DBareHost.host(p)
     kγ = p.m_ρr * p.ω_r^2 / dD0(h, k0(h, p.ω_r), p.ω_r)

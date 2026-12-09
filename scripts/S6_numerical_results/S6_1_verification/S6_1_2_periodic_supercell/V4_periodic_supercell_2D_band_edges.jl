@@ -1,14 +1,14 @@
 #=
 V4 — Band edges, interior band frequencies and gap of the reference line array
-(a = 1 m) on a closed periodic supercell (§6.1.2 of Paper C).
+(a = 1 m) on a closed periodic supercell (§6.1.2 of the paper).
 
-Paper output                                  Produced here by
-  Table tab:verif_L_in,  column V4              V4_inputs()
-  Table tab:verif_L_res, the five V4 rows       V4_results()
-  Figure fig:lattice_convergence, panels (a), (b)   V4_panels!(fig), V4_legend()
+Output                                        Produced here by
+  Input table, column V4                      V4_inputs()
+  Results table, the five V4 rows             V4_results()
+  Convergence figure, panels (a), (b)         V4_panels!(fig), V4_legend()
 Assembled by S6_1_2_tables.jl (tables) and S6_1_2_figure.jl (figure).
 
-FE run (periodic_supercell_2D_band_edges, also the source of Figure fig:fe_bands in §6.3):
+FE run (periodic_supercell_2D_band_edges, also the source of the band figure in §6.3):
   scripts/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges.jl
 Data read: data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/checks.csv, errors.csv
 
@@ -43,7 +43,7 @@ function V4_results()
     ]
 end
 
-# ─── Figure fig:lattice_convergence, panels (a) and (b) (needs figures_common.jl) ─
+# ─── Convergence figure, panels (a) and (b) (needs figures_common.jl) ─
 
 V4_colour(T) = T == 0.0 ? C1 : C2
 

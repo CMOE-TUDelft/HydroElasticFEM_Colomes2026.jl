@@ -1,15 +1,15 @@
 #=
 S6_1_3_tables.jl — Tables of §6.1.3 (free plate in open water, configuration B)
-of Paper C:
+of the paper:
 
-  Table tab:verif_B_in   → verif_B_inputs.tex   (Overleaf tables/verif_B_inputs.tex)
+  Input table → verif_B_inputs.tex
       common rows: here; column V7, V8, V9: V*_inputs() of the test scripts
-  Table tab:verif_B_res  → verif_B_results.tex  (Overleaf tables/verif_B_results.tex)
+  Results table → verif_B_results.tex
       rows V7: V7_finite_plate_2D_transfer_compliance.jl, V8: V8_finite_plate_2D_woodbury_update.jl,
       V9: V9_finite_plate_2D_asymmetric_absorption.jl
 
-Only the `tabular` environments are written; captions, labels and font size are in
-the manuscript, which \input's the files.
+Only the `tabular` environments are written, as LaTeX table files; captions, labels
+and font size are not included.
 
 Usage (Base Julia only):
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/S6_1_3_tables.jl [--out DIR]

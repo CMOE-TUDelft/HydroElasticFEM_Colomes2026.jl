@@ -5,23 +5,21 @@
 
 On an infinite floating plate the hybridisation of a resonator population with
 the plate is set by the fluid-diluted mass ratio μ(k) = n₀m_ρ,r/(m_ρ + M_f,ρ(k, H)),
-and M_f,ρ → ∞ as k → 0 (`subsubsec:fluid_dilution`, `eq:anticrossing`). A
+and M_f,ρ → ∞ as k → 0 (fluid dilution, §3.2.1). A
 structure of length L supports no wavenumber below ~π/L, so the divergence is
-cut off and, to leading order (`subsubsec:lat_long_wave`, red, pending FE),
+cut off and, to leading order (§4.2.1),
 
     μ_B ~ n₀m_ρ,r π tanh(πH/L)/L,   splitting ~ √μ_B,
 
 i.e. the attainable hybridisation decreases with the size of the structure, as
 L^{−1/2} in deep water (L ≪ πH) and as L^{−1} in shallow water (L ≫ πH). The
-same mechanism underlies the anisotropic estimate `eq:mode_dilution` (L4-8).
-
-Verification test matrix: §L2.5.
+same mechanism underlies the anisotropic mode-dilution estimate of the paper in 3D.
 
 ## Problem
 
 The configuration-B channel of finite_plate_2D_transfer_compliance with a P1 plate (T_ρ = 0) of length L and
 free edges. The first elastic (two-node) wet mode of the bare plate is computed
-by the fixed-point iteration of eq:eigWet (`FiniteMembrane2DWetResonance`); its frequency ω₁ is the
+by the fixed-point iteration of the wet modal problem (`FiniteMembrane2DWetResonance`); its frequency ω₁ is the
 tuning of a uniform population of lossless resonators at x = (i − ½)a, a = L/N,
 N = round(L/`spacing`), with fixed loading n₀m_ρ,r = `loading`. The two
 hybridised wet modes ω₋ < ω₁ < ω₊ are then computed by the same iteration,
@@ -29,7 +27,7 @@ started from the two modes of largest projection on the bare mode.
 
 ## Observables
 
-- Splitting Δ = (ω₊ − ω₋)/ω₁ (FE, eq:eigWet).
+- Splitting Δ = (ω₊ − ω₋)/ω₁ (FE, wet modal problem).
 - Two-degree-of-freedom prediction from the FE: √μ_mode, μ_mode =
   m_ρ,r Σᵢ φ(xᵢ)²/φᵀ(M_η + Re A(ω₁))φ, with φ the bare wet mode (its
   generalised mass includes the fluid added mass).
@@ -121,7 +119,7 @@ function sign_changes(s)
     return count(i -> sign(t[i]) != sign(t[i + 1]), 1:(length(t) - 1))
 end
 
-"Frozen-ω generalised eigenproblem of eq:eigWet (Re A) for attachment points `xs`."
+"Frozen-ω generalised eigenproblem of the wet modal problem (Re A) for attachment points `xs`."
 function frozen(q, ω; xs=Float64[], rs=ResonatorSpec[])
     W = FiniteMembrane2DWetResonance.wet_matrices(q, ω; xs=xs, resonators=rs)
     # round-off of M = (S(ω) − S(2ω))/3ω² grows as ‖K‖/(ω²‖M‖) (≲ 3e-8 here); unscaled resonator rows give O(1)
@@ -135,7 +133,7 @@ mac(u, v) = abs2(dot(u, v)) / (dot(u, u) * dot(v, v))
 """
     fixed_point(step, ω0; tol, maxiter)
 
-Fixed point ω = F(ω) of eq:eigWet, F(ω) the tracked eigenfrequency of the frozen
+Fixed point ω = F(ω) of the wet modal problem, F(ω) the tracked eigenfrequency of the frozen
 problem at ω (`step(ω)` returns it and updates the tracked mode), accelerated by
 the secant method on F(ω) − ω (≈ 4 frozen solves instead of ≈ 10).
 """
@@ -151,13 +149,13 @@ function fixed_point(step, ω0; tol, maxiter=30)
         ωn = abs(gb) < abs(ga) ? ωb - gb * (ωb - ωa) / (gb - ga) : ωb + gb
         (ωa, ga, ωb) = (ωb, gb, ωn)
     end
-    error("eq:eigWet fixed point not converged from ω₀ = $(ω0)")
+    error("wet modal fixed point not converged from ω₀ = $(ω0)")
 end
 
 """
     bare_mode(q)
 
-First elastic wet mode of the bare plate: fixed point of eq:eigWet, starting
+First elastic wet mode of the bare plate: fixed point of the wet modal problem, starting
 from the lowest frozen mode with two sign changes (heave and pitch have zero
 and one), tracked by MAC.
 """

@@ -1,5 +1,5 @@
 #=
-finite_plate_3D_point_resonator — point resonator on the 3D plate (port of the legacy VT3D_B, set P3).
+finite_plate_3D_point_resonator — point resonator on the 3D plate (set P3).
 Pre- and post-processing of src/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator.jl (problem and solves
 are documented there).
 
@@ -13,8 +13,7 @@ parts: bare (S1, S2), res_node (S3 at x_r), res_edge, res_interior, bare09
    7–9  C_ρ = 5e-4g, L1–L3: idem;
    10   D-W static Winkler limit (P3 plate alone), h_min = l_c/{8, 16, 32}.
 
-Checks (frozen in the L3.2 row of verification_test_matrix_2026-10-22.md
-before the binding run): identities (residual, incidence in the right-hand
+Checks (fixed before the binding run): identities (residual, incidence in the right-hand
 side only, load sign, B-P1, B-P2 at every attachment point), convergence of
 the driving-point compliance G_h and q_h (B-P3), the near field (B-P4), the
 r² ln r coefficient c = f/(8πC_ρ) (B-P5), the attachment location, the
@@ -44,8 +43,8 @@ using HydroElasticFEM_Colomes2026.FinitePlate3DPointResonator
 const TEST_ID = "finite_plate_3D_point_resonator"
 const REPO = normpath(joinpath(@__DIR__, "..", "..", "..", ".."))
 const SECTION_DIR = relpath(@__DIR__, joinpath(REPO, "scripts"))   # plots/ and data/ mirror scripts/
-# Far field: `--graded` = the first run (P3 legacy grading, far cells change with the level; 4 GB cap);
-# default = the refinement L3-2r of 2026-10-28 (nested fixed far field Δx = λ_p/16, Δy = W/14, levels
+# Far field: `--graded` = the first run (P3 grading, far cells change with the level; 4 GB cap);
+# default = the refined run (nested fixed far field Δx = λ_p/16, Δy = W/14, levels
 # h_min = h_far/{1, 2, 4, 8}; 3D batch rules, 20 GB cap).
 const FAR = "--graded" in ARGS ? :graded : :nested
 const CAP_GB = FAR == :graded ? 4.0 : 20.0
@@ -136,7 +135,7 @@ l2w(w, a) = sqrt(sum(w .* abs2.(a)))
 G(d, s=:node) = d["bare_S2_eta_δ_$(s)"] / 1.0           # f = 1
 q(d, s=:node) = d["S3_$(s)_q"]
 
-"Sherman–Morrison prediction of q at ω_r (legacy B-P2)."
+"Sherman–Morrison prediction of q at ω_r."
 q_pred(d, s=:node) = -d["bare_S1_eta_δ_$(s)"] / (d["K"] / d["rho"] * G(d, s))
 
 function eta09_pred(d)
@@ -165,7 +164,7 @@ function points_table(recs)
     return DataFrame(rows)
 end
 
-"Acceptance checks (frozen rows of the L3.2 matrix entry)."
+"Acceptance checks (fixed before the binding run)."
 function checks(recs)
     ck = NamedTuple[]
     add!(name, kind, value, tol, passed) = push!(ck, (name=name, kind=kind, value=Float64(value), tolerance=Float64(tol),

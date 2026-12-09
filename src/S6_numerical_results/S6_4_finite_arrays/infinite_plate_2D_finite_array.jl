@@ -4,18 +4,16 @@
 ## Relation to the paper
 
 N identical line resonators at x_n on the bare host scatter an incident wave
-through the Foldy system (eq:lat_foldy)
+through the Foldy system
 
     ηᵢ = ηᵢ^inc + Σⱼ G(xᵢ − xⱼ) αⱼ ηⱼ,
 
-with R, T from the forces αⱼηⱼ (eq:lat_RT) and |R|² + |T|² + 𝒜 = 1, 𝒜 the
-power dissipated in the dashpots over the incident flux (eq:lat_energy_1d).
+with R, T from the forces αⱼηⱼ and |R|² + |T|² + 𝒜 = 1, 𝒜 the
+power dissipated in the dashpots over the incident flux.
 Inside the stop band of the lattice (periodic_supercell_2D_band_edges) |T_N| decays exponentially with N
-at the rate Im q of the complex Bloch wavenumber at real ω (eq:lat_decay).
+at the rate Im q of the complex Bloch wavenumber at real ω.
 `References.foldy_1d` evaluates the Foldy solution with the residue Green
 function; this test compares it with the monolithic FE.
-
-Verification test matrix: §L1.4.
 
 ## Problem
 
@@ -79,7 +77,7 @@ those of `InfinitePlate2DBareHostParams`, so that `InfinitePlate2DBareHost.solve
     order::Int = 3
     sweep::Symbol = :curve                # :curve (n_wide + n_fine frequencies) or :check (`check_omegas`)
 
-    # ── Fixed: host, set P1 of the test matrix = Table 1 of the paper ────────
+    # ── Fixed: host, set P1 = Table 1 of the paper ────────
     g::Float64 = 9.8
     ρ::Float64 = 1000.0
     H::Float64 = 10.0

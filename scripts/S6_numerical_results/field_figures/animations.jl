@@ -13,7 +13,7 @@ period, 24 frames/s, i.e. 6 s) and loops seamlessly.
   A6-7  3D point resonator (Fig. infinite_plate_3D_single_resonator_field): top view of Re η_tot at ζ = 0 and at
         ζ_crit (shadow).
 
-Outputs: plots/F6-k/anim.mp4 (and anim_frame0.png for checking)
+Outputs: plots/S6_numerical_results/field_figures/<test>_field/anim.mp4
 Run: julia --project -O1 scripts/S6_numerical_results/field_figures/animations.jl [2 5 7]
 =#
 

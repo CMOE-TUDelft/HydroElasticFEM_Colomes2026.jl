@@ -11,7 +11,7 @@ the variants (T_ρ, C_ρ, H, ω_r):
   (0, 0.049, 10, 10)                            bending stiffness (moves k_c)
   (0, 0.49, 2, 10), (0, 0.49, 100, 10)          depth (k_cH = 5.5, 274: no dependence predicted)
 
-Acceptance (test matrix §L1.8):
+Acceptance:
   - type D, finest mesh, every variant and ε_s: splitting and both band
     frequencies against the lattice sums to 1e-4 relative;
   - type A, every variant: the FE discreteness correction

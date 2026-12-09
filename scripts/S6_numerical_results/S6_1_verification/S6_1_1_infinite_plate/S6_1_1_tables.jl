@@ -1,15 +1,15 @@
 #=
 S6_1_1_tables.jl — Tables of §6.1.1 (infinite plate with a finite set of
-resonators, configuration A) of Paper C:
+resonators, configuration A) of the paper:
 
-  Table tab:verif_A_in   → verif_A_inputs.tex   (Overleaf tables/verif_A_inputs.tex)
+  Input table → verif_A_inputs.tex
       common rows: here; column V1, V2, V3: V*_inputs() of the test scripts
-  Table tab:verif_A_res  → verif_A_results.tex  (Overleaf tables/verif_A_results.tex)
+  Results table → verif_A_results.tex
       rows V1: V1_infinite_plate_2D_single_resonator.jl, V2: V2_infinite_plate_2D_optimal_damping.jl,
       V3: V3_infinite_plate_2D_finite_array.jl
 
-Only the `tabular` environments are written; captions, labels and font size are in
-the manuscript, which \input's the files.
+Only the `tabular` environments are written, as LaTeX table files; captions, labels
+and font size are not included.
 
 Usage (Base Julia only):
   julia scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/S6_1_1_tables.jl [--out DIR]

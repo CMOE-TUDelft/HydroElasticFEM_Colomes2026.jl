@@ -5,19 +5,17 @@
 
 With the bare-structure transfer compliance G_B, the response of the structure
 with N resonators to a forcing that gives ηᵢⁱⁿᶜ at the attachments is the
-Foldy system with G = G_B (`eq:lat_foldy`, `eq:lat_woodbury`):
+Foldy system with G = G_B (§5.4):
 
     (diag(1/αᵢ) − G_B) f = ηⁱⁿᶜ,   η = ηⁱⁿᶜ + G_B f,
 
-with fᵢ = αᵢηᵢ the resonator forces. Equation `eq:lat_woodbury` is the
+with fᵢ = αᵢηᵢ the resonator forces. This equation is the
 Sherman–Morrison–Woodbury identity applied to the monolithic system: adding N
 point resonators is a rank-N update of the bare operator. For the discrete
 problem it is therefore exact: the monolithic FE solution with resonators and
 the Foldy solution built from the FE columns G_{B,h} must agree to round-off.
 This is the identity that allows parameter sweeps over resonator populations
 (finite_plate_2D_asymmetric_absorption … finite_plate_2D_graded_arrays) with one factorisation of the bare structure per frequency.
-
-Verification test matrix: §L2.2.
 
 ## Problem
 

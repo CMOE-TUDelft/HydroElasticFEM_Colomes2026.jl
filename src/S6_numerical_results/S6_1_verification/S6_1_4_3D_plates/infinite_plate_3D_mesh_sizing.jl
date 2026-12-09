@@ -3,11 +3,11 @@
 
 ## Purpose
 
-First card of Phase 4 (3D). Not a verification test of the paper: it measures
+Not a verification test of the paper: it measures
 the cost of the 3D monolithic problem (DOFs, peak memory, assembly and solve
 time with the library's default direct solver) on a ladder of meshes, so that
-the domains of L3-1, finite_plate_3D_point_resonator, infinite_plate_3D_single_resonator, L4-4 and L4-8 can be sized against the 4 GB
-`run_limited` cap and the 24 GB machine before they are pre-registered.
+the domains of the 3D tests (finite_plate_3D_point_resonator, infinite_plate_3D_single_resonator, …) can be sized against the 4 GB
+`run_limited` cap and the 24 GB machine.
 
 ## Problem
 
@@ -22,7 +22,7 @@ window between source and sponge is a sanity check of the solution.
 
 Mesh: uniform horizontal cells h = λ_p/`elements_per_wavelength` (λ_p at ω),
 `nx` × `ny` cells, `nz` vertical cells graded geometrically towards the surface
-with top cell k₀h_top = `top_k` (matrix §0.3).
+with top cell k₀h_top = `top_k`.
 
 ## Measurements (one case per Julia process)
 

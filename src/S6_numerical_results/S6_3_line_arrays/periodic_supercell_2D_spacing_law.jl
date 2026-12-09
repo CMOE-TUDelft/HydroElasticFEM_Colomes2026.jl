@@ -7,19 +7,17 @@ At fixed loading n₀m_ρ,r = m_ρ,r/a, the complete stop band [ω_X, ω_Γ] of 
 floating line array (periodic_supercell_2D_band_edges) is a discreteness effect: away from the Bragg
 regime its width is
 
-    (ω_Γ − ω_X)/ω_r ≃ μ(π/a)ω_r²/(ω₀²(π/a) − ω_r²) − Π_L/2               (eq:gap_asymptotic)
+    (ω_Γ − ω_X)/ω_r ≃ μ(π/a)ω_r²/(ω₀²(π/a) − ω_r²) − Π_L/2
 
 (within 2 % of the lattice sums for ak_c/π ≲ 0.75), and when bending dominates
 the host at the lattice scale
 
-    (ω_Γ − ω_X)/ω_r ≃ (1/π⁴ − 1/1440) n₀m_ρ,r ω_r² a⁴/C_ρ                 (eq:gap_a4)
+    (ω_Γ − ω_X)/ω_r ≃ (1/π⁴ − 1/1440) n₀m_ρ,r ω_r² a⁴/C_ρ
 
 so the gap vanishes as a⁴ in the homogenisation limit, whereas a metaplate in
-vacuo keeps the finite gap ω_r(√(1+μ) − 1) (`subsubsec:lat_long_wave`,
-`fig:lattice_design`(a)). At a = 1 m the width is about 1.8 times the gap of
+vacuo keeps the finite gap ω_r(√(1+μ) − 1) (the paper, §4.2.1).
+At a = 1 m the width is about 1.8 times the gap of
 the local branches truncated at qa = π.
-
-Verification test matrix: §L1.6.
 
 ## Problem
 
@@ -60,7 +58,7 @@ spacing and the fixed loading.
     elements_per_cell::Int = 8            # horizontal elements per cell
     order::Int = 3                        # polynomial order of ϕ and η
 
-    # ── Fixed: host, set P1 of the test matrix = Table 1 of the paper ────────
+    # ── Fixed: host, set P1 = Table 1 of the paper ────────
     g::Float64 = 9.8
     ρ::Float64 = 1000.0
     H::Float64 = 10.0

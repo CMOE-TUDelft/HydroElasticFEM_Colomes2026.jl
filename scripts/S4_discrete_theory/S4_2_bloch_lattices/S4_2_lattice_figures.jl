@@ -6,32 +6,28 @@ Parameters: Table 1 of the paper (density-normalised): g = 9.8, H = 10 m,
 m_ρ = 0.01 m, C_ρ = 0.49 m⁵ s⁻², T_ρ ∈ {0, 9.8} m³ s⁻², ω_r = 10 rad/s.
 
 Figures:
-  - fig:lat_bands — discrete_vs_homogenised_bands.png: exact Bloch bands of a
-    floating line array, 1/α(ω) = 𝒮(q, ω) (eq. lat_bloch; a = 1 m,
+  - Lattice bands — discrete_vs_homogenised_bands.png: exact Bloch bands of a
+    floating line array, 1/α(ω) = 𝒮(q, ω) (Bloch condition of §4.2; a = 1 m,
     m_ρ,r = 0.01 m²), against the homogenised local branches ω∓(q)
-    (eq. omega_k_x_closed_form, n₀ = 1/a), with the exact complete gap
+    (closed form of §3.2, n₀ = 1/a), with the exact complete gap
     [ω_X, ω_Γ] shaded, for T_ρ = 0 and T_ρ = 9.8.
-  - fig:lattice_stopband — lattice_stopband.{png,pdf}: complete stop band
+  - Lattice stop band — lattice_stopband.{png,pdf}: complete stop band
     (ω_Γ − ω_X)/ω_r of a line array at fixed loading n₀m_ρ,r = 0.01 m against the
     spacing a k_c/π: exact lattice sums (markers, table below) and the asymptotic law
-    (eq. gap_asymptotic), with the homogenised in-vacuo metaplate gap
+    of §4.2, with the homogenised in-vacuo metaplate gap
     √(1 + n₀m_ρ,r/m_ρ) − 1.
-  (The optimal-damping figure fig:zeta_opt, ex panel (b) of lattice_design, is now
-  produced by scripts/S4_discrete_theory/S4_1_single_resonator/S4_1_single_resonator_figures.jl.)
+  (The optimal-damping figure of §4.1 is produced by scripts/S4_discrete_theory/S4_1_single_resonator/S4_1_single_resonator_figures.jl.)
 
-Exact stop-band table (fig:lattice_stopband): for a ∈ {0.25, 0.35, 0.5, 0.7,
-0.85, 1.0, 1.1} m and T_ρ ∈ {0, 9.8}, m_ρ,r = 0.01 a: ω_Γ (eq. lat_gamma),
+Exact stop-band table (stop-band figure): for a ∈ {0.25, 0.35, 0.5, 0.7,
+0.85, 1.0, 1.1} m and T_ρ ∈ {0, 9.8}, m_ρ,r = 0.01 a: ω_Γ (§4.2),
 ω_X = largest Bloch root below ω_Γ over q ∈ [1e-4, π/a] (81 q, 5000 ω points
-in [0.6ω_r, ω_Γ)), Π_L (eq. lat_PiL), gap = (ω_Γ − ω_X)/ω_r and the truncated
+in [0.6ω_r, ω_Γ)), Π_L (§4.2), gap = (ω_Γ − ω_X)/ω_r and the truncated
 local gap trunc = (ω_r − ω₋(π/a))/ω_r. Lattice sums use |n| ≤ 4000 max(1, a).
 
 Formulas from `HydroElasticFEM_Colomes2026.References` (omega_gamma_1d,
 lattice_compliance_number_1d, local_branches, gap_asymptotic_1d,
 crossing_wavenumber); the band scans use a local, precomputed form of
 lattice_sum_1d (same truncation and tail) for speed.
-
-Sources: ports of scripts/paper_figures/fig_discrete_bands.py,
-scripts/paper_figures/fig_lattice_design.py and scripts/paper_figures/gap_regime.py.
 
 Outputs:
   data/exp_pro/S4_discrete_theory/S4_2_bloch_lattices/gap_regime.csv   exact stop-band table (reused unless --force)
@@ -165,7 +161,7 @@ function compare_legacy(df)
     @printf("  legacy gap_regime.json: max relative difference over wX, wG, PiL, gap, trunc = %.2e\n", worst)
 end
 
-# ─── fig:lat_bands ──────────────────────────────────────────────────────────
+# ─── Lattice bands ──────────────────────────────────────────────────────────
 
 function bands_figure()
     a, mr = 1.0, 0.01
@@ -173,7 +169,7 @@ function bands_figure()
     qs = range(2e-3, π / a; length=161)
     ωs = range(6, 13; length=3501)
     kk = range(2e-3, π / a; length=800)
-    println("fig:lat_bands")
+    println("lattice bands")
     # Drawn at the full \textwidth of the paper (cas-sc: 468 pt; 1 unit = 1 pt),
     # so fonts (9 pt), line widths and markers read at their nominal size.
     cband, cgap = colorant"#1f5fa8", colorant"#ff7f0e"
@@ -223,13 +219,13 @@ function bands_figure()
     save(joinpath(OUT, "discrete_vs_homogenised_bands.pdf"), fig; pt_per_unit=1)
 end
 
-# ─── fig:lattice_stopband ───────────────────────────────────────────────────
+# ─── Lattice stop band ───────────────────────────────────────────────────
 
 const STYLE = Dict(0.0 => (colorant"#2a78d6", :solid, :circle, L"$T_\rho=0$"),
                    9.8 => (colorant"#eb6834", (:dash, :dense), :rect, L"$T_\rho=9.8$"))
 
 function stopband_figure(df)
-    println("fig:lattice_stopband")
+    println("lattice stop band")
     # Single-panel figure drawn at 0.6\textwidth of the paper
     # (cas-sc: 0.6 × 468 pt ≈ 281 pt; 1 unit = 1 pt), so fonts (9 pt), line widths
     # and markers read at their nominal size when included at width=0.6\linewidth.
@@ -247,7 +243,7 @@ function stopband_figure(df)
                   yminorticksvisible=true, yminorticks=IntervalsBetween(9))
         legstyle = (framevisible=false, labelsize=7.5, patchsize=(14, 6), patchlabelgap=3,
                     rowgap=0, padding=(2, 2, 1, 1), backgroundcolor=:transparent)
-        # complete stop band against the spacing (fig:lattice_stopband)
+        # complete stop band against the spacing
         fig = Figure(size=(W, Hf), fontsize=9, figure_padding=(2, 6, 2, 4))
         a1 = Axis(fig[1, 1]; common..., limits=(0.1, 1.05, 3e-5, 1),
                   xticks=([0.1, 0.2, 0.5, 1.0], [L"0.1", L"0.2", L"0.5", L"1"]),

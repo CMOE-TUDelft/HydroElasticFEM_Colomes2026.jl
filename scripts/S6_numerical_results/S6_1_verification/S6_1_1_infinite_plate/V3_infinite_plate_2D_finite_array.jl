@@ -1,15 +1,15 @@
 #=
 V3 — Line arrays of N ∈ {1, 2, 5, 10, 20, 40} resonators against the Foldy
-solution (§6.1.1 of Paper C).
+solution (§6.1.1 of the paper).
 
-Paper output                                  Produced here by
-  Table tab:verif_A_in,  column V3              V3_inputs()
-  Table tab:verif_A_res, the four V3 rows       V3_results()
-  Figure fig:convergence, panel (c)             V3_panel!(fig)
+Output                                        Produced here by
+  Input table, column V3                      V3_inputs()
+  Results table, the four V3 rows             V3_results()
+  Convergence figure, panel (c)               V3_panel!(fig)
 Assembled by S6_1_1_tables.jl (tables) and S6_1_1_figure.jl (figure).
 
-FE run (infinite_plate_2D_finite_array, also the source of Figures fig:fe_transmission and
-fig:fe_decay in §6.4):
+FE run (infinite_plate_2D_finite_array, also the source of the transmission and decay
+figures of §6.4):
   scripts/S6_numerical_results/S6_4_finite_arrays/infinite_plate_2D_finite_array.jl
 Data read: data/exp_pro/S6_numerical_results/S6_4_finite_arrays/infinite_plate_2D_finite_array/checks.csv, errors.csv
 
@@ -40,7 +40,7 @@ function V3_results()
     ]
 end
 
-# ─── Figure fig:convergence, panel (c) (needs figures_common.jl) ───────────────
+# ─── Convergence figure, panel (c) (needs figures_common.jl) ───────────────
 
 "Panel (c): transmission of the N = 10 array, p = 3, maximum over the damping ratios, in fig[1, 3]."
 function V3_panel!(fig)

@@ -6,14 +6,12 @@
 For a structure of finite extent floating in open water, the Green function of
 Section 4 is replaced by the transfer compliance of the bare structure,
 G_B(xᵢ, xⱼ; ω): the deflection at xᵢ due to a unit point force at xⱼ, with the
-radiation condition imposed in the open water (`sec:finite_domain`). Every
+radiation condition imposed in the open water (§4.4). Every
 configuration-B result of the paper is written in terms of G_B: the Foldy
-system with G = G_B (`eq:lat_woodbury`), the renormalised resonance and
+system with G = G_B (Woodbury form, §5.4), the renormalised resonance and
 radiative width γ_r = Im G_B(x₁, x₁) of a single resonator, the asymmetric
-absorption bound (`eq:lat_absorbed_B`). By reciprocity G_B is symmetric,
+absorption bound. By reciprocity G_B is symmetric,
 G_B(xᵢ, xⱼ) = G_B(xⱼ, xᵢ).
-
-Verification test matrix: §L2.1.
 
 ## Problem
 
@@ -78,7 +76,7 @@ Parameters of one finite_plate_2D_transfer_compliance case. Positions are measur
     order::Int = 3
     T_ρ::Float64 = 0.0
 
-    # ── Fixed: host, set P1 of the test matrix = Table 1 of the paper ────────
+    # ── Fixed: host, set P1 = Table 1 of the paper ────────
     g::Float64 = 9.8
     ρ::Float64 = 1000.0
     H::Float64 = 10.0

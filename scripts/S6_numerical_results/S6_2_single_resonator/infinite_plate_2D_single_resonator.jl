@@ -7,11 +7,11 @@ Study: P1 host (Table 1 of the paper), H = 10 m, resonator m_ρ,r = 0.01,
 ω_r = 10 rad/s.
   - convergence ladder: T_ρ ∈ {0, 9.8}, c ∈ {0, c_crit} with the resonator on
     a mesh node, and c = 0 at an element midpoint; p = 2 with 20, 40, 80 and
-    p = 3 with 10, 20, 40 elements per λ_p(ω_r) (the ladders of infinite_plate_2D_bare_host, L1-2);
+    p = 3 with 10, 20, 40 elements per λ_p(ω_r) (the ladders of infinite_plate_2D_bare_host);
   - response curves: T_ρ ∈ {0, 9.8}, c/c_crit ∈ {0, ½, 1, 2}, p = 3 with 10
     elements per λ_p, 41 frequencies in ω_r(1 ± 5/Q_rad).
 
-Acceptance (test matrix §0.3), per T_ρ, c, attachment and order:
+Acceptance, per T_ρ, c, attachment and order:
   - type D: relative error of ω̃ and of the half-power width on the finest
     mesh ≤ 1e-3; for p = 2 their observed rate on the two finest meshes
     ≥ 2(p − 1) − 0.3 (as in infinite_plate_2D_bare_host, the p = 3 rate is reported, not checked);

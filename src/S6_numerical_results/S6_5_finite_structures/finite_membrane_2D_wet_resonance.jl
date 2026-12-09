@@ -6,21 +6,19 @@
 A resonator attached at x₁ to a finite structure in open water resonates where
 the detuning vanishes,
 
-    Re(1/α(ω̃) − G_B(x₁, x₁; ω̃)) = 0,                                  (eq:renorm_single with G_B)
+    Re(1/α(ω̃) − G_B(x₁, x₁; ω̃)) = 0,
 
-with radiative width γ_r = Im G_B(x₁, x₁) (`sec:finite_domain`): the resonance
+with radiative width γ_r = Im G_B(x₁, x₁) (§4.4): the resonance
 depends on the attachment position through the point compliance of the wet
-structure. Section `sec:modalAnalysis` defines the wet natural frequencies
-instead by the modal problem (eq:eigWet)
+structure. Section 5.5.1 defines the wet natural frequencies
+instead by the modal problem
 
     (K_wet − ω²(M_dry + Re A(ω))) [η; q] = 0,
 
-solved by the fixed-point iteration of `fig:modal_iteration`, with A(ω) the
+solved by the fixed-point iteration of §5.5.1, with A(ω) the
 hydrodynamic added-mass matrix. This test computes the resonator-dominated wet
 mode of the membrane of the existing results (set P2) both ways from the same
 FE discretisation, and the peak of the forced response.
-
-Verification test matrix: §L2.3.
 
 ## Problem
 
@@ -60,7 +58,7 @@ import ..InfinitePlate2DSingleResonator: secant_root
 
 export FiniteMembrane2DWetResonanceParams, VARIABLE, fixed_hash, run_case
 
-"Parameters of one finite_membrane_2D_wet_resonance case (set P2 of the test matrix); channel field names as `FinitePlate2DTransferComplianceParams`."
+"Parameters of one finite_membrane_2D_wet_resonance case (set P2); channel field names as `FinitePlate2DTransferComplianceParams`."
 @with_kw struct FiniteMembrane2DWetResonanceParams
     # ── Variable ──────────────────────────────────────────────────────────────
     x1::Float64 = 25.0                    # attachment, plate coordinate (membrane on [0, 50])
@@ -160,7 +158,7 @@ mac(u, v) = abs2(dot(u, v)) / (real(dot(u, u)) * real(dot(v, v)))
 """
     wet_mode(p)
 
-Fixed-point iteration of eq:eigWet (Re A frozen) for the resonator-dominated
+Fixed-point iteration of the wet modal problem (Re A frozen) for the resonator-dominated
 mode, started at ω_r with the mode of largest resonator participation. Returns
 the wet frequency, the iterations, the complex frequency with the full A at
 that ω, the resonator participation and the matrices of the last iterate.
@@ -251,7 +249,7 @@ end
 """
     run_case(p) -> Dict
 
-Wet resonator mode by eq:eigWet, renormalised resonance from G_{B,h}, and the forced-response peak.
+Wet resonator mode by the modal problem, renormalised resonance from G_{B,h}, and the forced-response peak.
 """
 function run_case(p::FiniteMembrane2DWetResonanceParams)
     wm = wet_mode(p)

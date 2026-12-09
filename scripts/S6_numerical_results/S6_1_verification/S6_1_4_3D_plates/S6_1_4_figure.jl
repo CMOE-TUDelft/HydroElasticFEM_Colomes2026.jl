@@ -1,8 +1,7 @@
 #=
-S6_1_4_figure.jl — Convergence figure of §6.1.4 (three-dimensional plates) of Paper C:
+S6_1_4_figure.jl — Convergence figure of §6.1.4 (three-dimensional plates) of the paper:
 
-  Figure fig:3D_convergence → fig_3D_convergence.{pdf,png} (mirror of this folder under plots/)
-                              (Overleaf figures/fig_3D_convergence.pdf)
+  Convergence figure → fig_3D_convergence.{pdf,png} (mirror of this folder under plots/)
       (a) change of the driving-point compliance between grading levels and
           (b) change of |G_h| with the attachment position, p = 2
           → V10_finite_plate_3D_point_resonator.jl

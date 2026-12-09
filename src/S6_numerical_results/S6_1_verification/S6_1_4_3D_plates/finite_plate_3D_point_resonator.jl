@@ -1,25 +1,23 @@
 """
-# finite_plate_3D_point_resonator — point resonator on the 3D plate (port of the legacy VT3D_B, set P3)
+# finite_plate_3D_point_resonator — point resonator on the 3D plate (set P3)
 
 ## Purpose
 
-Matrix row L3.2 (Phase 4, §6.5). A single point resonator attached to the
+Paper §6.5. A single point resonator attached to the
 C_ρ > 0 Kirchhoff–Love plate in a 3D channel. The plate Green function is
 finite at the source (η − η(x_r) ~ c r² ln r, c = f/(8πC_ρ)), so the
 driving-point response and the local field converge under local refinement
-without a finite footprint. Port of `code/scripts/VT3D_B_point.jl`,
-`VT3D_B_winkler.jl` and `VT3D_B_nearfield.jl` (LRH folder, prereg
-VT-3D-CONV-B v2 + A1), with the frozen parameter set P3
-(`deliverables/06_Numerical_Verification/data/VT3D_B/params_VT3D_B.toml`).
+without a finite footprint. Point-resonator, Winkler-plate and near-field
+studies with the frozen parameter set P3.
 
 ## Problem (set P3)
 
 Channel of width W = 2 m and depth H = 10 m, walls without flux. Along x: a
 damping zone of 4λ₀, a gap of λ₀/2, the plate (4λ_p long, the full width,
-free lateral edges), a gap and a zone. The plate is LRH Table 1 with
+free lateral edges), a gap and a zone. The plate is Table 1 of the paper with
 C_ρ = 0.05g, m_ρ = 0.01, ν = 0; the open water carries a free surface κ.
-Incident wave (S1, S3, S4): velocity inlet and the damping-zone forcing of
-VT-3D-CONV-A (η₀ = 0.01, μ₀ = 2.5, βₕ = 0.5). One resonator at the plate centre
+Incident wave (S1, S3, S4): velocity inlet and the damping-zone forcing
+(η₀ = 0.01, μ₀ = 2.5, βₕ = 0.5). One resonator at the plate centre
 x_r, M_ρ = 0.01 m³, K = Mω_r², ω_r = 10. φ, κ, η Q2; plate penalty γ = 6.
 
 Mesh: the far field is fixed (Δx ≤ λ₀/6.4 in open water, λ_p/8 on the plate,
@@ -44,7 +42,7 @@ penalty γ h_min/h_far). Static Winkler limit (D-W): the same plate alone,
 
 The point load is assembled from the package-built `DiracDelta` of a
 `ResonatorDomain` and added to the right-hand side; HydroElasticFEM's `rhs_fn`
-only gives distributed loads (legacy A1 item 3).
+only gives distributed loads.
 
 Each case is run in parts (`run_case(p; part)`), one process per part, so
 that each process stays under the 4 GB cap.
@@ -71,7 +69,7 @@ import ..InfinitePlate3DMeshSizing
 
 export FinitePlate3DPointResonatorParams, VARIABLE, fixed_hash, run_case, winkler_level, layout, case_constants, ref_points, setup_counts
 
-"Parameters of one finite_plate_3D_point_resonator case. Fixed fields are set P3 (params_VT3D_B.toml) unless marked."
+"Parameters of one finite_plate_3D_point_resonator case. Fixed fields are set P3 unless marked."
 @with_kw struct FinitePlate3DPointResonatorParams
     # ── Variable ──────────────────────────────────────────────────────────────
     level::String = "L1"                  # L1, L2, L3: h_min = λ_p/12, /24, /48
@@ -118,8 +116,8 @@ export FinitePlate3DPointResonatorParams, VARIABLE, fixed_hash, run_case, winkle
     n_radii::Int = 40
     rmin_over_hmin::Float64 = 3.0
 
-    # ── Added 2026-10-28 (far-field refinement, L3-2r) ─────────────────────────
-    far_mesh::Symbol = :graded            # :graded (P3 legacy) or :nested (fixed far field, see `layout`)
+    # ── Added 2026-10-28 (far-field refinement) ─────────────────────────────────
+    far_mesh::Symbol = :graded            # :graded (P3 grading) or :nested (fixed far field, see `layout`)
     zone_far_cells::Int = 2               # :nested: far cells next to x_r (and y = 0) that hold the grading
 end
 
@@ -157,7 +155,7 @@ end
 
 # ─── Mesh ───────────────────────────────────────────────────────────────────
 
-"Cell sizes on [0, len] from 0: h_min·ratio^j up to h_far, then uniform ≤ h_far (legacy `graded_sizes`)."
+"Cell sizes on [0, len] from 0: h_min·ratio^j up to h_far, then uniform ≤ h_far."
 function graded_sizes(len, hmin, hfar, ratio)
     sizes = Float64[]; s = 0.0; h = hmin
     while h < hfar && s + h < len - 1e-12
@@ -213,7 +211,7 @@ function nested_sizes(len, hfar, hmin, nzone, rmax)
 end
 
 """
-Node vectors and layout of case `p` at `level` (legacy `b_layout`).
+Node vectors and layout of case `p` at `level`.
 
 `far_mesh = :graded` (P3): cells grow from h_min = λ_p/{12, 24, 48} by `ratio` up to
 the far size and the rest is divided uniformly, so the far cells change with the
@@ -282,7 +280,7 @@ function tank(p, lay; xres=nothing, loads=Pair{Symbol,NTuple{2,Float64}}[])
         resonator_domains=rds)
 end
 
-"HydroElasticFEM entities (legacy `b_physics`): fluid with inlet and zones, free surface, plate, resonator."
+"HydroElasticFEM entities: fluid with inlet and zones, free surface, plate, resonator."
 function physics(p, lay, ω; incident::Bool, resonator=nothing, γ=p.γ)
     c = case_constants(p)
     k = k_open(ω, p.H, p.g); η₀ = incident ? p.η₀ : 0.0; H = p.H
@@ -424,7 +422,7 @@ function bare_solves(p, lay, ω, loadpts::Vector{Pair{Symbol,NTuple{2,Float64}}}
         pr0 = nothing; op0 = nothing
     end
     bpts = Dict(s => point_load(problem, s, 1.0) for (s, _) in loadpts)
-    # load-sign checks (legacy A1 item 4)
+    # load-sign checks
     s1 = first(loadpts).first
     out["load_sum_eta"] = sum(bpts[s1][rη])
     out["load_sum_abs_other"] = sum(abs, bpts[s1]) - sum(abs, bpts[s1][rη])
@@ -558,7 +556,7 @@ end
     winkler_level(p, n_lc; half_width=10, hfar=1)
 
 C_ρ∇⁴w + g w = f δ(x) on [−10l_c, 10l_c]², free edges, ω = 0, with
-h_min = l_c/`n_lc` graded (ratio 1.5) to h_far = l_c (legacy D-W, package
+h_min = l_c/`n_lc` graded (ratio 1.5) to h_far = l_c (package
 route: the same `KirchhoffLovePlate` alone on Γη of a one-layer tank, a
 field-free ring of width l_c around it). Returns w(0), polar means on
 [3h_min, 2l_c], residual and the load-sign check.

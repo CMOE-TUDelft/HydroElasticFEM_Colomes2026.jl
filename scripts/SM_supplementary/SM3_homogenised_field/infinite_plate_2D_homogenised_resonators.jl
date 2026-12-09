@@ -24,9 +24,9 @@ T_ρ ∈ {0, 9.8}.
     n₀m_ρ,r = 0.01 m (m_ρ,r = 0.01a, k_ρ,r = a): a ∈ {0.5, 1, 2, 3} m
     (Π_L ≈ a⁴/352.8 for T_ρ = 0), 16 and 32 elements per metre.
 
-Acceptance (frozen in verification_test_matrix_2026-10-22.md §L1.7):
+Acceptance (frozen before the runs):
   - (i) type I, per T_ρ: on the sweep, max |k_h/k − 1| ≤ 1e-4 against the root
-    of eq:omega_k_x_closed_form, and max |ω±(k_h)/ω − 1| ≤ 1e-4; ladder,
+    of the closed-form homogenised dispersion relation, and max |ω±(k_h)/ω − 1| ≤ 1e-4; ladder,
     finest mesh ≤ 1e-4 per order; p = 2 observed rate on the two finest
     meshes ≥ 2(p − 1) − 0.3; Bloch projection leakage ≤ 1e-6; field/plate
     amplitude ratio q/η = K/(K − ω²M) to 1e-8 (q and η share the FE space);

@@ -1,14 +1,14 @@
 #=
 V2 — Single resonator tuned to ω_r ∈ {1, 2, 5, 10} rad/s with five damping
-coefficients (§6.1.1 of Paper C).
+coefficients (§6.1.1 of the paper).
 
-Paper output                                  Produced here by
-  Table tab:verif_A_in,  column V2              V2_inputs()
-  Table tab:verif_A_res, the five V2 rows       V2_results()
-  (no panel of Figure fig:convergence)
+Output                                        Produced here by
+  Input table, column V2                      V2_inputs()
+  Results table, the five V2 rows             V2_results()
+  (no panel of the convergence figure)
 Assembled by S6_1_1_tables.jl.
 
-FE run (infinite_plate_2D_optimal_damping, also the source of Figure fig:zeta_opt in §6.2):
+FE run (infinite_plate_2D_optimal_damping, also the source of the optimal-damping figure in §6.2):
   scripts/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping.jl
 Data read: data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping/checks.csv, optimum.csv
 

@@ -12,7 +12,7 @@ Profile (figure line): the same case on 8 elements per wavelength every 0.05 m
 bound(x₁) + bound(L_p − x₁) = 1. The radiation pattern repeats about every
 1.14 m at ω ≈ 10, so the study positions alone alias it.
 
-Acceptance (test matrix §L2.4):
+Acceptance:
   - type D: radiated power ½ω Im G_B(x₁, x₁) against the open-water flux of the
     fitted a^±, to 1e-3;
   - type D: max over ζ of 𝒜 and 𝒜 at critical coupling against the bound

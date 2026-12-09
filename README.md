@@ -1,6 +1,6 @@
 # HydroElasticFEM_Colomes2026.jl
 
-This repository contains the scripts that generate every figure and table of the paper *Locally resonant hydroelasticity: theory and monolithic finite element formulation* by *Colomés et al.*. The numerical tests are built on the hydroelastic analysis package [HydroElasticFEM.jl](https://github.com/CMOE-TUDelft/HydroElasticFEM.jl). The test definitions and their acceptance criteria are specified in [`docs/verification_test_matrix.md`](docs/verification_test_matrix.md).
+This repository contains the scripts that generate every figure and table of the paper *Locally resonant hydroelasticity: theory and monolithic finite element formulation* by *Colomés et al.*. The numerical tests are built on the hydroelastic analysis package [HydroElasticFEM.jl](https://github.com/CMOE-TUDelft/HydroElasticFEM.jl). The study and the acceptance criteria of each test are documented in the header of its script.
 
 ## Structure
 
@@ -21,8 +21,6 @@ This repository contains the scripts that generate every figure and table of the
 | `S6_numerical_results/S6_7_3D_plates/` | §6.7 Three-dimensional plates | `infinite_plate_3D_single_resonator.jl` |
 | `SM_supplementary/SM3_homogenised_field/` | Supplementary §3 | `infinite_plate_2D_homogenised_resonators.jl` (runs in `envs/resonator_field`) |
 
-`scripts/export_paper_assets.jl` maps each figure and table of the paper to the script output that produces it.
-
 ### Test names
 
 A test is named after the problem it solves and what it computes: `<problem>_<dimension>_<quantity>`, where
@@ -31,25 +29,25 @@ A test is named after the problem it solves and what it computes: `<problem>_<di
 - `<dimension>` is `2D` (vertical section) or `3D` (plate on a 3D fluid);
 - `<quantity>` is the result, e.g. `single_resonator`, `band_edges`, `transfer_compliance`.
 
-| Test | Paper | Id in `docs/` |
-| --- | --- | --- |
-| `infinite_plate_2D_single_resonator` | V1, §6.2 | L1-3 |
-| `infinite_plate_2D_optimal_damping` | V2, §6.2 | L1-3b |
-| `infinite_plate_2D_finite_array` | V3, §6.4 | L1-4 |
-| `periodic_supercell_2D_band_edges` | V4, §6.3 | L1-5 |
-| `periodic_supercell_2D_spacing_law` | V5, §6.3 | L1-6 |
-| `periodic_supercell_2D_fluid_dilution` | V6, §6.3 | L1-8 |
-| `finite_plate_2D_transfer_compliance` | V7, §6.5 | L2-1 |
-| `finite_plate_2D_woodbury_update` | V8 | L2-2 |
-| `finite_plate_2D_asymmetric_absorption` | V9, §6.5 | L2-4 |
-| `finite_membrane_2D_wet_resonance` | §6.5 | L2-3 |
-| `finite_plate_2D_dilution_cutoff` | §6.5 | L2-5 |
-| `finite_plate_2D_graded_arrays` | §6.6 | L2-6 |
-| `finite_plate_3D_point_resonator` | V10 | L3-2 |
-| `infinite_plate_3D_single_resonator` | V11, §6.7 | L3-3 |
-| `infinite_plate_2D_homogenised_resonators` | Supplementary §3 | L1-7 |
+| Test | Paper |
+| --- | --- |
+| `infinite_plate_2D_single_resonator` | V1, §6.2 |
+| `infinite_plate_2D_optimal_damping` | V2, §6.2 |
+| `infinite_plate_2D_finite_array` | V3, §6.4 |
+| `periodic_supercell_2D_band_edges` | V4, §6.3 |
+| `periodic_supercell_2D_spacing_law` | V5, §6.3 |
+| `periodic_supercell_2D_fluid_dilution` | V6, §6.3 |
+| `finite_plate_2D_transfer_compliance` | V7, §6.5 |
+| `finite_plate_2D_woodbury_update` | V8 |
+| `finite_plate_2D_asymmetric_absorption` | V9, §6.5 |
+| `finite_membrane_2D_wet_resonance` | §6.5 |
+| `finite_plate_2D_dilution_cutoff` | §6.5 |
+| `finite_plate_2D_graded_arrays` | §6.6 |
+| `finite_plate_3D_point_resonator` | V10 |
+| `infinite_plate_3D_single_resonator` | V11, §6.7 |
+| `infinite_plate_2D_homogenised_resonators` | Supplementary §3 |
 
-The field figures of §6.2–§6.7 (`scripts/S6_numerical_results/field_figures/`, F6-2 … F6-7 in `docs/`) are named after the test they show, with the suffix `_field`. The same name is used for the run script `scripts/S*/S*/<name>.jl`, the module file `src/S*/S*/<name>.jl` (module `<Name>` in CamelCase, e.g. `InfinitePlate2DSingleResonator`), and the output folders `data/sims/<script folder>/<name>/`, `data/exp_pro/<script folder>/<name>/` and `plots/<script folder>/<name>/`. The development reports in `docs/` still use the old ids.
+The field figures of §6.2–§6.7 (`scripts/S6_numerical_results/field_figures/`) are named after the test they show, with the suffix `_field`. The same name is used for the run script `scripts/S*/S*/<name>.jl`, the module file `src/S*/S*/<name>.jl` (module `<Name>` in CamelCase, e.g. `InfinitePlate2DSingleResonator`), and the output folders `data/sims/<script folder>/<name>/`, `data/exp_pro/<script folder>/<name>/` and `plots/<script folder>/<name>/`.
 
 ### Scripts and modules
 
@@ -75,11 +73,13 @@ The outputs are stored relative to the repository root:
 | --- | --- | --- |
 | `data/sims/<script folder>/<name>/` | one DrWatson record per case: all parameters, git commit and patch, HydroElasticFEM pin (URL, revision, tree hash), Julia version, wall time | no |
 | `data/exp_pro/<script folder>/<name>/` | processed results and `checks.csv` (pass/fail per acceptance criterion) | yes |
-| `plots/<script folder>/<name>/` | figures of a test, e.g. `plots/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/` (`.pdf`, `.png`) | yes |
-| `plots/<script folder>/` | figures and tables of the subsection-level scripts, e.g. `plots/S3_local_theory/S3_2_homogeneous/` (analytical figures) and `plots/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/` (§6.1 tables and convergence figure) | yes |
+| `plots/<script folder>/<name>/` | figures of a test, e.g. `plots/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/` (`.pdf`, `.png`) | figures used in the paper |
+| `plots/<script folder>/` | figures and LaTeX tables of the subsection-level scripts, e.g. `plots/S3_local_theory/S3_2_homogeneous/` (analytical figures) and `plots/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/` (§6.1 tables and convergence figure) | figures used in the paper |
 | `data/exp_pro/<script folder>/` | data of the subsection-level scripts, e.g. `data/exp_pro/S4_discrete_theory/S4_2_bloch_lattices/gap_regime.csv` (analytical §4.2 figures) | yes |
 
 `plots/`, `data/sims/` and `data/exp_pro/` all mirror `scripts/`: `<script folder>` is the folder of the script under `scripts/`, e.g. `S6_numerical_results/S6_2_single_resonator`. A script works out its own folder from where it sits; a script that reads another test's outputs looks up that test's script with `test_datadir` (`scripts/section_paths.jl`). Moving a script therefore moves its outputs on the next run, except `data/sims/`, which is not committed and must be moved by hand.
+
+The LaTeX tables of the paper (`*.tex`) are written into `plots/` by the scripts but are not committed; of the `plots/` contents, only the figures used in the paper are committed.
 
 HydroElasticFEM.jl is tracked from its `main` branch; the Manifest pin is stored in every record. Use `-O1`: compilation dominates the run time at the default optimisation level.
 
@@ -93,8 +93,6 @@ for s in scripts/S*/S*/{infinite,periodic,finite}_*.jl scripts/S*/S*/S*/{infinit
 done
 # 2. analytical figures, §6.1 convergence figures and tables (read data/exp_pro/)
 for s in scripts/S*/S*/*_figures.jl scripts/S6_*/S6_1_*/S6_1_*/S6_1_*_{tables,figure}.jl; do julia --project -O1 "$s"; done
-# 3. compare with the Overleaf project and print the copy commands
-julia scripts/export_paper_assets.jl
 ```
 
 ## Tests of the code

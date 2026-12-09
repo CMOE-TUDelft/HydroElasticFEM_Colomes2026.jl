@@ -12,7 +12,7 @@ using LinearAlgebra
 using HydroElasticFEM_Colomes2026
 using HydroElasticFEM_Colomes2026.References
 
-# Baseline sets of the test matrix (§0.1) used by these tests. In the
+# Baseline parameter sets used by these tests. In the
 # verification tests themselves each test carries its own parameter struct.
 "P1: Table 1 of the paper; ω_r = 10 rad/s, spacing a = 1 m (n₀ = 1 m⁻¹)."
 P1(; T_ρ=0.0, H=10.0) = (host=HostSpec(g=9.8, ρ=1000.0, H=H, m_ρ=0.01, C_ρ=0.49, T_ρ=T_ρ),
@@ -75,7 +75,7 @@ end
     @test 1 / imag(host_roots(P1().host, 10.0)[4]) ≈ dl["evanescent_first"] rtol = 2e-3
     @test kappa1(P1().host, 10.0) ≈ imag(host_roots(P1().host, 10.0)[4])
 
-    # matrix §0.2 table (independent SciPy computation)
+    # [matrix] table of paper_values.toml (independent SciPy computation)
     for row in PINS["matrix"]["host"]
         h, r = P1(T_ρ=row["T_rho"]).host, P1().resonator
         ω = row["omega"]
@@ -132,7 +132,7 @@ end
         @test pinned((ωΓ - ωX) / natural_frequency(r), PINS["paper"]["gap_width"][key])
         # the lower-band maximum is attained at the zone boundary
         @test lower_band_maximum_1d(h, r, a; nq=11, ωmin=9.5, npts=201) ≈ ωX rtol = 1e-9
-        # eq. lat_gamma: ω_Γ ≈ ω_r/√(1 + Π_L)
+        # zone-centre band edge: ω_Γ ≈ ω_r/√(1 + Π_L)
         ΠL = lattice_compliance_number_1d(h, r, a)
         @test pinned(ΠL, PINS["paper"]["Pi_L"][key])
         @test ωΓ ≈ natural_frequency(r) / sqrt(1 + ΠL) rtol = 1e-5

@@ -5,23 +5,21 @@
 
 (i) A uniform population of n₀ resonators per unit length, smeared into a
 field q(x) on the plate (homogenised model), gives the local dispersion law
-of Section 3, whose lossless real branches are (`eq:omega_k_x_closed_form`)
+of Section 3, whose lossless real branches are
 
     ω±(k) = √s±,   s± = (Σ ± √(Σ² − 4ω_r²K(k)(m_ρ + M_f(k)))) / (2(m_ρ + M_f(k))),
     Σ = K(k) + ω_r²(m_ρ + M_f(k) + M_r),   K = g + T_ρk² + C_ρk⁴,
     M_f = 1/(k tanh kH),   M_r = n₀m_ρ,r.
 
-(i-b) Because M_f → ∞ as k → 0 (fluid dilution, `subsubsec:fluid_dilution`),
+(i-b) Because M_f → ∞ as k → 0 (fluid dilution, §3.2.1),
 ω₊(k) → ω_r⁺ as k → 0 while ω₋(k) → ω_r⁻ as k → ∞: every ω ≠ ω_r has one
 real wavenumber, on ω₋ below ω_r and on ω₊ above. The homogenised floating
 plate has no complete stop band.
 
 (ii) The discrete lattice (spacing a, point resonators) has its upper band
-edge at the zone centre, ω_Γ ≃ ω_r/√(1 + Π_L) (`eq:lat_gamma`), with the
-lattice-compliance number Π_L = n₀k_ρ,r σ′(0, ω_r) (`eq:PiL`). The estimate
+edge at the zone centre, ω_Γ ≃ ω_r/√(1 + Π_L) (§4.2.1), with the
+lattice-compliance number Π_L = n₀k_ρ,r σ′(0, ω_r). The estimate
 evaluates σ′ at ω_r instead of ω_Γ, so ω_Γ − ω_r/√(1 + Π_L) = O(Π_L²).
-
-Verification test matrix: §L1.7 (frozen in `verification_test_matrix_2026-10-22.md`).
 
 ## Problem
 
@@ -88,7 +86,7 @@ sampled frequency of `omegas` for one host and one mesh.
     order::Int = 3                        # polynomial order of ϕ, η and q
     set::Symbol = :full                   # frequency set: :full (sweep) or :ladder (convergence subset)
 
-    # ── Fixed: host, set P1 of the test matrix = Table 1 of the paper ────────
+    # ── Fixed: host, set P1 = Table 1 of the paper ────────
     g::Float64 = 9.8
     ρ::Float64 = 1000.0
     H::Float64 = 10.0
@@ -147,7 +145,7 @@ end
     homogenised_k(h, r, n0, ω)
 
 Real wavenumber of the homogenised law at ω ≠ ω_r: root of ω₋(k) = ω below
-ω_r, of ω₊(k) = ω above (`eq:omega_k_x_closed_form`, `local_branches`). Both
+ω_r, of ω₊(k) = ω above (closed-form branches, `local_branches`). Both
 branches are monotone in k, so the root is unique. Returns `(k, branch)`.
 """
 function homogenised_k(h::HostSpec, r::ResonatorSpec, n0::Real, ω::Real)
@@ -160,7 +158,7 @@ end
 """
     closed_form_branches(h, r, n0, k)
 
-ω±(k) of `eq:omega_k_x_closed_form`, with s₋ written as 2ω_r²K/(Σ + √(Σ² − 4ω_r²KM))
+Closed-form branches ω±(k), with s₋ written as 2ω_r²K/(Σ + √(Σ² − 4ω_r²KM))
 (the same root, without the cancellation of Σ − √(…) at large k). Equal to
 `References.local_branches` where that is well conditioned.
 """
@@ -315,8 +313,8 @@ end
 """
     gamma_reference(h, r, a; npts=8001)
 
-Lattice-sum ω_Γ: the root of 1/(ω²m_ρ,r) − 1/k_ρ,r − σ′(0, ω)/a (`eq:lat_gamma`,
-exact form) closest to the estimate ω_r/√(1 + Π_L), on a scan of
+Lattice-sum ω_Γ: the root of 1/(ω²m_ρ,r) − 1/k_ρ,r − σ′(0, ω)/a (exact
+form of the zone-centre band edge) closest to the estimate ω_r/√(1 + Π_L), on a scan of
 [0.6ω_r, 1.4ω_r]; sign changes across the poles at the folded bare
 frequencies ω₀(2πn/a) are rejected. Equal to `omega_gamma_1d` for
 2π/a > k_c (Π_L > 0, root below ω_r). For 2π/a < k_c (a = 3 m here) the
