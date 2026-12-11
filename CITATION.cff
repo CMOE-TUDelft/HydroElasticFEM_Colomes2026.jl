@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+repository-code: "https://github.com/CMOE-TUDelft/HydroElasticFEM_Colomes2026.jl/tree/v0.1.1"
+authors:
+- family-names: "Colom\xE9s"
+  given-names: "Oriol"
+  orcid: "https://orcid.org/0000-0002-5552-9695"
+title: "HydroElasticFEM_Colomes2026.jl"
+type: software
+version: v0.1.1
+doi: 10.5281/zenodo.25086301
+date-released: 2026-12-11
+url: "https://github.com/CMOE-TUDelft/HydroElasticFEM_Colomes2026.jl"
+license:
+- cc-by-4.0
