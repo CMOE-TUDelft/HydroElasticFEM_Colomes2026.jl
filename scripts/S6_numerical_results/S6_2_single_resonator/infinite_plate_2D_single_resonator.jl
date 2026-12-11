@@ -25,7 +25,7 @@ Outputs (relative to the repository root):
   data/sims/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/      one DrWatson record per case (git commit, patch, HydroElasticFEM pin)
   data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/   errors.csv, rates.csv, checks.csv, curves.csv
   plots/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/          one convergence figure per order (.pdf, .png; dashed:
-                       theoretical rate 2(p − 1)), response curves, table (.tex)
+                       theoretical rate 2(p − 1)), response curves
 
 Run:
   julia --project -O1 scripts/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator.jl                 # full study
@@ -268,32 +268,13 @@ function plot_curves(cv::DataFrame, dir::AbstractString)
     end
 end
 
-function write_table(df::DataFrame, dir::AbstractString)
-    mkpath(dir)
-    e(x) = isnan(x) ? "--" : @sprintf("%.1e", x)
-    ladder = filter(r -> r.n_omega == 0, df)
-    finest = combine(groupby(ladder, [:T_ρ, :c_factor, :snap, :order]), g -> g[argmax(g.elements_per_wavelength), :])
-    open(joinpath(dir, "resonator_table.tex"), "w") do io
-        println(io, "\\begin{table}[htbp]\n\\centering")
-        println(io, "\\caption{infinite_plate_2D_single_resonator: single line resonator (P1, \$H = 10\$ m, \$m_{\\rho,r} = 0.01\$, \$\\omega_r = 10\$ rad/s), finest mesh: renormalised resonance, half-power width and peak response against the exact single-resonator solution.}")
-        println(io, "\\label{tab:infinite_plate_2D_single_resonator}\n\\begin{tabular}{rrlrrcccc}\n\\toprule")
-        println(io, "\$T_\\rho\$ & \$c/c_{\\rm crit}\$ & attachment & \$p\$ & el./\$\\lambda_p\$ & \$\\tilde\\omega_r\$ & err. \$\\tilde\\omega_r\$ & err. width & peak \\\\\n\\midrule")
-        for r in eachrow(sort(finest, [:T_ρ, :c_factor, :snap, :order]))
-            println(io, join([r.T_ρ, r.c_factor, r.snap == "node" ? "node" : "mid-element", r.order,
-                              r.elements_per_wavelength, @sprintf("%.6f", r.omega_peak_ref),
-                              e(r.err_omega), e(r.err_width), e(r.err_peak)], " & "), " \\\\")
-        end
-        println(io, "\\bottomrule\n\\end{tabular}\n\\end{table}")
-    end
-end
-
 # ─── 5. Driver ──────────────────────────────────────────────────────────────
 
 """
     main(; smoke=false, force=false, root=REPO, only=nothing)
 
 Run the study: compute or load every case, write the errors, rates, checks and
-curves to `<root>/data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/`, the figures and table to
+curves to `<root>/data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/`, the figures to
 `<root>/plots/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/`, and print a summary. Returns `(errors, checks)`. With
 `only` (case indices), compute those records and return without post-processing.
 """
@@ -321,7 +302,6 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO,
     figdir = joinpath(root, "plots", SECTION_DIR, TEST_ID)
     plot_convergence(df, figdir)
     plot_curves(cv, figdir)
-    write_table(df, figdir)
 
     show(stdout, MIME"text/plain"(), select(filter(r -> r.n_omega == 0, df), :T_ρ, :c_factor, :snap, :order,
                                             :elements_per_wavelength, :ndofs, :err_omega, :err_width, :err_peak,

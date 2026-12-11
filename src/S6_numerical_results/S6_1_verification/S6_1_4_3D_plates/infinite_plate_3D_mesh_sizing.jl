@@ -6,8 +6,7 @@
 Not a verification test of the paper: it measures
 the cost of the 3D monolithic problem (DOFs, peak memory, assembly and solve
 time with the library's default direct solver) on a ladder of meshes, so that
-the domains of the 3D tests (finite_plate_3D_point_resonator, infinite_plate_3D_single_resonator, …) can be sized against the 4 GB
-`run_limited` cap and the 24 GB machine.
+the domains of the 3D tests can be sized against available memory.
 
 ## Problem
 

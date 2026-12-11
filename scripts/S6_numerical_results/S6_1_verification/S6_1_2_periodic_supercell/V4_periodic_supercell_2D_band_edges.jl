@@ -12,8 +12,8 @@ FE run (periodic_supercell_2D_band_edges, also the source of the band figure in 
   scripts/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges.jl
 Data read: data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/checks.csv, errors.csv
 
-Run alone (Base Julia), to print its table cells:
-  julia scripts/S6_numerical_results/S6_1_verification/S6_1_2_periodic_supercell/V4_periodic_supercell_2D_band_edges.jl
+Run alone, to print its input and result summaries:
+  julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_2_periodic_supercell/V4_periodic_supercell_2D_band_edges.jl
 =#
 
 isdefined(@__MODULE__, :_VERIF_TABLES_COMMON) || include(joinpath(@__DIR__, "..", "tables_common.jl"))
@@ -35,7 +35,7 @@ end
 function V4_results()
     id = V4_ID
     return [
-        ("V4", "Interior band frequencies", "Lattice sums~\\eqref{eq:bloch}", E(cmax(id, r"^band samples, finest mesh, .*p=3$")), "floor"),
+        ("V4", "Interior band frequencies", "lattice sums", E(cmax(id, r"^band samples, finest mesh, .*p=3$")), "floor"),
         ("V4", "Bare host \$\\omega_0(\\pi/a)\$", "Dispersion relation", E(cmax(id, r"^bare ω₀\(π/a\), finest mesh, .*p=3$")), "floor"),
         ("V4", "Bloch leakage \$|\\operatorname{Im}(1/g)|\$ (relative)", "\$0\$", E(cmax(id, r"^Bloch projection leakage, .*p=3$")), "--"),
         ("V4", "Distance of the FE edges to the lattice sums over their distance to the truncated local edges", "\$\\leq10^{-2}\$", E(cmax(id, r"closer to lattice sum.*p=3$")), "--"),

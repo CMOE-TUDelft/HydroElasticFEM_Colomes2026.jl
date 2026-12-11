@@ -20,7 +20,7 @@ P1(; T_ρ=0.0, H=10.0) = (host=HostSpec(g=9.8, ρ=1000.0, H=H, m_ρ=0.01, C_ρ=0
 "P1-LF: low-frequency variant; ω_r = 1 rad/s, a = 5 m (same mass loading n₀m_ρ,r as P1)."
 P1LF(; H=10.0) = (host=HostSpec(g=9.8, ρ=1000.0, H=H, m_ρ=0.01, C_ρ=0.49),
                   resonator=resonator_from_frequency(0.05, 1.0), a=5.0, n0=0.2)
-"P2: 50 m LDPE membrane of the Results draft (ρ = 1025, T = 10 kN/m, H = 25 m)."
+"P2: 50 m LDPE membrane (ρ = 1025, T = 10 kN/m, H = 25 m)."
 P2() = (host=HostSpec(g=9.81, ρ=1025.0, H=25.0, m_ρ=910.0 * 0.05 / 1025.0, C_ρ=0.0, T_ρ=1.0e4 / 1025.0),
         resonator=ResonatorSpec(m_ρ=113.75 / 1025.0, k_ρ=28.4375 / 1025.0))
 
@@ -39,7 +39,7 @@ pinned(value, ref::Real, digits::Int) = pinned(value, Dict("value" => ref, "digi
     @test damping_ratio(r) ≈ 0.05
     @test damping_ratio(with_damping_ratio(r, 0.2)) ≈ 0.2
     @test P1LF().n0 * P1LF().resonator.m_ρ ≈ P1().n0 * P1().resonator.m_ρ
-    @test P2().host.m_ρ ≈ 0.0444 atol = 1e-4                # values printed in the Results draft
+    @test P2().host.m_ρ ≈ 0.0444 atol = 1e-4
     @test P2().host.T_ρ ≈ 9.7561 atol = 1e-4
     @test natural_frequency(P2().resonator) ≈ 0.5
 end

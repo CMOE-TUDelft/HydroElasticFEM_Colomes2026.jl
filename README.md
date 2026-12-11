@@ -1,18 +1,18 @@
 # HydroElasticFEM_Colomes2026.jl
 
-This repository contains the scripts that generate every figure and table of the paper *Locally resonant hydroelasticity: theory and monolithic finite element formulation* by *Colomés et al.*. The numerical tests are built on the hydroelastic analysis package [HydroElasticFEM.jl](https://github.com/CMOE-TUDelft/HydroElasticFEM.jl). The study and the acceptance criteria of each test are documented in the header of its script.
+This repository contains the code, processed data, figures and supplementary animations for reproducing the results of *Locally resonant hydroelasticity: theory and monolithic finite element formulation* by *Colomés et al.*. The numerical tests are built on [HydroElasticFEM.jl](https://github.com/CMOE-TUDelft/HydroElasticFEM.jl). The study and acceptance criteria of each test are documented in the header of its script.
 
 ## Structure
 
 `scripts/` and `src/` follow the sections and subsections of the paper:
-`S<sec>_<name>/S<sec>_<subsec>_<name>/`. Every figure and table of the paper is the output of one script in the folder of the subsection where it appears.
+`S<sec>_<name>/S<sec>_<subsec>_<name>/`. The field-figure scripts are grouped separately.
 
 | Folder | Paper | Scripts (figures, tables) |
 | --- | --- | --- |
 | `S3_local_theory/S3_2_homogeneous/` | §3.2 Homogeneous resonator population | `S3_2_homogeneous_figures.jl` (analytical: local branches, fluid dilution) |
 | `S4_discrete_theory/S4_1_single_resonator/` | §4.1 A single resonator on an infinite plate | `S4_1_single_resonator_figures.jl` (analytical: optimal damping) |
 | `S4_discrete_theory/S4_2_bloch_lattices/` | §4.2 Bloch lattices | `S4_2_lattice_figures.jl` (analytical: lattice bands, stop band vs spacing) |
-| `S6_numerical_results/S6_1_verification/` | §6.1 Verification tests | one folder per subsubsection (`S6_1_1_infinite_plate/` … `S6_1_4_3D_plates/`), each with one script per test `V*_<name>.jl` (its table column, result rows and figure panels), `S6_1_<k>_tables.jl` and `S6_1_<k>_figure.jl`; run scripts `finite_plate_2D_woodbury_update.jl` (§6.1.3) and `finite_plate_3D_point_resonator.jl` (§6.1.4). Map of tests, tables and figures: [`S6_1_verification/README.md`](scripts/S6_numerical_results/S6_1_verification/README.md) |
+| `S6_numerical_results/S6_1_verification/` | §6.1 Verification tests | one folder per subsubsection, containing test summaries `V*_<name>.jl`, a CSV summary script `S6_1_<k>_tables.jl` and a convergence-figure script `S6_1_<k>_figure.jl`; also includes the Woodbury and 3D point-resonator run scripts. See [`S6_1_verification/README.md`](scripts/S6_numerical_results/S6_1_verification/README.md) |
 | `S6_numerical_results/S6_2_single_resonator/` | §6.2 Single resonator | `infinite_plate_2D_single_resonator.jl`, `infinite_plate_2D_optimal_damping.jl` |
 | `S6_numerical_results/S6_3_line_arrays/` | §6.3 Line arrays | `periodic_supercell_2D_band_edges.jl`, `periodic_supercell_2D_spacing_law.jl`, `periodic_supercell_2D_fluid_dilution.jl` |
 | `S6_numerical_results/S6_4_finite_arrays/` | §6.4 Finite arrays | `infinite_plate_2D_finite_array.jl` |
@@ -74,26 +74,44 @@ The outputs are stored relative to the repository root:
 | `data/sims/<script folder>/<name>/` | one DrWatson record per case: all parameters, git commit and patch, HydroElasticFEM pin (URL, revision, tree hash), Julia version, wall time | no |
 | `data/exp_pro/<script folder>/<name>/` | processed results and `checks.csv` (pass/fail per acceptance criterion) | yes |
 | `plots/<script folder>/<name>/` | figures of a test, e.g. `plots/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/` (`.pdf`, `.png`) | figures used in the paper |
-| `plots/<script folder>/` | figures and LaTeX tables of the subsection-level scripts, e.g. `plots/S3_local_theory/S3_2_homogeneous/` (analytical figures) and `plots/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/` (§6.1 tables and convergence figure) | figures used in the paper |
+| `plots/<script folder>/` | figures of subsection-level scripts, e.g. analytical and verification figures | selected figures |
 | `data/exp_pro/<script folder>/` | data of the subsection-level scripts, e.g. `data/exp_pro/S4_discrete_theory/S4_2_bloch_lattices/gap_regime.csv` (analytical §4.2 figures) | yes |
 
 `plots/`, `data/sims/` and `data/exp_pro/` all mirror `scripts/`: `<script folder>` is the folder of the script under `scripts/`, e.g. `S6_numerical_results/S6_2_single_resonator`. A script works out its own folder from where it sits; a script that reads another test's outputs looks up that test's script with `test_datadir` (`scripts/section_paths.jl`). Moving a script therefore moves its outputs on the next run, except `data/sims/`, which is not committed and must be moved by hand.
 
-The LaTeX tables of the paper (`*.tex`) are written into `plots/` by the scripts but are not committed; of the `plots/` contents, only the figures used in the paper are committed.
+Verification scripts also write input and result summaries as CSV under `data/exp_pro/`. The text fields retain mathematical notation; the underlying numerical data and acceptance checks are in the individual studies' CSV files. Supplementary animations are stored in the field-figure output folders.
 
 HydroElasticFEM.jl is pinned to v0.1.4 (`Project.toml`); the resolved revision is stored in every record. Use `-O1`: compilation dominates the run time at the default optimisation level.
 
-## How to reproduce the paper figures and tables
+## How to reproduce the figures and results
 
 ```bash
-# 1. the tests (each writes data/exp_pro/<script folder>/<name>/ and plots/<script folder>/<name>/)
+# 1. 2D studies (each writes data/exp_pro/ and plots/)
+set -e
 shopt -s nullglob
 for s in scripts/S*/S*/{infinite,periodic,finite}_*.jl scripts/S*/S*/S*/{infinite,periodic,finite}_*.jl; do
+  [[ "$s" == */finite_plate_3D_point_resonator.jl || "$s" == */infinite_plate_3D_single_resonator.jl ]] && continue
   julia --project -O1 "$s"
 done
-# 2. analytical figures, §6.1 convergence figures and tables (read data/exp_pro/)
+# 2. 3D studies: each case runs in a separate process, followed by post-processing
+for s in \
+  scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator.jl \
+  scripts/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator.jl; do
+  count=$(julia --project -O1 "$s" --case-count)
+  for ((i = 1; i <= count; i++)); do
+    julia --project -O0 --heap-size-hint=2500M "$s" --case "$i"
+  done
+  julia --project -O1 "$s"
+done
+# 3. analytical figures, §6.1 convergence figures and CSV summaries (read data/exp_pro/)
 for s in scripts/S*/S*/*_figures.jl scripts/S6_*/S6_1_*/S6_1_*/S6_1_*_{tables,figure}.jl; do julia --project -O1 "$s"; done
+# 4. field figures (some require the simulation records from steps 1 and 2)
+for s in scripts/S6_numerical_results/field_figures/*_field.jl; do julia --project -O1 "$s"; done
+# 5. supplementary animations (require the field data from step 4)
+julia --project -O1 scripts/S6_numerical_results/field_figures/animations.jl
 ```
+
+Instantiate the environment first with `julia --project -e 'using Pkg; Pkg.instantiate()'`. Run from a fresh checkout for a complete reproduction; cached simulation records can otherwise be reused. Full 3D studies can require many hours and up to 20 GB RAM. The manually triggered GitHub workflow accepts a runner label for a suitably provisioned runner; standard hosted runners may not have sufficient memory or time.
 
 ## Tests of the code
 

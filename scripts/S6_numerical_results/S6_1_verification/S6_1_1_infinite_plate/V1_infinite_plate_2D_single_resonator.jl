@@ -12,8 +12,8 @@ FE run (infinite_plate_2D_single_resonator, also the source of the single-resona
   scripts/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator.jl
 Data read: data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_single_resonator/checks.csv, rates.csv, errors.csv
 
-Run alone (Base Julia), to print its table cells:
-  julia scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/V1_infinite_plate_2D_single_resonator.jl
+Run alone, to print its input and result summaries:
+  julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/V1_infinite_plate_2D_single_resonator.jl
 =#
 
 isdefined(@__MODULE__, :_VERIF_TABLES_COMMON) || include(joinpath(@__DIR__, "..", "tables_common.jl"))
@@ -38,9 +38,9 @@ function V1_results()
     w_node = cmax(id, r"^width, finest mesh, .*node, p=3$")
     ω_mid = cmax(id, r"^ω̃, finest mesh, .*midelement, p=3$")
     return [
-        ("V1", "Renormalised resonance \$\\widetilde\\omega_r\$, on a node", "Equation~\\eqref{eq:single_force}, Remark~\\ref{rem:renorm}", E(ω_node), obs(ω_node, rates("rate_err_omega", "node"))),
-        ("V1", "Half-power bandwidth, on a node", "As above", E(w_node), obs(w_node, rates("rate_err_width", "node"))),
-        ("V1", "\$\\widetilde\\omega_r\$, at an element midpoint", "As above", E(ω_mid), obs(ω_mid, rates("rate_err_omega", "midelement"))),
+        ("V1", "Renormalised resonance \$\\widetilde\\omega_r\$, on a node", "single-resonator solution", E(ω_node), obs(ω_node, rates("rate_err_omega", "node"))),
+        ("V1", "Half-power bandwidth, on a node", "single-resonator solution", E(w_node), obs(w_node, rates("rate_err_width", "node"))),
+        ("V1", "\$\\widetilde\\omega_r\$, at an element midpoint", "single-resonator solution", E(ω_mid), obs(ω_mid, rates("rate_err_omega", "midelement"))),
         ("V1", "Total reflection \$|\\mathcal{R}(\\widetilde\\omega_r)+1|\$, lossless", "\$\\mathcal{R}=-1\$", E(cmax(id, r"^\|R\(ω̃\) \+ 1\|, finest mesh, .*p=3$")), "--"),
         ("V1", "Resonator response \$q/\\eta\$ at \$\\widetilde\\omega_r\$", "\$\\kappa/(\\kappa-\\omega^2m)\$", E(cmax(id, r"^q/η at ω̃, .*p=3$")), "--"),
     ]

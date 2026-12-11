@@ -12,8 +12,8 @@ FE run (finite_plate_3D_point_resonator; its figure goes to the supplementary ma
   scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator.jl
 Data read: data/exp_pro/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator/checks.csv, points.csv
 
-Run alone (Base Julia), to print its table cells:
-  julia scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/V10_finite_plate_3D_point_resonator.jl
+Run alone, to print its input and result summaries:
+  julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/V10_finite_plate_3D_point_resonator.jl
 =#
 
 isdefined(@__MODULE__, :_VERIF_TABLES_COMMON) || include(joinpath(@__DIR__, "..", "tables_common.jl"))
@@ -45,7 +45,7 @@ function V10_results()
     id = V10_ID
     return [
         ("V10", "Deflection at \$\\xvec_r\$ at \$\\omega_r\$, lossless resonator", "\$0\$", E(cmax(id, r"^B-P1 .* at node")), "--"),
-        ("V10", "Coefficient of \$r^2\\ln r\$, \$C_\\rho=0.05g\$", "\$f/(8\\pi C_\\rho)\$, Remark~\\ref{rem:point}", pct(only(checks(id, r"^B-P5 .*\(S3.*C=0.05g$"))), "--"),
+        ("V10", "Coefficient of \$r^2\\ln r\$, \$C_\\rho=0.05g\$", "\$f/(8\\pi C_\\rho)\$", pct(only(checks(id, r"^B-P5 .*\(S3.*C=0.05g$"))), "--"),
     ]
 end
 

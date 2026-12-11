@@ -2,12 +2,18 @@ name: Reproducibility
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner label (full 3D studies can require 20 GB RAM)
+        type: string
+        default: ubuntu-latest
+        required: true
 
 jobs:
   reproduce-paper:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
 
-    timeout-minutes: 360
+    timeout-minutes: 2160
 
     steps:
       - uses: actions/checkout@v4
@@ -22,16 +28,29 @@ jobs:
             using Pkg;
             Pkg.instantiate()'
 
-      - name: Run every test script (scripts/S<sec>_*/S<sec>_<subsec>_*/[S<sec>_<subsec>_<subsubsec>_*/]<problem>_<dim>_<name>.jl)
+      - name: Run 2D studies
         run: |
           shopt -s nullglob
           for script in scripts/S*/S*/{infinite,periodic,finite}_*.jl scripts/S*/S*/S*/{infinite,periodic,finite}_*.jl; do
+            [[ "$script" == */finite_plate_3D_point_resonator.jl || "$script" == */infinite_plate_3D_single_resonator.jl ]] && continue
             echo "::group::$script"
             julia --project=. -O1 "$script"
             echo "::endgroup::"
           done
 
-      - name: Analytical figures, verification figures and tables
+      - name: Run 3D cases and post-process
+        run: |
+          for script in \
+            scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator.jl \
+            scripts/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator.jl; do
+            count=$(julia --project=. -O1 "$script" --case-count)
+            for ((i = 1; i <= count; i++)); do
+              julia --project=. -O0 --heap-size-hint=2500M "$script" --case "$i"
+            done
+            julia --project=. -O1 "$script"
+          done
+
+      - name: Analytical figures and verification summaries
         run: |
           for script in scripts/S*/S*/*_figures.jl scripts/S6_*/S6_1_*/S6_1_*/S6_1_*_tables.jl scripts/S6_*/S6_1_*/S6_1_*/S6_1_*_figure.jl; do
             echo "::group::$script"
@@ -39,7 +58,18 @@ jobs:
             echo "::endgroup::"
           done
 
-      - name: Upload figures, tables and processed data
+      - name: Field figures
+        run: |
+          for script in scripts/S6_numerical_results/field_figures/*_field.jl; do
+            echo "::group::$script"
+            julia --project=. -O1 "$script"
+            echo "::endgroup::"
+          done
+
+      - name: Supplementary animations
+        run: julia --project=. -O1 scripts/S6_numerical_results/field_figures/animations.jl
+
+      - name: Upload figures, animations and processed data
         uses: actions/upload-artifact@v4
         with:
           name: paper-figures

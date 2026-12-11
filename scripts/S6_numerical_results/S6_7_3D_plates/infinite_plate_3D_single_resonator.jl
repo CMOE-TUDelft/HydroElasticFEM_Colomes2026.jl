@@ -11,7 +11,7 @@ max(x, y) < 5λ_p, Kelvin–Voigt frame 3λ_p (ωτ = 10, ramp ξ²). One METIS
 factorisation per ω (unit point force); the ζ sweep is Sherman–Morrison on
 that factor.
 
-Cases (one Julia process each, under rss_guard + run_limited, one heavy-run lock each):
+Cases (one Julia process each):
    1        P, ω = ω̃ (renormalised resonance of the theory); also the smoke case of the peak memory
    2–5      P, ω̃ ∓ 0.13, ω̃ ∓ 0.26
    6        B (buffer variant, frame at 4λ_p, L_q = 7λ_p), ω̃
@@ -26,6 +26,7 @@ Outputs (relative to the repository root):
   plots/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator/          single_resonator.{pdf,png}
 
 Run:
+  julia --project -O1 scripts/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator.jl --case-count
   julia --project -O1 scripts/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator.jl --list
   julia --project -O1 scripts/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator.jl --case 1
   julia --project scripts/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator.jl            # tables, checks, figure
@@ -240,7 +241,7 @@ function checks(recs, ft, sw, P, rh)
     end
     # bound and optical theorem over the ζ sweep
     if nrow(sw) > 0
-        add!("max over (ω, ζ) of σ_abs k₀ ≤ 1 + 0.02 (bound eq:absorption_bound)", "D", maximum(sw.sigma_abs_k0) - 1, tol,
+        add!("max over (ω, ζ) of σ_abs k₀ ≤ 1 + 0.02 (absorption bound)", "D", maximum(sw.sigma_abs_k0) - 1, tol,
              maximum(sw.sigma_abs_k0) <= 1 + tol)
         for r in eachrow(sw)
             (r.ζ == ZC || r.ζ == 3ZC || r.ζ == 0.0) || continue
@@ -256,8 +257,8 @@ function checks(recs, ft, sw, P, rh)
         end
     end
     if rh !== nothing
-        add!("ω̃_h/ω̃ − 1 (renormalised resonance, eq:renorm_single)", "D", rh.ω / renormalised_frequency(P1, R0; dim=3) - 1, 1e-3)
-        add!("ζ_opt,h/ζ_crit − 1 at ω̃_h (critical coupling, eq:critical_coupling)", "D", rh.ζopt / ZC - 1, tol)
+        add!("ω̃_h/ω̃ − 1 (renormalised resonance)", "D", rh.ω / renormalised_frequency(P1, R0; dim=3) - 1, 1e-3)
+        add!("ζ_opt,h/ζ_crit − 1 at ω̃_h (critical coupling)", "D", rh.ζopt / ZC - 1, tol)
         # bound attained at ω̃_h, γ_d = Im G_h: σ_abs k₀ = 2γ_d/(𝒟₀′ (2γ_d)²) k₀ = k₀/(2𝒟₀′ Im G_h) = γ_r/Im G_h
         att = gamma_r(P1, rh.ω; dim=3) / rh.ImG
         add!("bound attained at critical coupling: σ_abs k₀ at (ω̃_h, ζ_opt,h) − 1", "D", att - 1, tol)
@@ -404,7 +405,9 @@ function post()
 end
 
 if abspath(PROGRAM_FILE) == @__FILE__
-    if "--list" in ARGS
+    if "--case-count" in ARGS
+        println(length(cases()))
+    elseif "--list" in ARGS
         for (i, p) in enumerate(cases())
             println(i, "  ", variant(p), "  ω = ", p.ω, "  ", size_counts(p))
         end

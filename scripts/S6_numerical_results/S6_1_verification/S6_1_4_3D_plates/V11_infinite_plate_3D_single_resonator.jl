@@ -13,8 +13,8 @@ FE run (infinite_plate_3D_single_resonator, also the source of the capture-width
   scripts/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator.jl
 Data read: data/exp_pro/S6_numerical_results/S6_7_3D_plates/infinite_plate_3D_single_resonator/checks.csv, frequencies.csv, zeta_sweep.csv
 
-Run alone (Base Julia), to print its table cells:
-  julia scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/V11_infinite_plate_3D_single_resonator.jl
+Run alone, to print its input and result summaries:
+  julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/V11_infinite_plate_3D_single_resonator.jl
 =#
 
 isdefined(@__MODULE__, :_VERIF_TABLES_COMMON) || include(joinpath(@__DIR__, "..", "tables_common.jl"))

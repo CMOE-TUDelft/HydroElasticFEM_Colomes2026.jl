@@ -12,8 +12,8 @@ FE run (finite_plate_2D_woodbury_update; its figure goes to the supplementary ma
   scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/finite_plate_2D_woodbury_update.jl
 Data read: data/exp_pro/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/finite_plate_2D_woodbury_update/checks.csv
 
-Run alone (Base Julia), to print its table cells:
-  julia scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/V8_finite_plate_2D_woodbury_update.jl
+Run alone, to print its input and result summaries:
+  julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/V8_finite_plate_2D_woodbury_update.jl
 =#
 
 isdefined(@__MODULE__, :_VERIF_TABLES_COMMON) || include(joinpath(@__DIR__, "..", "tables_common.jl"))
@@ -35,8 +35,8 @@ end
 function V8_results()
     id = V8_ID
     return [
-        ("V8", "Plate response \$\\boldsymbol\\eta_a\$, monolithic against Woodbury", "Proposition~\\ref{prop:woodbury}", E(cmax(id, r"^η mono vs Foldy")), "--"),
-        ("V8", "Resonator amplitudes \$\\qvec\$", "As above", E(cmax(id, r"^q mono vs Foldy")), "--"),
+        ("V8", "Plate response \$\\boldsymbol\\eta_a\$, monolithic against Woodbury", "Woodbury update", E(cmax(id, r"^η mono vs Foldy")), "--"),
+        ("V8", "Resonator amplitudes q", "Woodbury update", E(cmax(id, r"^q mono vs Foldy")), "--"),
     ]
 end
 

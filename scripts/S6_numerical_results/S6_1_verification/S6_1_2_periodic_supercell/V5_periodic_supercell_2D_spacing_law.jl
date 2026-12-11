@@ -11,8 +11,8 @@ FE run (periodic_supercell_2D_spacing_law, also the source of the gap figure in 
   scripts/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_spacing_law.jl
 Data read: data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_spacing_law/checks.csv, errors.csv
 
-Run alone (Base Julia), to print its table cells:
-  julia scripts/S6_numerical_results/S6_1_verification/S6_1_2_periodic_supercell/V5_periodic_supercell_2D_spacing_law.jl
+Run alone, to print its input and result summaries:
+  julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_2_periodic_supercell/V5_periodic_supercell_2D_spacing_law.jl
 =#
 
 isdefined(@__MODULE__, :_VERIF_TABLES_COMMON) || include(joinpath(@__DIR__, "..", "tables_common.jl"))
@@ -31,8 +31,8 @@ V5_inputs() = (head="V5 spacing law", rows=[
 function V5_results()
     id = V5_ID
     return [
-        ("V5", "Exponent of the gap for \$a\\leq0.5~\\si{\\meter}\$", "\$4\$, equation~\\eqref{eq:gap_a4}", @sprintf("\$%.2f\$", 4 + only(checks(id, r"^slope"))), "--"),
-        ("V5", "Gap against the asymptotic law, \$ak_c/\\pi\\leq0.75\$", "Equation~\\eqref{eq:gap_asymptotic}", pct(cmax(id, r"^gap vs eq:gap_asymptotic")), "--"),
+        ("V5", "Exponent of the gap for \$a\\leq0.5~\\si{\\meter}\$", "4", @sprintf("%.2f", 4 + only(checks(id, r"^slope"))), "--"),
+        ("V5", "Gap against the asymptotic law, \$ak_c/\\pi\\leq0.75\$", "asymptotic gap law", pct(cmax(id, r"^gap vs asymptotic law")), "--"),
         ("V5", "Gap / truncated-local gap, \$a\\leq0.7~\\si{\\meter}\$", "\$1.89\$", pct(cmax(id, r"^gap / truncated-local gap vs")), "--"),
     ]
 end

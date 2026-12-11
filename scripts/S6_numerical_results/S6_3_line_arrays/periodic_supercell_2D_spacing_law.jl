@@ -21,7 +21,7 @@ Acceptance:
 Outputs:
   data/sims/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_spacing_law/      one DrWatson record per case
   data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_spacing_law/   errors.csv, gaps.csv (finest p = 3 per a, T_ρ), checks.csv
-  plots/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_spacing_law/          gap.pdf/png (FE, lattice sums and the gap laws against a), gap_table.tex
+  plots/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_spacing_law/          gap.pdf/png (FE, lattice sums and the gap laws against a)
 
 Run:
   julia --project -O1 scripts/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_spacing_law.jl [--smoke] [--force]
@@ -127,7 +127,7 @@ function checks(df::DataFrame)
         s = loglog_slope(g.a[g.a .<= 0.5], g.gap_h[g.a .<= 0.5])
         add!("slope d ln Δω/d ln a, a ≤ 0.5, T=0, p=3 (|s − 4|)", "A", abs(s - 4), 0.3)
         for r in eachrow(filter(r -> r.akc_over_pi <= 0.75, g))
-            add!(@sprintf("gap vs eq:gap_asymptotic, a=%g, T=0", r.a), "A", rel(r.gap_h, r.gap_asymptotic), 0.02)
+            add!(@sprintf("gap vs asymptotic law, a=%g, T=0", r.a), "A", rel(r.gap_h, r.gap_asymptotic), 0.02)
         end
         for r in eachrow(filter(r -> r.a <= 0.7, g))
             add!(@sprintf("gap / truncated-local gap vs 1.89, a=%g, T=0", r.a), "A",
@@ -156,30 +156,14 @@ function plot_gap(gaps::DataFrame, dir::AbstractString)
                       xticks=([0.25, 0.5, 1.0], ["0.25", "0.5", "1"]))
             lines!(ax, g.a, g.gap_ref; color=:black, label="lattice sums")
             ok = g.akc_over_pi .<= 0.75
-            lines!(ax, g.a[ok], g.gap_asymptotic[ok]; color=:royalblue, label="eq. gap_asymptotic")
-            lines!(ax, g.a, g.gap_a4; color=:gray50, linestyle=:dash, label=L"\propto a^4\ \mathrm{(eq.\ gap\_a4)}")
+            lines!(ax, g.a[ok], g.gap_asymptotic[ok]; color=:royalblue, label="asymptotic law")
+            lines!(ax, g.a, g.gap_a4; color=:gray50, linestyle=:dash, label=L"\propto a^4")
             lines!(ax, g.a, g.gap_truncated_local; color=:royalblue, linestyle=:dot, label="local, truncated at π/a")
             scatter!(ax, g.a, g.gap_h; color=:firebrick, markersize=9, label="FE (p = 3)")
         end
         Legend(fig[1, length(Ts) + 1], ax; framevisible=false, labelsize=10)
         save(joinpath(dir, "gap.pdf"), fig)
         save(joinpath(dir, "gap.png"), fig; px_per_unit=300 / 96)
-    end
-end
-
-function write_table(gaps::DataFrame, dir::AbstractString)
-    mkpath(dir)
-    open(joinpath(dir, "gap_table.tex"), "w") do io
-        println(io, "\\begin{table}[htbp]\n\\centering")
-        println(io, "\\caption{periodic_supercell_2D_spacing_law: complete stop band of a line array against the spacing at fixed loading \$n_0m_{\\rho,r} = 0.01\$ m (P1, \$H = 10\$ m, \$\\omega_r = 10\$ rad/s): lattice sums, finite element (\$p = 3\$, finest mesh) and the gap laws.}")
-        println(io, "\\label{tab:periodic_supercell_2D_spacing_law}\n\\begin{tabular}{rrcccccc}\n\\toprule")
-        println(io, "\$T_\\rho\$ & \$a\$ & \$ak_c/\\pi\$ & \$\\Delta\\omega/\\omega_r\$ (lattice) & err. FE & eq.~gap\\_asymptotic & eq.~gap\\_a4 & truncated local \\\\\n\\midrule")
-        for r in eachrow(sort(gaps, [:T_ρ, :a]))
-            println(io, join([r.T_ρ, r.a, @sprintf("%.2f", r.akc_over_pi), @sprintf("%.3e", r.gap_ref),
-                              @sprintf("%.1e", r.err_gap), @sprintf("%.3e", r.gap_asymptotic),
-                              @sprintf("%.3e", r.gap_a4), @sprintf("%.3e", r.gap_truncated_local)], " & "), " \\\\")
-        end
-        println(io, "\\bottomrule\n\\end{tabular}\n\\end{table}")
     end
 end
 
@@ -198,7 +182,6 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO)
     CSV.write(joinpath(out, "checks.csv"), ck)
     figdir = joinpath(root, "plots", SECTION_DIR, TEST_ID)
     plot_gap(gaps, figdir)
-    write_table(gaps, figdir)
 
     show(stdout, MIME"text/plain"(), select(finest(df), :a, :T_ρ, :order, :elements_per_cell, :gap_ref, :gap_h,
                                             :err_X, :err_gamma, :err_gap, :gap_asymptotic, :gap_truncated_local);

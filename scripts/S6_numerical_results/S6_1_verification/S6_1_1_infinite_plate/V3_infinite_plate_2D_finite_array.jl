@@ -13,8 +13,8 @@ figures of §6.4):
   scripts/S6_numerical_results/S6_4_finite_arrays/infinite_plate_2D_finite_array.jl
 Data read: data/exp_pro/S6_numerical_results/S6_4_finite_arrays/infinite_plate_2D_finite_array/checks.csv, errors.csv
 
-Run alone (Base Julia), to print its table cells:
-  julia scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/V3_infinite_plate_2D_finite_array.jl
+Run alone, to print its input and result summaries:
+  julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/V3_infinite_plate_2D_finite_array.jl
 =#
 
 isdefined(@__MODULE__, :_VERIF_TABLES_COMMON) || include(joinpath(@__DIR__, "..", "tables_common.jl"))
@@ -33,9 +33,9 @@ function V3_results()
     id = V3_ID
     coarse = maximum(cmax(id, Regex("^max \\|" * q * "_h − " * q * "\\|, T=")) for q in ("R", "T", "𝒜"))
     return [
-        ("V3", "\$\\mathcal{R}\$, \$\\mathcal{T}\$, \$\\mathcal{A}\$ over all frequencies, 4 el./cell (absolute)", "Foldy system~\\eqref{eq:foldy}", E(coarse), "--"),
-        ("V3", "\$\\mathcal{T}\$, 16 el./cell (absolute)", "As above", E(cmax(id, r"^max \|T_h − T\|, finest mesh")), "--"),
-        ("V3", "Power balance of the FE solution", "Identity~\\eqref{eq:energy_1d}", E(cmax(id, r"^FE power balance")), "--"),
+        ("V3", "\$\\mathcal{R}\$, \$\\mathcal{T}\$, \$\\mathcal{A}\$ over all frequencies, 4 el./cell (absolute)", "Foldy system", E(coarse), "--"),
+        ("V3", "\$\\mathcal{T}\$, 16 el./cell (absolute)", "Foldy system", E(cmax(id, r"^max \|T_h − T\|, finest mesh")), "--"),
+        ("V3", "Power balance of the FE solution", "energy conservation", E(cmax(id, r"^FE power balance")), "--"),
         ("V3", "Decay rate in the stop band (\\si{\\per\\meter})", "Foldy system", E(cmax(id, r"^decay rate FE vs Foldy")), "--"),
     ]
 end

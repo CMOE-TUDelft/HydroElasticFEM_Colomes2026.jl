@@ -127,7 +127,7 @@ monolithic: quarter vs full η(0),I,2.0873062971665882e-13,1.0e-8,true
 "frame reflection |C⁻/C⁺|, ω = 10.5106",D,0.0006202384393584403,0.02,true
 "isotropy max_θ |C⁺(θ)/⟨C⁺⟩ − 1|, ω = 10.5106",D,0.01335843458820759,0.02,true
 "|k_h/k₀ − 1|, ω = 10.5106",D,-0.00038872519085808577,0.01,true
-"max over (ω, ζ) of σ_abs k₀ ≤ 1 + 0.02 (bound eq:absorption_bound)",D,-0.00394442420076746,0.02,true
+"max over (ω, ζ) of σ_abs k₀ ≤ 1 + 0.02 (absorption bound)",D,-0.00394442420076746,0.02,true
 "optical theorem |σ_ext − σ_sc − σ_abs|/σ_ext, ω = 9.3906, ζ = 0",D,0.001132383441510895,0.02,true
 "optical theorem |σ_ext − σ_sc − σ_abs|/σ_ext, ω = 9.3906, ζ = 0.01289",D,0.00011062036942121092,0.02,true
 "σ_abs k₀ FE vs theory, ω = 9.3906, ζ = 0.01289",D,-0.0006515387686670815,0.02,true
@@ -194,8 +194,8 @@ monolithic: quarter vs full η(0),I,2.0873062971665882e-13,1.0e-8,true
 "σ_sc k₀ FE vs theory, ζ = 0, ω = 10.2106",D,0.0106995116669526,0.02,true
 "σ_sc k₀ FE vs theory, ζ = 0, ω = 10.3506",D,0.008333065495680136,0.02,true
 "σ_sc k₀ FE vs theory, ζ = 0, ω = 10.5106",D,0.005814728335120423,0.02,true
-"ω̃_h/ω̃ − 1 (renormalised resonance, eq:renorm_single)",D,0.00015586516677368323,0.001,true
-"ζ_opt,h/ζ_crit − 1 at ω̃_h (critical coupling, eq:critical_coupling)",D,0.003152366658715655,0.02,true
+"ω̃_h/ω̃ − 1 (renormalised resonance)",D,0.00015586516677368323,0.001,true
+"ζ_opt,h/ζ_crit − 1 at ω̃_h (critical coupling)",D,0.003152366658715655,0.02,true
 "bound attained at critical coupling: σ_abs k₀ at (ω̃_h, ζ_opt,h) − 1",D,-0.003436770401702205,0.02,true
 "critical coupling P_abs/P_sc − 1 (ring flux), ω = 9.9506",D,0.002556616240346216,0.02,true
 buffer (frame at 4λ_p vs 4.89λ_p): |ΔG_h(0)|/|G_h(0)| at ω̃,D,0.002027458877582227,0.005,true

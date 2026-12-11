@@ -208,7 +208,7 @@ eval_on_plate(fh, pts) = ComplexF64.(InfinitePlate3DMeshSizing.eval_on_plate(fh,
 `factorize(solver, A)` with UMFPACK's initial numeric allocation set to its full
 symbolic estimate (Control[ALLOC_INIT] = 1 instead of 0.7): same ordering, pivoting
 and factors; avoids the realloc growth of the LU memory, whose copies raised the
-process footprint (the rss_guard measure) well above UMFPACK's own peak.
+process footprint well above UMFPACK's own peak.
 """
 function factorize_prealloc(solver::MetisLUSolver, A::SparseArrays.SparseMatrixCSC{Tv,Ti}) where {Tv,Ti}
     c = Solvers.umfpack_control(solver, Tv, Ti)
@@ -216,7 +216,7 @@ function factorize_prealloc(solver::MetisLUSolver, A::SparseArrays.SparseMatrixC
     return Solvers.MetisLUNumericalSetup(lu(A; control=c), solver)
 end
 
-"Return freed malloc pages to the OS (macOS: they otherwise stay in the process footprint that rss_guard limits)."
+"Return freed malloc pages to the OS on macOS."
 release_freed() = Sys.isapple() ? ccall(:malloc_zone_pressure_relief, Csize_t, (Ptr{Cvoid}, Csize_t), C_NULL, 0) : 0
 
 "Assemble (+ symmetry terms), factorise, solve one RHS. Returns (η field, point value, stats Dict)."

@@ -1,24 +1,19 @@
 #=
 S6_1_4_tables.jl — Tables of §6.1.4 (three-dimensional plates) of the paper:
 
-  Input table → verif_3D_inputs.tex
+  Input summary → verif_3D_inputs.csv
       common rows: here; column V10, V11: V*_inputs() of the test scripts
-  Results table → verif_3D_results.tex
+  Results summary → verif_3D_results.csv
       rows V10: V10_finite_plate_3D_point_resonator.jl, V11: V11_infinite_plate_3D_single_resonator.jl
 
-Only the `tabular` environments are written, as LaTeX table files; captions, labels
-and font size are not included.
-
-Usage (Base Julia only):
-  julia scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/S6_1_4_tables.jl [--out DIR]
-    default DIR: the mirror of this folder under plots/
+Usage:
+  julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/S6_1_4_tables.jl [--out DIR]
+    default DIR: the mirror of this folder under data/exp_pro/
 =#
 
 include(joinpath(@__DIR__, "..", "tables_common.jl"))
 include(joinpath(@__DIR__, "V10_finite_plate_3D_point_resonator.jl"))
 include(joinpath(@__DIR__, "V11_infinite_plate_3D_single_resonator.jl"))
-
-const SCRIPT = "scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/S6_1_4_tables.jl"
 
 "Row common to V10–V11: the fluid layer (src/…/infinite_plate_3D_single_resonator.jl defaults)."
 function common_3D()
@@ -30,10 +25,10 @@ end
 
 function main(args)
     out = outdir(args, @__DIR__)
-    tin = inputs_tex([V10_inputs(), V11_inputs()], common_3D(); w=(2.6, 6.2), script=SCRIPT)
-    tres = results_tex(Any[V10_results()..., V11_results()...]; order=false, script=SCRIPT)
-    write_table(out, "verif_3D_inputs.tex", tin)
-    write_table(out, "verif_3D_results.tex", tres)
+    tin = inputs_summary([V10_inputs(), V11_inputs()], common_3D())
+    tres = results_summary(Any[V10_results()..., V11_results()...])
+    write_table(out, "verif_3D_inputs.csv", tin)
+    write_table(out, "verif_3D_results.csv", tres)
     return 0
 end
 

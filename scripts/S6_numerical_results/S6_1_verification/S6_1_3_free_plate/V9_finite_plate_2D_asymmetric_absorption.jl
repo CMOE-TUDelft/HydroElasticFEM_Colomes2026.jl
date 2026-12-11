@@ -12,8 +12,8 @@ FE run (finite_plate_2D_asymmetric_absorption, also the source of the asymmetric
   scripts/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_asymmetric_absorption.jl
 Data read: data/exp_pro/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_asymmetric_absorption/checks.csv, errors.csv
 
-Run alone (Base Julia), to print its table cells:
-  julia scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/V9_finite_plate_2D_asymmetric_absorption.jl
+Run alone, to print its input and result summaries:
+  julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/V9_finite_plate_2D_asymmetric_absorption.jl
 =#
 
 isdefined(@__MODULE__, :_VERIF_TABLES_COMMON) || include(joinpath(@__DIR__, "..", "tables_common.jl"))
@@ -36,7 +36,7 @@ end
 function V9_results()
     id = V9_ID
     return [
-        ("V9", "\$\\max_\\zeta\\mathcal{A}\$ against the bound", "Bound~\\eqref{eq:absorbed_B}", E(cmax(id, r"^max_ζ 𝒜 vs bound")), "--"),
+        ("V9", "\$\\max_\\zeta\\mathcal{A}\$ against the bound", "analytical absorption bound", E(cmax(id, r"^max_ζ 𝒜 vs bound")), "--"),
         ("V9", "Bound at \$x_1\$ plus bound at \$L_p-x_1\$", "\$1\$", E(cmax(id, r"^bound\(x1\) \+ bound")), "--"),
         ("V9", "Radiated power \$\\tfrac12\\omega\\operatorname{Im}G\$ against open-water flux", "Equal", E(cmax(id, r"^radiated power")), "--"),
         ("V9", "Bound, mesh \$n=8\$ against \$16\$", "--", E(cmax(id, r"^bound, mesh 8 vs 16")), "--"),

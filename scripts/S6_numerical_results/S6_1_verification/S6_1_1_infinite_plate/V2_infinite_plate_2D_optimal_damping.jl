@@ -12,8 +12,8 @@ FE run (infinite_plate_2D_optimal_damping, also the source of the optimal-dampin
   scripts/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping.jl
 Data read: data/exp_pro/S6_numerical_results/S6_2_single_resonator/infinite_plate_2D_optimal_damping/checks.csv, optimum.csv
 
-Run alone (Base Julia), to print its table cells:
-  julia scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/V2_infinite_plate_2D_optimal_damping.jl
+Run alone, to print its input and result summaries:
+  julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_1_infinite_plate/V2_infinite_plate_2D_optimal_damping.jl
 =#
 
 isdefined(@__MODULE__, :_VERIF_TABLES_COMMON) || include(joinpath(@__DIR__, "..", "tables_common.jl"))
@@ -32,11 +32,11 @@ function V2_results()
     id = V2_ID
     ζ_ratio = dcol(id, "optimum.csv", "zeta_star") ./ dcol(id, "optimum.csv", "zeta_opt")
     return [
-        ("V2", "\$\\widetilde\\omega_r\$, all \$\\omega_r\$ and \$c\$", "Equation~\\eqref{eq:single_force}", E(cmax(id, r"^ω̃, finest mesh")), "--"),
-        ("V2", "Absorbed fraction \$\\mathcal{A}(\\widetilde\\omega_r)\$", "Equation~\\eqref{eq:absorbed_1d}", E(cmax(id, r"^𝒜\(ω̃\), finest mesh")), "--"),
+        ("V2", "\$\\widetilde\\omega_r\$, all \$\\omega_r\$ and \$c\$", "single-resonator solution", E(cmax(id, r"^ω̃, finest mesh")), "--"),
+        ("V2", "Absorbed fraction \$\\mathcal{A}(\\widetilde\\omega_r)\$", "analytical absorption", E(cmax(id, r"^𝒜\(ω̃\), finest mesh")), "--"),
         ("V2", "\$|\\mathcal{A}-\\tfrac12|\$ at critical coupling", "\$\\mathcal{A}=\\tfrac12\$", E(cmax(id, r"^\|𝒜\(ω̃\) − ½\| at c_crit")), "--"),
         ("V2", "Damping of maximum absorption against \$c_{\\rm crit}\$ (relative)", "\$\\gamma_d=\\gamma_r\$", E(cmax(id, r"^FE maximum of 𝒜 at c_crit")), "--"),
-        ("V2", "\$\\zeta\$ of maximum absorption against \$\\zeta_{\\rm opt}\$", "Equation~\\eqref{eq:zeta_opt}", pct(maximum(abs.(ζ_ratio .- 1))), "--"),
+        ("V2", "\$\\zeta\$ of maximum absorption against \$\\zeta_{\\rm opt}\$", "optimal damping", pct(maximum(abs.(ζ_ratio .- 1))), "--"),
     ]
 end
 

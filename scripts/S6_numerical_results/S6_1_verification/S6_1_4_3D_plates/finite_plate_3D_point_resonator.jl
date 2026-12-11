@@ -4,9 +4,9 @@ Pre- and post-processing of src/S6_numerical_results/S6_1_verification/S6_1_4_3D
 are documented there).
 
 Cases (one Julia process per (C_ρ, level, part), each with one assembly and
-one factorisation, inside run_limited at -O0 (compile memory), METIS solver;
+one factorisation, at -O0 to reduce compilation memory, METIS solver;
 parts: bare (S1, S2), res_node (S3 at x_r), res_edge, res_interior, bare09
-(S1_09, S2_09), S4, PG (L2); 32 processes in all):
+(S1_09, S2_09), S4, PG (L2)):
    1–3  P3 (C_ρ = 0.05g), levels L1, L2, L3: S1, S2 and S3 at the node, edge and
         interior points, S1_09, S2_09, S4, and PG at L2;
    4–6  C_ρ = 0.005g, L1–L3: S1, S2, S3 at the node (W ∝ λ_p);
@@ -26,6 +26,7 @@ Outputs (relative to the repository root):
   plots/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator/          point_resonator.{pdf,png}
 
 Run:
+  julia --project -O1 scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator.jl --case-count
   julia --project -O1 scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator.jl --list
   julia --project -O0 --heap-size-hint=2500M scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator.jl --case 1
   julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_4_3D_plates/finite_plate_3D_point_resonator.jl            # tables, checks, figure
@@ -413,7 +414,9 @@ function post()
 end
 
 if abspath(PROGRAM_FILE) == @__FILE__
-    if "--list" in ARGS
+    if "--case-count" in ARGS
+        println(length(cases()))
+    elseif "--list" in ARGS
         for (i, (p, mode)) in enumerate(cases())
             s = mode == :winkler ? nothing : setup_counts(p)
             println(i, "  ", mode, "  ", mode == :winkler ? "D-W, h_min = l_c/{8,16,32}" : (p.C_over_g, p.level, s))

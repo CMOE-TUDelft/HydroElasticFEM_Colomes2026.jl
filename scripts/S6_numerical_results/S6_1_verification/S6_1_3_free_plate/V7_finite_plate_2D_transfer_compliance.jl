@@ -12,8 +12,8 @@ FE run (finite_plate_2D_transfer_compliance, also the source of the transfer-com
   scripts/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_transfer_compliance.jl
 Data read: data/exp_pro/S6_numerical_results/S6_5_finite_structures/finite_plate_2D_transfer_compliance/checks.csv, convergence.csv
 
-Run alone (Base Julia), to print its table cells:
-  julia scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/V7_finite_plate_2D_transfer_compliance.jl
+Run alone, to print its input and result summaries:
+  julia --project scripts/S6_numerical_results/S6_1_verification/S6_1_3_free_plate/V7_finite_plate_2D_transfer_compliance.jl
 =#
 
 isdefined(@__MODULE__, :_VERIF_TABLES_COMMON) || include(joinpath(@__DIR__, "..", "tables_common.jl"))
@@ -33,7 +33,7 @@ V7_inputs() = (head="V7 transfer compliance", rows=[
 function V7_results()
     id = V7_ID
     return [
-        ("V7", "Reciprocity \$\\|\\mathbf{G}_{B,h}-\\mathbf{G}_{B,h}^{\\mathsf T}\\|/\\|\\mathbf{G}_{B,h}\\|\$, 37 cases", "\$0\$, Remark~\\ref{rem:reciprocity}", E(cmax(id, r"^reciprocity")), "--"),
+        ("V7", "Reciprocity \$\\|\\mathbf{G}_{B,h}-\\mathbf{G}_{B,h}^{\\mathsf T}\\|/\\|\\mathbf{G}_{B,h}\\|\$, 37 cases", "0", E(cmax(id, r"^reciprocity")), "--"),
         ("V7", "Mirror symmetry about the plate centre", "\$0\$", E(cmax(id, r"^mirror symmetry")), "--"),
     ]
 end

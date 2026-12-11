@@ -25,7 +25,7 @@ in HydroElasticFEM; the in-vacuo value is a closed form.)
 Outputs:
   data/sims/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_fluid_dilution/      one DrWatson record per case
   data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_fluid_dilution/   errors.csv, checks.csv
-  plots/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_fluid_dilution/          dilution.pdf/png (correction vs ε_s; splitting vs √μ(k_c)), dilution_table.tex
+  plots/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_fluid_dilution/          dilution.pdf/png (correction vs ε_s; splitting vs √μ(k_c))
 
 Run:
   julia --project -O1 scripts/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_fluid_dilution.jl [--smoke] [--force]
@@ -166,22 +166,6 @@ function plot_dilution(df::DataFrame, dir::AbstractString)
     end
 end
 
-function write_table(df::DataFrame, dir::AbstractString)
-    mkpath(dir)
-    fn = filter(r -> r.M == maximum(STUDY_M), finest(df))
-    open(joinpath(dir, "dilution_table.tex"), "w") do io
-        println(io, "\\begin{table}[htbp]\n\\centering")
-        println(io, "\\caption{periodic_supercell_2D_fluid_dilution: splitting of the bands at the crossing wavenumber, \$\\varepsilon_s = 1/16\$, \$n_0m_{\\rho,r} = 0.01\$ m: finite element, lattice sums and the local value \$\\sqrt{\\mu(k_c)}\$; the in-vacuo value is \$1\$.}")
-        println(io, "\\label{tab:periodic_supercell_2D_fluid_dilution}\n\\begin{tabular}{rrrrcccc}\n\\toprule")
-        println(io, "\$T_\\rho\$ & \$C_\\rho\$ & \$H\$ & \$\\omega_r\$ & \$k_cH\$ & \$\\sqrt{\\mu(k_c)}\$ & FE & err. vs lattice \\\\\n\\midrule")
-        for r in eachrow(sort(fn, [:T_ρ, :C_ρ, :H, :ω_r]))
-            println(io, join([r.T_ρ, r.C_ρ, r.H, r.ω_r, @sprintf("%.1f", r.kcH), @sprintf("%.5f", r.sqrt_mu),
-                              @sprintf("%.5f", r.split_h), @sprintf("%.1e", r.err_split)], " & "), " \\\\")
-        end
-        println(io, "\\bottomrule\n\\end{tabular}\n\\end{table}")
-    end
-end
-
 # ─── 5. Driver ──────────────────────────────────────────────────────────────
 
 function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO)
@@ -195,7 +179,6 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO)
     CSV.write(joinpath(out, "checks.csv"), ck)
     figdir = joinpath(root, "plots", SECTION_DIR, TEST_ID)
     plot_dilution(df, figdir)
-    write_table(df, figdir)
 
     show(stdout, MIME"text/plain"(), select(finest(df), :T_ρ, :C_ρ, :H, :ω_r, :M, :a, :split_h, :sqrt_mu,
                                             :err_split, :disc_h, :disc_ref); allrows=true)

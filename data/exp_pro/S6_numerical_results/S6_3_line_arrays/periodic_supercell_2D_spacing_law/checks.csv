@@ -85,11 +85,11 @@ name,kind,value,tolerance,passed
 "gap, finest mesh, a=1.1, T=9.8, p=3",D,1.052307463389468e-9,0.01,true
 "Bloch projection leakage, all cases",I,3.924737467200025e-37,1.0e-6,true
 "slope d ln Δω/d ln a, a ≤ 0.5, T=0, p=3 (|s − 4|)",A,0.011469995577725989,0.3,true
-"gap vs eq:gap_asymptotic, a=0.25, T=0",A,0.015608961145491262,0.02,true
-"gap vs eq:gap_asymptotic, a=0.35, T=0",A,0.015209076514395514,0.02,true
-"gap vs eq:gap_asymptotic, a=0.5, T=0",A,0.013348230166908559,0.02,true
-"gap vs eq:gap_asymptotic, a=0.7, T=0",A,0.004416167330350218,0.02,true
-"gap vs eq:gap_asymptotic, a=0.85, T=0",A,0.01946709271614855,0.02,true
+"gap vs asymptotic law, a=0.25, T=0",A,0.015608961145491262,0.02,true
+"gap vs asymptotic law, a=0.35, T=0",A,0.015209076514395514,0.02,true
+"gap vs asymptotic law, a=0.5, T=0",A,0.013348230166908559,0.02,true
+"gap vs asymptotic law, a=0.7, T=0",A,0.004416167330350218,0.02,true
+"gap vs asymptotic law, a=0.85, T=0",A,0.01946709271614855,0.02,true
 "gap / truncated-local gap vs 1.89, a=0.25, T=0",A,0.0020771422495446945,0.05,true
 "gap / truncated-local gap vs 1.89, a=0.35, T=0",A,0.0019197321458284122,0.05,true
 "gap / truncated-local gap vs 1.89, a=0.5, T=0",A,0.0014901836152323433,0.05,true

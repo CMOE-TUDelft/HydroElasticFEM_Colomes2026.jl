@@ -23,7 +23,7 @@ Outputs (relative to the repository root):
   data/sims/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/      one DrWatson record per case (git commit, patch, HydroElasticFEM pin)
   data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/   errors.csv, rates.csv, checks.csv, band_markers.csv (FE points for the Bloch-band figure of §4.2)
   plots/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/          bands.pdf/png (lattice-sum bands, truncated local branches, FE markers),
-                       convergence.pdf/png, edges_table.tex
+                       convergence.pdf/png
 
 Run:
   julia --project -O1 scripts/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges.jl            # full study
@@ -261,31 +261,13 @@ function plot_convergence(df::DataFrame, dir::AbstractString)
     end
 end
 
-function write_table(df::DataFrame, dir::AbstractString)
-    mkpath(dir)
-    e(x) = isnan(x) ? "--" : @sprintf("%.1e", x)
-    finest = combine(groupby(df, [:T_ρ, :order]), g -> g[argmax(g.elements_per_cell), :])
-    open(joinpath(dir, "edges_table.tex"), "w") do io
-        println(io, "\\begin{table}[htbp]\n\\centering")
-        println(io, "\\caption{periodic_supercell_2D_band_edges: band edges of a line array (P1, \$H = 10\$ m, \$a = 1\$ m, \$m_{\\rho,r} = 0.01\$ m\$^2\$, \$\\omega_r = 10\$ rad/s): lattice sums, finite element (finest mesh) and the truncated local edges \$[\\omega_-(\\pi/a), \\omega_r]\$ that must not be matched.}")
-        println(io, "\\label{tab:periodic_supercell_2D_band_edges}\n\\begin{tabular}{rrccccccc}\n\\toprule")
-        println(io, "\$T_\\rho\$ & \$p\$ & \$\\omega_X\$ & err. & \$\\omega_\\Gamma\$ & err. & err. gap & \$\\omega_-(\\pi/a)\$ & \$\\Delta\\omega/\\omega_r\$ \\\\\n\\midrule")
-        for r in eachrow(sort(finest, [:T_ρ, :order]))
-            println(io, join([r.T_ρ, r.order, @sprintf("%.6f", r.omega_X_ref), e(r.err_X),
-                              @sprintf("%.6f", r.omega_gamma_ref), e(r.err_gamma), e(r.err_gap),
-                              @sprintf("%.3f", r.liu_lower), @sprintf("%.4f", r.gap_over_omega_r)], " & "), " \\\\")
-        end
-        println(io, "\\bottomrule\n\\end{tabular}\n\\end{table}")
-    end
-end
-
 # ─── 5. Driver ──────────────────────────────────────────────────────────────
 
 """
     main(; smoke=false, force=false, root=REPO)
 
 Run the study: compute or load every case, write errors, rates, checks and the
-FE band markers to `<root>/data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/`, figures and table to
+FE band markers to `<root>/data/exp_pro/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/`, figures to
 `<root>/plots/S6_numerical_results/S6_3_line_arrays/periodic_supercell_2D_band_edges/`, and print a summary. Returns `(errors, checks)`.
 """
 function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO)
@@ -304,7 +286,6 @@ function main(; smoke::Bool=false, force::Bool=false, root::AbstractString=REPO)
     figdir = joinpath(root, "plots", SECTION_DIR, TEST_ID)
     plot_bands(bm, first(cs), figdir)
     plot_convergence(df, figdir)
-    write_table(df, figdir)
 
     show(stdout, MIME"text/plain"(), select(df, :T_ρ, :order, :elements_per_cell, :ndofs_cell, :err_X, :err_gamma,
                                             :err_gap, :err_band, :err_bare, :leak, :fe_solves); allrows=true)
