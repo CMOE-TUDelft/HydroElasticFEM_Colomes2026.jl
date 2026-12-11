@@ -1,9 +1,8 @@
 """
 Analytical and semi-analytical references of the paper, shared by all tests.
 This is the only shared code of the repository: it contains no FE, only the
-formulas of Section 3 (`sec:dispersion_relation`, `dispersion_theory.tex`) and
-Section 4 (`sec:discrete_lattice`, `discrete_lattices.tex`) that the FE results
-are compared with. Each function cites its equation label.
+formulas of Section 3 (dispersion relation) and Section 4 (discrete lattice)
+that the FE results are compared with.
 
 Conventions: density-normalised quantities (subscript ρ: m_ρ = m/ρ,
 T_ρ = T/ρ, C_ρ = D/ρ), time factor exp(−iωt), configuration A (the plate
@@ -28,7 +27,7 @@ export resonator_from_frequency, natural_frequency, damping_ratio, with_damping_
 
 """
 Bare host: pre-tensioned Kirchhoff–Love plate on a fluid of depth `H`
-(`H = Inf` for deep water), eq. (lat_symbol). `τ`, `τ_b` are the tension and
+(`H = Inf` for deep water). `τ`, `τ_b` are the tension and
 bending damping times; `ν` is only used by 3D plates.
 """
 @with_kw struct HostSpec
@@ -50,7 +49,7 @@ end
     c_ρ::Float64 = 0.0
 end
 
-"Resonator with natural frequency `ω_r` and damping ratio `ζ`, eq. (resonator_natural_freq_damping)."
+"Resonator with natural frequency `ω_r` and damping ratio `ζ`."
 function resonator_from_frequency(m_ρ::Real, ω_r::Real; ζ::Real=0.0)
     k_ρ = m_ρ * ω_r^2
     return ResonatorSpec(m_ρ=m_ρ, k_ρ=k_ρ, c_ρ=2ζ * sqrt(k_ρ * m_ρ))
@@ -72,11 +71,11 @@ export local_branches, crossing_wavenumber, anticrossing_width
 export single_resonator_1d, cross_sections_3d, renormalised_frequency, critical_damping, Q_rad
 export foldy_1d, foldy_2d, point_source_field_1d, single_mode_cos_qa, fabry_perot_transmission
 
-# ─── Bare host symbol, eq. (lat_symbol) ─────────────────────────────────────
+# ─── Bare host symbol ───────────────────────────────────────────────────────
 
 _kt(k, H) = isinf(H) ? k : k * tanh(k * H)
 
-"Fluid added mass per unit area M_f,ρ = 1/(k tanh kH), eq. (plane_wave_added_mass)."
+"Fluid added mass per unit area M_f,ρ = 1/(k tanh kH)."
 added_mass(k, H) = 1 / _kt(k, H)
 
 "Polynomial (structural) part g + T̃k² + C̃k⁴ − ω²m_ρ of the symbol."
@@ -192,7 +191,7 @@ function _newton(F, dF, z; tol=1e-14, maxiter=100)
 end
 
 # Complex (flexural) roots off the axes, first quadrant, seeded by the
-# deep-water polynomial C k⁵ + T k³ + (g − ω²m) k − ω² = 0 (eq. deep_water_poly).
+# deep-water polynomial C k⁵ + T k³ + (g − ω²m) k − ω² = 0.
 function _complex_roots(h::HostSpec, ω::Real)
     (h.C_ρ > 0 || h.T_ρ > 0) || return ComplexF64[]
     c = [-ω^2, h.g - ω^2 * h.m_ρ, 0.0, h.T_ρ, 0.0, h.C_ρ]   # ascending powers
@@ -220,7 +219,7 @@ end
     host_roots(h, ω; n_evanescent=100)
 
 Roots of 𝒟₀(k, ω) = 0 with Im k ≥ 0 used in the residue series
-(`eq:lat_green`): the propagating root k₀, the complex flexural roots k_c and
+of the Green function: the propagating root k₀, the complex flexural roots k_c and
 −conj(k_c), and `n_evanescent` evanescent fluid roots iκₙ, ordered by κₙ.
 For large n, κₙ → nπ/H, but for ω²H/g ≫ 1 the first roots lie near
 (n − ½)π/H, so the slowest evanescent decay length 1/κ₁ can approach 2H/π.
@@ -243,7 +242,7 @@ function host_roots(h::HostSpec, ω::Real; n_evanescent::Int=100)
     return damped
 end
 
-# ─── Green functions, eq. (lat_green) ───────────────────────────────────────
+# ─── Green functions ────────────────────────────────────────────────────────
 
 """
     green_1d(h, x, ω; roots=host_roots(h, ω))
@@ -312,21 +311,21 @@ end
 
 # ─── Attachment strength and single resonator ───────────────────────────────
 
-"1/α = 1/(ω²m_ρ,r) − 1/κ, κ = k_ρ,r − iωc_ρ,r, eq. (lat_alpha)."
+"1/α = 1/(ω²m_ρ,r) − 1/κ, κ = k_ρ,r − iωc_ρ,r."
 inv_alpha(r::ResonatorSpec, ω) = 1 / (ω^2 * r.m_ρ) - 1 / (r.k_ρ - im * ω * r.c_ρ)
 alpha(r::ResonatorSpec, ω) = 1 / inv_alpha(r, ω)
 
-"Radiative width γ_r = Im G(0), eq. (lat_gamma_r)."
+"Radiative width γ_r = Im G(0)."
 function gamma_r(h::HostSpec, ω::Real; dim::Int=2)
     kp = k0(h, ω)
     d = dD0(h, kp, ω)
     return dim == 2 ? 1 / d : kp / (2d)
 end
 
-"Dissipative width γ_d = ωc_ρ,r/|κ|², eq. (lat_detuning)."
+"Dissipative width γ_d = ωc_ρ,r/|κ|²."
 gamma_d(r::ResonatorSpec, ω) = ω * r.c_ρ / abs2(r.k_ρ - im * ω * r.c_ρ)
 
-"Time-averaged energy flux of a plane wave of amplitude A, eq. (lat_flux)."
+"Time-averaged energy flux of a plane wave of amplitude A."
 energy_flux(h::HostSpec, ω::Real, A) = h.ρ * ω / 4 * dD0(h, k0(h, ω), ω) * abs2(A)
 
 "G(0) for the given dimension (residue series in 2D, contour integral in 3D)."
@@ -336,7 +335,7 @@ _G0(h, ω, dim) = dim == 2 ? green_1d(h, 0.0, ω) : green_2d_integral(h, 0.0, ω
     single_resonator_1d(h, r, ω)
 
 Line resonator in the vertical section: detuning x, widths, R = iγ_r/(x − iΓ),
-T = 1 + R and absorbed fraction 𝒜 = 1 − |R|² − |T|² (eq. lat_absorbed_1d).
+T = 1 + R and absorbed fraction 𝒜 = 1 − |R|² − |T|².
 """
 function single_resonator_1d(h::HostSpec, r::ResonatorSpec, ω::Real)
     G0 = green_1d(h, 0.0, ω)
@@ -347,7 +346,7 @@ function single_resonator_1d(h::HostSpec, r::ResonatorSpec, ω::Real)
     return (x=x, γ_r=γr, γ_d=γd, G0=G0, R=R, T=T, absorbed=1 - abs2(R) - abs2(T))
 end
 
-"Scattering and absorption cross-sections of a point resonator in 3D, eq. (lat_bound)."
+"Scattering and absorption cross-sections of a point resonator in 3D."
 function cross_sections_3d(h::HostSpec, r::ResonatorSpec, ω::Real)
     G0 = green_2d_integral(h, 0.0, ω)
     x = real(inv_alpha(r, ω) - G0)
@@ -361,7 +360,7 @@ end
 """
     renormalised_frequency(h, r; dim=2, window=(0.5, 1.5))
 
-Root ω̃ of x(ω) = 1/(ω²m_ρ,r) − 1/k_ρ,r − Re G(0; ω) = 0 (eq. lat_renorm_single),
+Root ω̃ of x(ω) = 1/(ω²m_ρ,r) − 1/k_ρ,r − Re G(0; ω) = 0,
 searched in `window .* ω_r`.
 """
 function renormalised_frequency(h::HostSpec, r::ResonatorSpec; dim::Int=2, window=(0.5, 1.5))
@@ -382,7 +381,7 @@ function critical_damping(h::HostSpec, r::ResonatorSpec, ω::Real; dim::Int=2)
     return (1 - sqrt(disc)) / (2γ * ω)
 end
 
-"Radiative quality factor Q_rad ≈ 𝒟₀′(k₀)/(ω²m_ρ,r) of a line resonator, eq. (lat_Qrad)."
+"Radiative quality factor Q_rad ≈ 𝒟₀′(k₀)/(ω²m_ρ,r) of a line resonator."
 Q_rad(h::HostSpec, r::ResonatorSpec, ω::Real) = dD0(h, k0(h, ω), ω) / (ω^2 * r.m_ρ)
 
 # ─── Line-array lattice sums and band edges ─────────────────────────────────
@@ -390,8 +389,8 @@ Q_rad(h::HostSpec, r::ResonatorSpec, ω::Real) = dD0(h, k0(h, ω), ω) / (ω^2 *
 """
     lattice_sum_1d(h, q, ω, a; N=4000, exclude_zero=false)
 
-𝒮(q, ω) = (1/a) Σₙ 1/𝒟₀(q + 2πn/a) (eq. lat_bloch), |n| ≤ N plus the
-asymptotic bending tail. `exclude_zero=true` drops n = 0 (σ′/a, eq. lat_exact_em).
+𝒮(q, ω) = (1/a) Σₙ 1/𝒟₀(q + 2πn/a), |n| ≤ N plus the
+asymptotic bending tail. `exclude_zero=true` drops n = 0 (σ′/a).
 """
 function lattice_sum_1d(h::HostSpec, q::Real, ω::Real, a::Real; N::Int=4000, exclude_zero::Bool=false)
     s = zero(D0(h, 1.0, ω))
@@ -411,13 +410,13 @@ end
 """
     lattice_sum_1d_modal(h, q, ω, a; roots=host_roots(h, ω))
 
-Multimode form of 𝒮 (eq. lat_1d_exact): −Σₘ sin(kₘa)/(𝒟₀′(kₘ)(cos qa − cos kₘa)).
+Multimode form of 𝒮: −Σₘ sin(kₘa)/(𝒟₀′(kₘ)(cos qa − cos kₘa)).
 """
 function lattice_sum_1d_modal(h::HostSpec, q::Real, ω::Real, a::Real; roots=host_roots(h, ω))
     return -sum(k -> sin(k * a) / (dD0(h, k, ω) * (cos(q * a) - cos(k * a))), roots)
 end
 
-"Bloch residual 1/α(ω) − 𝒮(q, ω); zero on the Bloch bands (eq. lat_bloch)."
+"Bloch residual 1/α(ω) − 𝒮(q, ω); zero on the Bloch bands."
 bloch_residual_1d(h::HostSpec, r::ResonatorSpec, q, ω, a; N::Int=4000) =
     inv_alpha(r, ω) - lattice_sum_1d(h, q, ω, a; N=N)
 
@@ -442,7 +441,7 @@ end
 """
     omega_gamma_1d(h, r, a; N=4000)
 
-Upper band edge at the zone centre: 1/(ω²m_ρ,r) = 1/k_ρ,r + n₀σ′(0, ω) (eq. lat_gamma).
+Upper band edge at the zone centre: 1/(ω²m_ρ,r) = 1/k_ρ,r + n₀σ′(0, ω).
 """
 function omega_gamma_1d(h::HostSpec, r::ResonatorSpec, a::Real; N::Int=4000)
     ωr = natural_frequency(r)
@@ -502,7 +501,7 @@ end
 
 Attenuations Im(q)a of the Bloch modes of a lossless line array with real
 c = cos qa, |c| > 1, at frequency ω: the real roots of 1/α(ω) = 𝒮(q, ω)
-(multimode form, as `bloch_qa_1d`), Im(q)a = acosh|c| (eq. lat_decay), sorted by
+(multimode form, as `bloch_qa_1d`), Im(q)a = acosh|c|, sorted by
 magnitude and signed: negative for c < −1 (Re q = π/a), positive for c > 1 (Re q = 0). Besides the mode that continues the
 propagating branch into the stop band, the list contains the modes that
 continue the fluid evanescent roots kₙ = iκₙ (c ≈ cosh κₙa); the slowest of
@@ -527,15 +526,15 @@ function bloch_decay_1d(h::HostSpec, r::ResonatorSpec, a::Real, ω::Real; cmax::
     return sort!(found; by=abs)
 end
 
-"Frequency of the bare host at real wavenumber k (lossless): 𝒟₀(k, ω) = 0, i.e. ω₀(k) of eq. (normalised_quadratic)."
+"Frequency of the bare host at real wavenumber k (lossless): 𝒟₀(k, ω) = 0, i.e. ω₀(k)."
 bare_frequency(h::HostSpec, k::Real) = sqrt((h.g + h.T_ρ * k^2 + h.C_ρ * k^4) / (h.m_ρ + added_mass(k, h.H)))
 
 """
     gap_asymptotic_1d(h, r, a)
 
-Asymptotic width of the complete stop band of a line array, eq. (gap_asymptotic):
+Asymptotic width of the complete stop band of a line array:
 (ω_Γ − ω_X)/ω_r ≃ μ(π/a)ω_r²/(ω₀²(π/a) − ω_r²) − Π_L/2, with
-μ(k) = n₀m_ρ,r/(m_ρ + M_f,ρ(k, H)) (eq. lat_mu), n₀ = 1/a. Valid for ak_c/π ≲ 0.75.
+μ(k) = n₀m_ρ,r/(m_ρ + M_f,ρ(k, H)), n₀ = 1/a. Valid for ak_c/π ≲ 0.75.
 """
 function gap_asymptotic_1d(h::HostSpec, r::ResonatorSpec, a::Real)
     ωr = natural_frequency(r)
@@ -543,10 +542,10 @@ function gap_asymptotic_1d(h::HostSpec, r::ResonatorSpec, a::Real)
     return μ * ωr^2 / (bare_frequency(h, π / a)^2 - ωr^2) - lattice_compliance_number_1d(h, r, a) / 2
 end
 
-"Bending-dominated limit of the gap, eq. (gap_a4): (1/π⁴ − 1/1440) n₀m_ρ,r ω_r² a⁴/C_ρ."
+"Bending-dominated limit of the gap: (1/π⁴ − 1/1440) n₀m_ρ,r ω_r² a⁴/C_ρ."
 gap_a4_1d(h::HostSpec, r::ResonatorSpec, a::Real) = (1 / π^4 - 1 / 1440) * (r.m_ρ / a) * natural_frequency(r)^2 * a^4 / h.C_ρ
 
-"Lattice-compliance number Π_L = n₀ k_ρ,r σ′(0, ω_r), eq. (lat_PiL), line array."
+"Lattice-compliance number Π_L = n₀ k_ρ,r σ′(0, ω_r), line array."
 lattice_compliance_number_1d(h::HostSpec, r::ResonatorSpec, a::Real; N::Int=4000) =
     r.k_ρ * lattice_sum_1d(h, 0.0, natural_frequency(r), a; N=N, exclude_zero=true)
 
@@ -558,13 +557,13 @@ function Pi_L_estimate_square(r::ResonatorSpec, h::HostSpec, a)
     return 4 * (π^2 / 6) * catalan / (16π^4) * r.k_ρ * a^2 / h.C_ρ
 end
 
-# ─── Local (homogenised) branches, eq. (omega_k_x_closed_form) ──────────────
+# ─── Local (homogenised) branches ───────────────────────────────────────────
 
 """
     local_branches(h, r, n0, k)
 
 Lossless local branches ω₋(k) ≤ ω_r ≤ ω₊(k) of the homogenised law with
-uniform density n₀ (eqs. graded_quadratic, omega_k_x_closed_form).
+uniform density n₀ (§3.1–3.2).
 """
 function local_branches(h::HostSpec, r::ResonatorSpec, n0::Real, k::Real)
     K = h.g + h.T_ρ * k^2 + h.C_ρ * k^4
@@ -586,14 +585,14 @@ function anticrossing_width(h::HostSpec, r::ResonatorSpec, n0::Real)
     return (b.upper - b.lower) / natural_frequency(r)
 end
 
-# ─── Multiple scattering, eq. (lat_foldy) ───────────────────────────────────
+# ─── Multiple scattering ────────────────────────────────────────────────────
 
 """
     foldy_1d(h, ω, xs, resonators; A=1.0, roots=host_roots(h, ω))
 
 Line resonators at `xs` in the vertical section, incident wave A e^{ik₀x}.
-Returns attachment displacements, R, T (eq. lat_RT), the absorbed fraction and
-the residual of the energy identity (eq. lat_energy_1d).
+Returns attachment displacements, R, T, the absorbed fraction and
+the residual of the energy identity.
 """
 function foldy_1d(h::HostSpec, ω::Real, xs::AbstractVector, resonators::AbstractVector{ResonatorSpec};
                   A=1.0, roots=host_roots(h, ω))
@@ -632,7 +631,7 @@ end
     point_source_field_1d(h, ω, x_s, F, xs, resonators; b=0, roots=host_roots(h, ω))
 
 Vertical-section response to a density-normalised force `F` at `x_s` (spread
-over a patch of width `b`) with line resonators at `xs` (eq. lat_coupled):
+over a patch of width `b`) with line resonators at `xs`:
 η(x) = F G_b(x − x_s) + Σⱼ αⱼ ηⱼ G(x − xⱼ), with ηⱼ from the Foldy system
 driven by ηⱼ^inc = F G_b(xⱼ − x_s). Returns the attachment displacements and
 the field as a function of x (valid for |x − x_s| ≥ b/2).
@@ -655,8 +654,8 @@ end
     foldy_2d(h, ω, xs, resonators; θ_inc=0.0, A=1.0, nθ=720)
 
 Point resonators at `xs` (vector of (x, y)) on a 3D configuration-A plate.
-Returns displacements, far-field amplitude f(θ) on `θs` (eq. lat_farfield),
-cross-sections and the optical-theorem residual (eq. lat_optical).
+Returns displacements, far-field amplitude f(θ) on `θs`,
+cross-sections and the optical-theorem residual.
 """
 function foldy_2d(h::HostSpec, ω::Real, xs::AbstractVector, resonators::AbstractVector{ResonatorSpec};
                   θ_inc::Real=0.0, A=1.0, nθ::Int=720, roots=host_roots(h, ω))
@@ -678,7 +677,7 @@ function foldy_2d(h::HostSpec, ω::Real, xs::AbstractVector, resonators::Abstrac
     return (η=η, θs=θs, f=fθ, σ_sc=σ_sc, σ_abs=σ_abs, optical_residual=σ_sc + σ_abs - optical)
 end
 
-"cos qa of the single-mode (transfer-matrix) law, eq. (lat_1d_single)."
+"cos qa of the single-mode (transfer-matrix) law."
 function single_mode_cos_qa(h::HostSpec, r::ResonatorSpec, ω::Real, a::Real)
     kp = k0(h, ω)
     return cos(kp * a) - alpha(r, ω) / dD0(h, kp, ω) * sin(kp * a)
@@ -694,7 +693,7 @@ function _chebyshev_U(n::Int, X)
     return U1
 end
 
-"Single-mode Fabry–Pérot |T_N|², eq. (lat_fabry_perot), identical lossless resonators."
+"Single-mode Fabry–Pérot |T_N|², identical lossless resonators."
 function fabry_perot_transmission(h::HostSpec, r::ResonatorSpec, ω::Real, a::Real, N::Int)
     X = single_mode_cos_qa(h, r, ω, a)
     ratio = alpha(r, ω) / dD0(h, k0(h, ω), ω)

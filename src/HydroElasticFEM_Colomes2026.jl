@@ -1,42 +1,51 @@
 """
-Numerical verification of the locally resonant hydroelastic (LRH) formulation
-of the paper J2025-LRMM, built on HydroElasticFEM.jl.
+Numerical tests of the paper "Locally resonant hydroelasticity: theory and
+monolithic finite element formulation", built on HydroElasticFEM.jl.
 
-Layout (see README.md):
+Layout (see README.md): `src/` and `scripts/` follow the sections and
+subsections of the paper, `S<sec>_<name>/S<sec>_<subsec>_<name>/`.
 
-- `src/references.jl` — shared analytical references of the
-  paper (Sections 3–4), no FE;
+- `src/references.jl` — shared analytical references of the paper
+  (Sections 3–4), no FE;
 - `src/solvers.jl` — `Solvers.MetisLUSolver`, a Gridap `LinearSolver`
   (UMFPACK LU, METIS ordering) passed through `config.solver` for 3D runs;
-- `src/Lx_y_<name>.jl` — one self-contained module per test: its parameter
-  struct (fixed and variable parameters), the FE problem written with the
-  HydroElasticFEM.jl API, and the observables of one case;
-- `scripts/<level>/Lx-y_<name>.jl` — one script per test: the cases of the
-  study, DrWatson records, post-processing, checks, figures and tables.
+- `src/S6_*/S6_*/[S6_*/]<problem>_<dim>_<quantity>.jl` — one self-contained
+  module per test (module name in CamelCase): its parameter struct (fixed and
+  variable parameters), the FE problem written with the HydroElasticFEM.jl API,
+  and the observables of one case.
 
-Tests are specified in `docs/verification_test_matrix.md`.
+`InfinitePlate2DHomogenisedResonators` (supplementary) and
+`InfinitePlate3DSingleResonator` (§6.7) are not included here: their scripts
+include them directly.
 """
 module HydroElasticFEM_Colomes2026
 
 include("references.jl")
 include("solvers.jl")                     # Gridap LinearSolver: UMFPACK LU with METIS ordering (3D runs)
-include("L1_1_bare_host_dispersion.jl")
-include("L1_2_flux_normalisation.jl")       # uses the L1-1 problem
-include("L1_3_single_line_resonator.jl")    # L1-1 problem with a resonator
-include("L1_4_finite_array_foldy.jl")       # L1-1 problem with N resonators
-include("L1_5_discrete_stop_band.jl")       # periodic supercells (reused by L1-6, L1-8)
-include("L1_6_spacing_sweep.jl")            # L1-5 supercells against the spacing
-include("L1_8_fluid_dilution.jl")           # L1-5 supercells at q = k_c
-include("L2_1_transfer_compliance.jl")      # configuration B: G_B columns (reused by L2-2 … L2-6)
-include("L2_2_woodbury.jl")                 # L2-1 columns vs monolithic resonators
-include("L2_3_wet_resonance.jl")            # L2-1 channel: modal (eq:eigWet) vs G_B resonance
-include("L2_4_asymmetric_absorption.jl")    # L2-1 channel: radiation asymmetry and absorption bound
-include("L2_5_finite_size_dilution.jl")     # L2-3 modal analysis: hybridisation vs plate length
-include("L2_6_graded_arrays.jl")            # L2-1 channel, evaluation-matrix G_B,h: graded arrays (Woodbury)
-include("L3_0_memory_sizing.jl")            # 3D fluid box + plate: DOFs, memory, time (uses L1-1 fit)
-include("L3_1_oblique_plate.jl")             # 3D bare plate, oblique wave, periodic in y (VT3D_A port)
-include("L3_2_point_resonator.jl")          # 3D channel, point resonator on the plate (VT3D_B port, set P3)
 
-export References, Solvers, L1_1, L1_2, L1_3, L1_4, L1_5, L1_6, L1_8, L2_1, L2_2, L2_3, L2_4, L2_5, L2_6, L3_0, L3_1, L3_2
+const S6 = "S6_numerical_results"
+# §6.1 Verification: configuration-A problem (shared), Woodbury, 3D helpers and point resonator
+include(joinpath(S6, "S6_1_verification", "S6_1_1_infinite_plate", "infinite_plate_2D_bare_host.jl"))
+# §6.2 Single resonator
+include(joinpath(S6, "S6_2_single_resonator", "infinite_plate_2D_single_resonator.jl"))     # infinite_plate_2D_bare_host problem with a resonator
+# §6.4 Finite arrays
+include(joinpath(S6, "S6_4_finite_arrays", "infinite_plate_2D_finite_array.jl"))           # infinite_plate_2D_bare_host problem with N resonators
+# §6.3 Line arrays (periodic supercells)
+include(joinpath(S6, "S6_3_line_arrays", "periodic_supercell_2D_band_edges.jl"))             # reused by periodic_supercell_2D_spacing_law, periodic_supercell_2D_fluid_dilution
+include(joinpath(S6, "S6_3_line_arrays", "periodic_supercell_2D_spacing_law.jl"))
+include(joinpath(S6, "S6_3_line_arrays", "periodic_supercell_2D_fluid_dilution.jl"))
+# §6.5 Finite structures (configuration B)
+include(joinpath(S6, "S6_5_finite_structures", "finite_plate_2D_transfer_compliance.jl"))      # G_B columns (reused by finite_plate_2D_woodbury_update … finite_plate_2D_graded_arrays)
+include(joinpath(S6, "S6_1_verification", "S6_1_3_free_plate", "finite_plate_2D_woodbury_update.jl"))                      # finite_plate_2D_transfer_compliance columns vs monolithic resonators
+include(joinpath(S6, "S6_5_finite_structures", "finite_membrane_2D_wet_resonance.jl"))
+include(joinpath(S6, "S6_5_finite_structures", "finite_plate_2D_asymmetric_absorption.jl"))
+include(joinpath(S6, "S6_5_finite_structures", "finite_plate_2D_dilution_cutoff.jl"))
+# §6.6 Graded arrays
+include(joinpath(S6, "S6_6_graded_arrays", "finite_plate_2D_graded_arrays.jl"))
+# §6.1.4 Three-dimensional verification
+include(joinpath(S6, "S6_1_verification", "S6_1_4_3D_plates", "infinite_plate_3D_mesh_sizing.jl"))                 # 3D mesh helpers used by finite_plate_3D_point_resonator
+include(joinpath(S6, "S6_1_verification", "S6_1_4_3D_plates", "finite_plate_3D_point_resonator.jl"))
+
+export References, Solvers, InfinitePlate2DBareHost, InfinitePlate2DSingleResonator, InfinitePlate2DFiniteArray, PeriodicSupercell2DBandEdges, PeriodicSupercell2DSpacingLaw, PeriodicSupercell2DFluidDilution, FinitePlate2DTransferCompliance, FinitePlate2DWoodburyUpdate, FiniteMembrane2DWetResonance, FinitePlate2DAsymmetricAbsorption, FinitePlate2DDilutionCutoff, FinitePlate2DGradedArrays, InfinitePlate3DMeshSizing, FinitePlate3DPointResonator
 
 end

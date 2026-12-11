@@ -1,8 +1,8 @@
 """
 Tests of `Solvers.MetisLUSolver` (src/solvers.jl): through HydroElasticFEM's
 `config.solver` hook it gives the solution of the default `LUSolver` to
-≤ 1e-10 relative on a small 2D case (L1-1 channel with a line resonator) and a
-small 3D case (L3-0 box); UMFPACK reports the METIS ordering; one
+≤ 1e-10 relative on a small 2D case (infinite_plate_2D_bare_host channel with a line resonator) and a
+small 3D case (infinite_plate_3D_mesh_sizing box); UMFPACK reports the METIS ordering; one
 factorisation solves several right-hand sides; a refactorisation with the same
 pattern reuses the symbolic analysis.
 """
@@ -16,30 +16,30 @@ import HydroElasticFEM.Simulation as S
 using HydroElasticFEM_Colomes2026.Solvers
 using HydroElasticFEM_Colomes2026.Solvers: factorize
 using HydroElasticFEM_Colomes2026.References: ResonatorSpec
-using HydroElasticFEM_Colomes2026.L1_1
-using HydroElasticFEM_Colomes2026: L3_0
-using .L3_0: L3_0_Params
+using HydroElasticFEM_Colomes2026.InfinitePlate2DBareHost
+using HydroElasticFEM_Colomes2026: InfinitePlate3DMeshSizing
+using .InfinitePlate3DMeshSizing: InfinitePlate3DMeshSizingParams
 
 relerr(x, y) = norm(x - y) / norm(y)
 
-@testset "Solvers: MetisLUSolver vs LUSolver, 2D (L1-1 + resonator)" begin
-    p = L1_1_Params(order=2, elements_per_wavelength=10)
+@testset "Solvers: MetisLUSolver vs LUSolver, 2D (infinite_plate_2D_bare_host + resonator)" begin
+    p = InfinitePlate2DBareHostParams(order=2, elements_per_wavelength=10)
     res = [ResonatorSpec(m_ρ=0.01, k_ρ=0.01 * 10.0^2, c_ρ=0.002)]
-    lay = L1_1.layout(p)
+    lay = InfinitePlate2DBareHost.layout(p)
     xr = [lay.x_s + 1.3lay.λ]
-    ref = L1_1.solve(p; resonators=res, x_res=xr)
-    met = L1_1.solve(p; resonators=res, x_res=xr, solver=MetisLUSolver())
+    ref = InfinitePlate2DBareHost.solve(p; resonators=res, x_res=xr)
+    met = InfinitePlate2DBareHost.solve(p; resonators=res, x_res=xr, solver=MetisLUSolver())
     @test met.ndofs == ref.ndofs
     @test relerr(get_free_dof_values(met.ηh), get_free_dof_values(ref.ηh)) <= 1e-10
     @test relerr(met.q, ref.q) <= 1e-10
 end
 
-@testset "Solvers: MetisLUSolver vs LUSolver, 3D (L3-0 box)" begin
-    p = L3_0_Params(order=2, nx=8, ny=3, nz=3)
-    ref = S.simulate(first(L3_0.build(p)))
-    met = S.simulate(first(L3_0.build(p; solver=MetisLUSolver())))
+@testset "Solvers: MetisLUSolver vs LUSolver, 3D (infinite_plate_3D_mesh_sizing box)" begin
+    p = InfinitePlate3DMeshSizingParams(order=2, nx=8, ny=3, nz=3)
+    ref = S.simulate(first(InfinitePlate3DMeshSizing.build(p)))
+    met = S.simulate(first(InfinitePlate3DMeshSizing.build(p; solver=MetisLUSolver())))
     x_ref, x_met = get_free_dof_values(ref.solution), get_free_dof_values(met.solution)
-    @test length(x_met) == L3_0.dof_formula(p.order, p.nx, p.ny, p.nz)
+    @test length(x_met) == InfinitePlate3DMeshSizing.dof_formula(p.order, p.nx, p.ny, p.nz)
     @test relerr(x_met, x_ref) <= 1e-10
 
     # Factorise once, solve many (one ω), and the reported ordering

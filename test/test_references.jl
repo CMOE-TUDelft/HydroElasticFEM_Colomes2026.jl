@@ -12,7 +12,7 @@ using LinearAlgebra
 using HydroElasticFEM_Colomes2026
 using HydroElasticFEM_Colomes2026.References
 
-# Baseline sets of the test matrix (§0.1) used by these tests. In the
+# Baseline parameter sets used by these tests. In the
 # verification tests themselves each test carries its own parameter struct.
 "P1: Table 1 of the paper; ω_r = 10 rad/s, spacing a = 1 m (n₀ = 1 m⁻¹)."
 P1(; T_ρ=0.0, H=10.0) = (host=HostSpec(g=9.8, ρ=1000.0, H=H, m_ρ=0.01, C_ρ=0.49, T_ρ=T_ρ),
@@ -20,7 +20,7 @@ P1(; T_ρ=0.0, H=10.0) = (host=HostSpec(g=9.8, ρ=1000.0, H=H, m_ρ=0.01, C_ρ=0
 "P1-LF: low-frequency variant; ω_r = 1 rad/s, a = 5 m (same mass loading n₀m_ρ,r as P1)."
 P1LF(; H=10.0) = (host=HostSpec(g=9.8, ρ=1000.0, H=H, m_ρ=0.01, C_ρ=0.49),
                   resonator=resonator_from_frequency(0.05, 1.0), a=5.0, n0=0.2)
-"P2: 50 m LDPE membrane of the Results draft (ρ = 1025, T = 10 kN/m, H = 25 m)."
+"P2: 50 m LDPE membrane (ρ = 1025, T = 10 kN/m, H = 25 m)."
 P2() = (host=HostSpec(g=9.81, ρ=1025.0, H=25.0, m_ρ=910.0 * 0.05 / 1025.0, C_ρ=0.0, T_ρ=1.0e4 / 1025.0),
         resonator=ResonatorSpec(m_ρ=113.75 / 1025.0, k_ρ=28.4375 / 1025.0))
 
@@ -39,7 +39,7 @@ pinned(value, ref::Real, digits::Int) = pinned(value, Dict("value" => ref, "digi
     @test damping_ratio(r) ≈ 0.05
     @test damping_ratio(with_damping_ratio(r, 0.2)) ≈ 0.2
     @test P1LF().n0 * P1LF().resonator.m_ρ ≈ P1().n0 * P1().resonator.m_ρ
-    @test P2().host.m_ρ ≈ 0.0444 atol = 1e-4                # values printed in the Results draft
+    @test P2().host.m_ρ ≈ 0.0444 atol = 1e-4
     @test P2().host.T_ρ ≈ 9.7561 atol = 1e-4
     @test natural_frequency(P2().resonator) ≈ 0.5
 end
@@ -75,7 +75,7 @@ end
     @test 1 / imag(host_roots(P1().host, 10.0)[4]) ≈ dl["evanescent_first"] rtol = 2e-3
     @test kappa1(P1().host, 10.0) ≈ imag(host_roots(P1().host, 10.0)[4])
 
-    # matrix §0.2 table (independent SciPy computation)
+    # [matrix] table of paper_values.toml (independent SciPy computation)
     for row in PINS["matrix"]["host"]
         h, r = P1(T_ρ=row["T_rho"]).host, P1().resonator
         ω = row["omega"]
@@ -132,7 +132,7 @@ end
         @test pinned((ωΓ - ωX) / natural_frequency(r), PINS["paper"]["gap_width"][key])
         # the lower-band maximum is attained at the zone boundary
         @test lower_band_maximum_1d(h, r, a; nq=11, ωmin=9.5, npts=201) ≈ ωX rtol = 1e-9
-        # eq. lat_gamma: ω_Γ ≈ ω_r/√(1 + Π_L)
+        # zone-centre band edge: ω_Γ ≈ ω_r/√(1 + Π_L)
         ΠL = lattice_compliance_number_1d(h, r, a)
         @test pinned(ΠL, PINS["paper"]["Pi_L"][key])
         @test ωΓ ≈ natural_frequency(r) / sqrt(1 + ΠL) rtol = 1e-5
